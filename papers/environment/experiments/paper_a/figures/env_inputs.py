@@ -9,8 +9,9 @@ Written to ``env_inputs/``, one file per panel:
   site_bathymetry  GEBCO bathymetry of the tile with the site, the CMEMS
                    window and a basin-scale inset
   voxel_volume     sound speed on two vertical sections through the site
-                   centre, over the GEBCO seabed (voxel_T, voxel_S: the
-                   same view of temperature and salinity)
+                   centre, over the GEBCO seabed, daily mean for 15 June
+                   2025 (voxel_T, voxel_S: the same view of temperature
+                   and salinity)
   T_profile, S_profile, SSP_profile
                    median profile over the window and all dates, with the
                    5th-95th percentile envelope
@@ -64,6 +65,9 @@ FIELD_FIGSIZE = (3.4, 3.75)  # half of the 7.14 in text width, colorbar below
 PROFILE_FIGSIZE = (1.96, 2.20)  # 0.30\textwidth profile slot
 
 GROUP = "env_inputs"
+
+#: Day of the daily means that the volume panels show.
+VOLUME_DATE = "2025-06-15"
 
 # The site map (site_bathymetry) and the sound-speed volume (voxel_volume)
 # stack in one column of the paper, each PANEL_W wide, with a horizontal colour bar
@@ -130,6 +134,7 @@ def _load_data():
     lats = ds_t["latitude"].values
     lons = ds_t["longitude"].values
     depths = ds_t["depth"].values
+    times = ds_t["time"].values
 
     T = ds_t["thetao"].values
     S = ds_s["so"].values
@@ -157,6 +162,7 @@ def _load_data():
         sal=S,
         ssp=ssp,
         valid=valid,
+        times=times,
         depths=depths,
         lats=lats,
         lons=lons,
@@ -787,12 +793,21 @@ VOXEL_LABELPAD = -3
 VOXEL_TICKPAD = -2
 
 
+def _day_index(times, date: str) -> int:
+    """Index of ``date`` on the time axis; an error if the window lacks that day."""
+    found = np.flatnonzero(np.asarray(times).astype("datetime64[D]") == np.datetime64(date))
+    if not len(found):
+        raise ValueError(f"the CMEMS window has no field for {date}. {_CMEMS_HINT}")
+    return int(found[0])
+
+
 def plot_voxel_volume(d: dict, var: str = "ssp") -> plt.Figure:
     """3-D view of one field (T, S, or c): two orthogonal vertical sections
     through the site centre, drawn over the GEBCO seabed surface.
 
     No voxels and no point cloud: just the two sections and the
-    bathymetry they stand on. Axes in kilometres from the south-west
+    bathymetry they stand on. The field is the daily mean of
+    ``VOLUME_DATE``. Axes in kilometres from the south-west
     corner of the CMEMS window; depth in kilometres, downward.
     """
     apply_style()
@@ -806,13 +821,14 @@ def plot_voxel_volume(d: dict, var: str = "ssp") -> plt.Figure:
         "sal": ("sal", "Salinity (PSU)", "cividis"),
     }[var]
     depths, lats, lons = d["depths"], d["lats"], d["lons"]
+    day = _day_index(d["times"], VOLUME_DATE)
     valid = d.get("valid")
     if valid is not None:
-        valid = valid[0] if valid.ndim == 4 else valid
+        valid = valid[day] if valid.ndim == 4 else valid
 
     def _masked(key):
         f = d[key]
-        f = f[0] if f.ndim == 4 else f  # (depth, lat, lon)
+        f = f[day] if f.ndim == 4 else f  # (depth, lat, lon)
         return np.where(valid > 0.5, f, np.nan) if valid is not None else f
 
     temp, sal = _masked("temp"), _masked("sal")
@@ -990,6 +1006,7 @@ def cache_data_to_npz(npz_path):
         sal=d["sal"],
         ssp=d["ssp"],
         valid=d["valid"],
+        times=d["times"],
         depths=d["depths"],
         lats=d["lats"],
         lons=d["lons"],
@@ -1003,8 +1020,11 @@ def cache_data_to_npz(npz_path):
     return d
 
 
-def _load_cached(npz_path) -> dict:
+def _load_cached(npz_path) -> dict | None:
+    """The cached arrays, or ``None`` for a cache written without its dates."""
     z = np.load(npz_path, allow_pickle=True)
+    if "times" not in z.files:
+        return None
 
     def opt(k):
         a = z[k]
@@ -1015,6 +1035,7 @@ def _load_cached(npz_path) -> dict:
         "sal": z["sal"],
         "ssp": z["ssp"],
         "valid": z["valid"] if "valid" in z.files else None,
+        "times": z["times"],
         "depths": z["depths"],
         "lats": z["lats"],
         "lons": z["lons"],
@@ -1050,6 +1071,8 @@ def main(argv: list[str] | None = None) -> None:
         print(f"  Loading cached data ({cache_path.name}) ...")
         d = _load_cached(cache_path)
     else:
+        d = None
+    if d is None:
         d = cache_data_to_npz(cache_path)
     if args.cache_only:
         return

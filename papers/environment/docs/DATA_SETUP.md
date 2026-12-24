@@ -62,6 +62,15 @@ Saved SSP cache (N profiles)
 
 Both from the **Global Ocean Physics Analysis & Forecast** product.
 
+These daily means are what `marlin download` fetches. An environment with a real
+ocean (`src/marlin/ocean/real.py`) fetches its own field instead, from the 6-hourly
+instantaneous datasets, and uses the one at 00:00 UTC on the configured date:
+
+| Variable     | Dataset ID                                          |
+| ------------ | --------------------------------------------------- |
+| Temperature  | `cmems_mod_glo_phy-thetao_anfc_0.083deg_PT6H-i`    |
+| Salinity     | `cmems_mod_glo_phy-so_anfc_0.083deg_PT6H-i`        |
+
 ### 1.5 Custom regions
 
 You can also specify an exact bounding box:
