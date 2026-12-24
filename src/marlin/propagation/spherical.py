@@ -18,6 +18,8 @@ REFERENCE_DISTANCE_M = 1.0
 
 @MODELS.register("spherical")
 class SphericalSpreading(PropagationModel):
+    """Spherical spreading, 20 log10 of the slant range; the ocean has no effect on it."""
+
     name = "spherical"
 
     def point_loss(

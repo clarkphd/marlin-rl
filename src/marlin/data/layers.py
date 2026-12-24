@@ -53,6 +53,8 @@ LAYERS: Registry[Layer] = Registry("layer")
 
 @LAYERS.register("constant")
 class ConstantLayer(Layer):
+    """The same value everywhere."""
+
     def __init__(self, value: float, units: str = "", source: str = "") -> None:
         self._value = float(value)
         self.units, self.source = units, source

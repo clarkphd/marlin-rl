@@ -1,33 +1,23 @@
 # MARLIN
 
-**Marine Acoustic Reinforcement Learning INterface.** A simulator of
-platforms that sense, communicate and navigate in a physically modelled
-ocean, built for single- and multi-agent reinforcement learning.
+**Marine Acoustic Reinforcement Learning INterface.** MARLIN simulates underwater vehicles that
+listen, communicate, and navigate in a physically modelled ocean, and trains them with
+reinforcement learning. You describe the ocean, the vehicles, and the task in one JSON file. Every
+part can be changed there or replaced with your own.
 
-MARLIN couples four things:
+![Two vehicles locate a source](docs/images/search.gif)
 
-1. **Ocean and atmosphere**: sound speed, bathymetry, seabed, currents and
-   wind, idealised or read from data.
-2. **Propagation**: any model behind one interface (spherical spreading and
-   the RAM parabolic equation are built in).
-3. **Platforms**: underwater vehicles, gliders, surface craft, buoys and
-   aircraft with vehicle dynamics, navigation error, sonars, modems and
-   on-board trackers.
-4. **Learning interfaces**: PettingZoo for many agents, Gymnasium for one.
+## What you can do with it
 
-This is version 4, in alpha: see [Status](#status). The versions behind the
-published papers and the thesis are kept, with their figures and training runs,
-in [papers/](papers/README.md).
-
-| You want to | Start here |
+| | |
 |---|---|
-| Begin, with no experience of Python or acoustics | [docs/getting-started.md](docs/getting-started.md) |
-| Model propagation in an ocean | [Draw a propagation loss field](#draw-a-propagation-loss-field) |
-| Train a search or localisation policy | [Train](#train) |
-| Compare search strategies, make a video of a search | [docs/metrics-and-pictures.md](docs/metrics-and-pictures.md) |
-| See and change what vehicles tell each other | [docs/communications.md](docs/communications.md) |
-| Add your own model, ocean, sensor or reward | [docs/extending.md](docs/extending.md) |
-| Draw the figures or repeat the training of a paper | [papers/README.md](papers/README.md) |
+| **Model sound in the ocean** | Propagation loss from spherical spreading, the RAM parabolic equation, wavenumber integration, or [your own model](docs/extending.md), over an idealised ocean or a real site |
+| **Simulate vehicles** | Underwater vehicles, gliders, surface craft, buoys, and aircraft, with currents, wind, navigation error, passive sonar, and ambient noise |
+| **Let them talk** | [Acoustic modems](docs/communications.md) with travel time, bit errors, collisions, keys, and relaying |
+| **Train policies** | [Gymnasium](https://gymnasium.farama.org) for one agent and [PettingZoo](https://pettingzoo.farama.org) for many, so that existing learning libraries work; a multi-agent PPO trainer is built in |
+| **Compare strategies** | [Metrics, plots, and videos](docs/metrics-and-pictures.md) of trained policies and built-in search strategies on the same episodes |
+
+New to Python or acoustics? [Getting started](docs/getting-started.md) assumes no experience.
 
 ## Install
 
@@ -35,15 +25,189 @@ in [papers/](papers/README.md).
 git clone https://github.com/clarkphd/marlin-rl.git
 cd marlin-rl
 python3 -m venv .venv && source .venv/bin/activate
-pip install -e ".[pe,rl,sb3,plot]"
+pip install -e ".[pe,rl,sb3,plot,data]"
 ```
 
-Python 3.10 to 3.13. Extras: `pe` (RAM parabolic equation), `rl` (PyTorch, for
-the built-in multi-agent PPO), `sb3` (Stable-Baselines3), `plot` (figures),
-`data` (NetCDF, Zarr), `cmems` (Copernicus Marine downloads), `dev` (tests and
-linters).
+It needs Python 3.10 to 3.13. The names in brackets are optional: `pe` (RAM parabolic equation),
+`rl` (PyTorch and the multi-agent trainer), `sb3` (Stable-Baselines3), `plot` (figures), and `data`
+(NetCDF files, for real sites). Two more are `cmems` (Copernicus Marine downloads) and `dev` (tests
+and linters).
 
-## Draw a propagation loss field
+## A first run
+
+Build a scenario and step it 50 times with random actions:
+
+```bash
+marlin check examples/scenarios/first_search.json --steps 50
+```
+
+The same environment in Python:
+
+```python
+from marlin.config import make_single
+
+env = make_single("examples/scenarios/first_search.json")
+observation, info = env.reset(seed=0)
+finished = False
+while not finished:
+    action = env.action_space.sample()  # your policy goes here
+    observation, reward, terminated, truncated, info = env.step(action)
+    finished = terminated or truncated
+print("found the source:", info["success"])
+```
+
+Train a policy on it with Stable-Baselines3 and compare it with random movement (about ten
+minutes on a laptop):
+
+```bash
+python examples/train_search.py
+```
+
+## Change a scenario
+
+This is the whole of [`first_search.json`](examples/scenarios/first_search.json), in which one
+vehicle searches for a source of sound:
+
+```json
+{
+    "_description": "A small search task that trains in minutes on a laptop: source and vehicle anywhere in a 20 km box of deep water, 8 headings at one depth, 1000 s steps, and a reward for every kilometre closed.",
+    "time_step_s": 1000.0,
+    "ocean": {
+        "type": "idealised",
+        "x_km": 20.0,
+        "y_km": 20.0,
+        "z_m": 4000.0,
+        "sound_speed": "munk",
+        "bathymetry": {"type": "flat", "depth_m": 3900.0}
+    },
+    "propagation": {"model": {"type": "spherical"}, "mode": "per_path"},
+    "noise": {"type": "constant", "level_db": 90.0},
+    "platforms": [
+        {
+            "id": "source",
+            "roles": ["target"],
+            "placement": {"type": "random", "depth_m": 500.0},
+            "tones": [{"frequency_hz": 100.0, "level_db": 190.0}]
+        },
+        {
+            "id": "vehicle",
+            "roles": ["searcher"],
+            "placement": {"type": "random", "depth_m": 100.0, "min_separation_m": {"source": 6000.0}},
+            "dynamics": {"type": "ideal", "speed_m_s": 1.0},
+            "actions": {"type": "heading", "n_headings": 8},
+            "sensors": {"sonar": {"type": "passive_sonar", "detector": {"type": "threshold", "threshold_db": 10.0}}},
+            "endurance_h": 24.0
+        }
+    ],
+    "task": {
+        "type": "search",
+        "arrival_radius_m": 2000.0,
+        "reward": [
+            {"type": "step", "value": -0.1},
+            {"type": "approach", "value": 1.0},
+            {"type": "event", "name": "arrived", "value": 10.0}
+        ],
+        "observation": [
+            {"type": "heading"},
+            {"type": "position", "horizontal_m": 20000.0},
+            {"type": "history", "steps": 6, "relative": true, "horizontal_m": 4000.0, "low_db": 10.0, "high_db": 35.0}
+        ]
+    }
+}
+```
+
+Each part is chosen by its `type`, and the other keys are its settings. A setting that you leave out
+keeps its default, and a misspelt one is refused with its name.
+**[Every setting and its default](docs/settings.md)** is on one page, and `marlin parts` lists the
+types.
+
+To make your own, copy the file, edit it, check it, and train on it:
+
+```bash
+cp examples/scenarios/first_search.json my_search.json
+marlin check my_search.json --steps 50
+python examples/train_search.py --scenario my_search.json --out runs/my_search
+```
+
+`marlin check` can also try a change without editing the file:
+
+```bash
+marlin check my_search.json --steps 50 --set platforms.0.tones.0.level_db=180
+```
+
+The path names the value, and lists count from 0, so `platforms.0` is the source and `platforms.1`
+is the vehicle. Some changes to try after `--set`:
+
+| Change | `--set` |
+|---|---|
+| A quieter source | `platforms.0.tones.0.level_db=180` |
+| A faster AUV | `platforms.1.dynamics.speed_m_s=2` |
+| An AUV that can also dive and climb | `'platforms.1.actions={"type": "heading_dive", "n_headings": 8}'` |
+| An AUV that estimates its own position, with error | `'platforms.1.navigator={"type": "dead_reckoning"}'` |
+| A larger reward for reaching the source | `task.reward.2.value=50` |
+| Noise from wind and shipping | `'noise={"type": "wenz", "shipping": 0.5}'` |
+| Sound from the RAM parabolic equation, solved at every step (slower) | `propagation.model.type=ram` |
+
+The same changes in Python:
+
+```python
+from marlin.config import make_single, override
+
+env = make_single(override("my_search.json", {"platforms.0.tones.0.level_db": 180}))
+```
+
+### Use a real site
+
+Replace `ocean` with a map of the seabed and a set of sound speed profiles, and add the box to cut
+out of the map. This one, in the Celtic Sea, comes with MARLIN:
+
+```json
+"frame": {"lon_min": -7.7, "lat_min": 49.37, "lon_max": -7.3, "lat_max": 49.63},
+"ocean": {
+    "type": "gridded",
+    "bathymetry": "examples/data/celtic_sea/gebco_2024_subset.nc",
+    "sound_speed": "examples/data/celtic_sea/sound_speed_profiles.npz"
+}
+```
+
+For another site, give a [GEBCO](https://www.gebco.net) NetCDF file as `bathymetry` and your own
+profiles as `sound_speed`, an `.npz` file with `depths` (metres) and `profiles` (metres per second,
+one row for each profile). Change the `depth_m` of the source and the vehicle to suit the water
+depth. [Data sources](docs/data-sources.md) lists where to get open ocean data.
+
+## Several vehicles
+
+Two vehicles locate a source together and share what they hear by acoustic modem:
+
+```python
+from marlin.config import make
+
+env = make("examples/scenarios/two_auv_localisation.json")
+observations, infos = env.reset(seed=0)
+while env.agents:
+    actions = {agent: env.action_space(agent).sample() for agent in env.agents}
+    observations, rewards, terminated, truncated, infos = env.step(actions)
+```
+
+Train them with the built-in multi-agent PPO. `--batched` steps all environments as arrays, which
+is about ten times faster for this scenario:
+
+```bash
+marlin train examples/scenarios/two_auv_localisation.json --out runs/demo --steps 20000000 --envs 1024 --batched --workers 4 --rollout 128
+```
+
+Score the policy against built-in strategies on the same episodes (a few minutes), and make a video
+of a search:
+
+```bash
+marlin evaluate examples/scenarios/two_auv_localisation.json --policy runs/demo/policy.pt --policy space_aware_infotaxis --policy random
+marlin animate examples/scenarios/two_auv_localisation.json --policy greedy --out search.gif
+```
+
+Training can also be spread over several machines that share a folder, with `marlin learner` and
+`marlin actor`; `--help` after either name gives its options.
+
+## Model propagation on its own
 
 ```bash
 marlin field examples/scenarios/search_deep_water.json --model ram --frequency 50 --source-depth 500 --out loss.png
@@ -64,76 +228,9 @@ field = MODELS.create("ram").solve(section, frequency_hz=50, source_depth_m=500)
 field.loss_at(range_m=30_000, depth_m=1_000)  # dB re 1 m
 ```
 
-`marlin parts` lists every propagation model, ocean, sensor and reward there is.
+## Example scenarios
 
-## Step an environment
-
-```bash
-marlin check examples/scenarios/two_auv_localisation.json --steps 50
-```
-
-```python
-from marlin.config import make
-
-env = make("examples/scenarios/two_auv_localisation.json")
-observations, infos = env.reset(seed=0)
-while env.agents:
-    actions = {agent: env.action_space(agent).sample() for agent in env.agents}
-    observations, rewards, terminated, truncated, infos = env.step(actions)
-```
-
-`make_single` gives the Gymnasium interface for a scenario with one agent.
-
-## Train
-
-One vehicle that searches for a source, with Stable-Baselines3. The script
-trains for about ten minutes, then scores the policy against random movement on
-the same episodes:
-
-```bash
-python examples/train_search.py
-```
-
-Train the two-vehicle task with the built-in multi-agent PPO. `--batched`
-steps all environments as arrays (about 9,000 steps a second per core for
-this scenario, against about 800 one environment at a time):
-
-```bash
-marlin train examples/scenarios/two_auv_localisation.json --out runs/demo --steps 20000000 --envs 1024 --batched --workers 4 --rollout 128
-```
-
-Actors can also gather experience apart from the learner, on one machine
-or on several that share a directory:
-
-```bash
-marlin learner examples/scenarios/celtic_sea_localisation.json --out runs/shelf --dir /shared/run1 --steps 5000000
-```
-
-```bash
-marlin actor --dir /shared/run1 --envs 8
-```
-
-Score a policy against the built-in search strategies:
-
-```bash
-marlin evaluate examples/scenarios/two_auv_localisation.json --policy runs/demo/policy.pt --policy space_aware_infotaxis --policy random
-```
-
-Watch one search as a video, with the map, the sound field and the localisation error:
-
-```bash
-marlin animate examples/scenarios/two_auv_localisation.json --policy greedy --out search.gif
-```
-
-![Two vehicles locate a source](docs/images/search.gif)
-
-[docs/metrics-and-pictures.md](docs/metrics-and-pictures.md) explains the metrics and the other pictures.
-
-## Scenarios
-
-A scenario is one JSON file. Every part in it is named by `type` and built
-from a registry, so a scenario can swap the propagation model, the vehicle
-dynamics or the task without code. `marlin parts` lists what is available.
+All are in [`examples/scenarios`](examples/scenarios).
 
 | Scenario | What it shows |
 |---|---|
@@ -145,39 +242,51 @@ dynamics or the task without code. `marlin parts` lists what is available.
 | `four_auv_phorcys_relay.json` | Four vehicles with short-range modems, timed like the open Phorcys format, that pass each other's reports on. |
 | `four_auv_one_way_modems.json` | The same with one vehicle that only transmits and one that only receives. |
 | `celtic_sea_localisation.json` | Localisation on the shelf, over gridded bathymetry and sound speed. |
-| `thesis_search_deep_water.json` | The search task with the settings of the thesis experiment. |
 
-## Status
+## Build on it
 
-| Area | State |
-|---|---|
-| Multi-platform world, PettingZoo and Gymnasium interfaces | built, tested |
-| Spherical spreading; RAM parabolic equation (per path, or one field for a range-independent ocean) | built, tested against MARLIN3 |
-| Wavenumber integration; loss averaged over a modem's band for a range-independent ocean | built, tested against the parabolic equation |
-| Passive sonar, detectors, Wenz and map-driven ambient noise, Thorp absorption | built, tested |
-| Vehicle dynamics (ideal, kinematic, glider, drifter), currents, wind shear | built, tested |
-| Navigation error (compass, speed log, unmeasured current, bottom lock, satellite fixes) | built, tested |
-| Acoustic communications (link budget, fading, bit errors, error correction, delay, collisions, keys, one-way modems, relaying) | built, tested |
-| Particle tracker; localisation task | built, tested |
-| Data layers from NetCDF, Zarr and CSV | built; file readers not yet tested in CI |
-| Real-ocean sites (reanalysis, GEBCO, sediment database) | not yet ported |
-| Multi-agent PPO trainer; infotaxis and other baselines; scoring on the same episodes | built, tested |
-| Figures and training of the papers and the thesis | in [papers/](papers/README.md), on the versions that produced them |
-| Curriculum training in this version | not yet ported; runs from `papers/curriculum` |
-| Active sonar, ROS 2 bridge, magnetics | not yet built |
+A new ocean, propagation model, sensor, vehicle, reward, or tracker is one Python class with a name.
+A scenario file then uses it by that name, with no change to MARLIN itself. This is a complete new
+reward:
 
-[docs/architecture.md](docs/architecture.md) explains the design and
-[docs/extending.md](docs/extending.md) how to add to it.
+```python
+from marlin.config import make_single, override
+from marlin.tasks.rewards import REWARDS, RewardTerm
 
-## Contribute
 
-[CONTRIBUTING.md](CONTRIBUTING.md) has the set-up, the checks and what a pull
-request needs.
+@REWARDS.register("shallow_charge")
+class ShallowCharge(RewardTerm):
+    """Charge for every step above `depth_m`."""
+
+    def __init__(self, depth_m: float = 50.0, value: float = -0.5) -> None:
+        self.depth_m, self.value = depth_m, value
+
+    def __call__(self, view) -> float:
+        return self.value if view.platform.state.position[2] < self.depth_m else 0.0
+
+
+env = make_single(
+    override(
+        "examples/scenarios/first_search.json",
+        {"task.reward": [{"type": "shallow_charge", "depth_m": 200}]},
+    )
+)
+```
+
+* [Extending MARLIN](docs/extending.md): every kind of part, with a working plugin to copy
+* [Architecture](docs/architecture.md): how the pieces fit together
+* [What is built](docs/status.md) in version 4, which is in alpha, and what is not yet
+* [Contributing](CONTRIBUTING.md): set-up, checks, and pull requests. Questions, bug reports, and
+  ideas are welcome as [issues](https://github.com/clarkphd/marlin-rl/issues)
+
+## Papers and thesis
+
+The [papers page](papers/README.md) has the code, configurations, and seeds behind the published
+papers and the thesis, on the versions of MARLIN that produced them, and draws their figures.
 
 ## Cite
 
-[CITATION.cff](CITATION.cff) holds the reference; GitHub shows it under "Cite
-this repository".
+[CITATION.cff](CITATION.cff) holds the reference; GitHub shows it under "Cite this repository".
 
 ## Licence
 

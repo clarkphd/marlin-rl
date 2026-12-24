@@ -36,6 +36,8 @@ WINDS: Registry[WindField] = Registry("wind")
 
 @WINDS.register("calm")
 class Calm(WindField):
+    """No wind."""
+
     def velocity(self, position: ArrayLike, time_s: float = 0.0) -> Array:
         return np.zeros(3)
 

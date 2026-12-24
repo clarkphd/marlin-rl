@@ -29,7 +29,7 @@ git clone https://github.com/clarkphd/marlin-rl.git
 cd marlin-rl
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -e ".[pe,rl,sb3,plot]"
+pip install -e ".[pe,rl,sb3,plot,data]"
 ```
 
 The third line makes a private folder for MARLIN's packages, and the fourth switches it on: your
@@ -38,7 +38,7 @@ prompt then starts with `(.venv)`. **Every time you open a new terminal, type
 On Linux it includes about 5 GB for NVIDIA graphics cards. Without such a card, leave them out:
 
 ```
-pip install -e ".[pe,rl,sb3,plot]" --extra-index-url https://download.pytorch.org/whl/cpu
+pip install -e ".[pe,rl,sb3,plot,data]" --extra-index-url https://download.pytorch.org/whl/cpu
 ```
 
 ## 3. Draw how sound spreads
@@ -95,7 +95,8 @@ marlin check my_search.json --steps 50
 python examples/train_search.py --scenario my_search.json --out runs/my_search
 ```
 
-`marlin parts` lists everything that a scenario can name. To add your own ocean, sensor,
+The [README](../README.md#change-a-scenario) shows the whole file with other changes to try, and
+[settings.md](settings.md) lists every setting. `marlin parts` lists everything that a scenario can name. To add your own ocean, sensor,
 propagation model or reward, go on with [extending.md](extending.md).
 
 ## 7. Draw figures of the papers

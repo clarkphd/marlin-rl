@@ -204,7 +204,7 @@ def _panel(ax, M, P, ylabels, vmax=VMAX, unsigned=False, sequential=None, sig=No
     default keeps this figure's shared +/-0.75 scale). sequential="Reds" or
     "Blues" draws |M| on a single-hue 0..vmax scale — used when every value
     in a panel shares one sign, where a diverging scale leaves near-zero
-    cells ambiguous (M. Donnelly review, 18 Jul 2026)."""
+    cells ambiguous."""
     if sequential:
         pc = ax.pcolormesh(np.arange(len(FREQS) + 1),
                            np.arange(len(INTERVALS) + 1),

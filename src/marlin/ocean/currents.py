@@ -24,6 +24,8 @@ CURRENTS: Registry[CurrentField] = Registry("current")
 
 @CURRENTS.register("none")
 class NoCurrent(CurrentField):
+    """Still water."""
+
     def velocity(self, position: ArrayLike, time_s: float = 0.0) -> Array:
         return np.zeros(3)
 

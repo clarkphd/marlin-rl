@@ -31,6 +31,8 @@ PLACEMENTS: Registry[Placement] = Registry("placement")
 
 @PLACEMENTS.register("fixed")
 class FixedPlacement(Placement):
+    """Every episode starts at `position_m`, `[x, y, depth]`, facing `heading_deg`."""
+
     def __init__(self, position_m: Sequence[float], heading_deg: float = 0.0) -> None:
         self._position = np.asarray(position_m, dtype=np.float64)
         if self._position.shape != (3,):
