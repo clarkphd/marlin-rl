@@ -1,0 +1,162 @@
+{
+ "_description": "prog3 Stage 0 test (4 Nov 2026): Stage 0 = spherical, random source and platform, source level 185 dB (lowered from 190 dB so that searching pays off), to the gate (80M cap); then Stage 1 = MARLIN's ATL3 task (median profile, flat 4924 m seabed, 190 dB) with the 143-value observation, to its gate (60M cap). MARLIN learner and reward.",
+ "algorithm": "PPO",
+ "policy": "MlpPolicy",
+ "total_timesteps": 140000000,
+ "n_envs": 8,
+ "seed": 42,
+ "device": "auto",
+ "hyperparams": {
+  "learning_rate": 0.000329,
+  "ppo_n_steps": 4096,
+  "batch_size": 256,
+  "ppo_n_epochs": 5,
+  "gamma": 0.95,
+  "gae_lambda": 0.95,
+  "clip_range": 0.2,
+  "ent_coef": 0.00184,
+  "vf_coef": 0.5,
+  "max_grad_norm": 0.5,
+  "net_arch": [
+   256,
+   256
+  ]
+ },
+ "eval": {
+  "eval_freq": 2000000,
+  "n_eval_episodes": 100,
+  "deterministic": true,
+  "gif_freq": 0
+ },
+ "checkpoint": {
+  "save_freq": 5000000,
+  "save_dir": "checkpoints/paper_b/"
+ },
+ "wandb": {
+  "enabled": false,
+  "project": "marlin-paper-b-v32",
+  "entity": null,
+  "run_name": null,
+  "tags": [
+   "paper-b",
+   "v32",
+   "atl3",
+   "constant-depth",
+   "paper-c",
+   "prog2"
+  ]
+ },
+ "curriculum": {
+  "enabled": true,
+  "stop_on_failure": true,
+  "target_stage": "S1_atl3_ri_median",
+  "consolidate_to_total": null,
+  "stages": [
+   {
+    "name": "S0_spherical_sl185",
+    "_description": "Stage 0: spherical, random source and platform, 100 Hz, 185 dB (heard to 17.8 km).",
+    "env_overrides": {
+     "propagation": {
+      "model": "spherical"
+     },
+     "source": {
+      "frequency_hz": 100.0,
+      "position_m": "random",
+      "source_level_db": 185.0
+     },
+     "platform": {
+      "position_m": "random"
+     }
+    },
+    "timesteps": 80000000,
+    "success_threshold": 0.7,
+    "min_reward": 200,
+    "min_timesteps": 1000000,
+    "eval_freq": 500000,
+    "n_eval_episodes": 100,
+    "promotion_rule": "lcb95",
+    "optuna_trials": 0,
+    "required_consecutive": 2,
+    "early_stop": true,
+    "gate_alternate_sets": true,
+    "gate_set_b_offset": 500,
+    "eval_seed_offset": 23000,
+    "save_gate_model": true
+   },
+   {
+    "name": "S1_atl3_ri_median",
+    "_description": "Stage 1: MARLIN's ATL3 task (median profile every episode, flat 4924 m seabed, random source and start), 15 Hz, 190 dB; to the gate.",
+    "env_overrides": {
+     "propagation": {
+      "model": "pyram",
+      "mode": "median"
+     },
+     "source": {
+      "frequency_hz": 15.0,
+      "position_m": "random",
+      "source_level_db": 190.0
+     },
+     "platform": {
+      "position_m": "random"
+     },
+     "ocean": {
+      "type": "mismatch",
+      "region": {
+       "lat_min": -0.2,
+       "lat_max": 0.2,
+       "lon_min": -10.2,
+       "lon_max": -9.8
+      },
+      "time": {
+       "year": 2025,
+       "month": 6,
+       "day": 15
+      },
+      "gebco_path": null,
+      "bathymetry": {
+       "type": "flat",
+       "depth_m": 4924.0
+      },
+      "ssp_mismatch": {
+       "enabled": true,
+       "sigma_target": null,
+       "n_profiles": 250,
+       "profile_cache": "experiments/paper_b/cache/atl3_train_tb.npz",
+       "mismatch_scale": 0.0
+      },
+      "resolution": {
+       "horizontal_m": 1000.0
+      }
+     }
+    },
+    "timesteps": 60000000,
+    "success_threshold": 0.7,
+    "min_reward": 200,
+    "min_timesteps": 2000000,
+    "eval_freq": 2000000,
+    "n_eval_episodes": 100,
+    "promotion_rule": "lcb95",
+    "optuna_trials": 0,
+    "early_stop": true,
+    "required_consecutive": 2,
+    "gate_alternate_sets": true,
+    "gate_set_b_offset": 500,
+    "eval_seed_offset": 20000,
+    "save_gate_model": true,
+    "zero_untrained_env_inputs": true
+   }
+  ]
+ },
+ "seeds": [
+  42,
+  43,
+  44,
+  45,
+  46,
+  47,
+  48,
+  49,
+  50,
+  51
+ ]
+}

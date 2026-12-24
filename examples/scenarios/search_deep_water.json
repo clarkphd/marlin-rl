@@ -1,0 +1,46 @@
+{
+    "_description": "The single-platform search task of the MARLIN paper in an idealised deep ocean: a 40 km box with the Munk profile over a flat seabed at 3900 m, a 100 Hz source at 500 m, a vehicle at 1 m/s with 500 s steps and 112 heading-and-dive actions, threshold detection at 10 dB.",
+    "time_step_s": 500.0,
+    "ocean": {
+        "type": "idealised",
+        "x_km": 40.0,
+        "y_km": 40.0,
+        "z_m": 4000.0,
+        "sound_speed": "munk",
+        "bathymetry": {"type": "flat", "depth_m": 3900.0}
+    },
+    "propagation": {"model": {"type": "spherical"}, "mode": "per_path"},
+    "noise": {"type": "constant", "level_db": 90.0},
+    "platforms": [
+        {
+            "id": "source",
+            "roles": ["target"],
+            "placement": {"type": "random", "depth_m": 500.0, "shallow_fraction": 0.5},
+            "tones": [{"frequency_hz": 100.0, "level_db": 190.0}]
+        },
+        {
+            "id": "vehicle",
+            "roles": ["searcher"],
+            "placement": {
+                "type": "random",
+                "depth_m": 100.0,
+                "shallow_fraction": 0.25,
+                "min_separation_m": {"source": 9000.0},
+                "min_separation_fraction": 0.25
+            },
+            "dynamics": {"type": "ideal", "speed_m_s": 1.0},
+            "actions": {"type": "heading_dive", "n_headings": 16, "dive_angles_deg": [3, 6, 9]},
+            "sensors": {"sonar": {"type": "passive_sonar", "detector": {"type": "threshold", "threshold_db": 10.0}}},
+            "endurance_h": 120.0
+        }
+    ],
+    "task": {
+        "type": "search",
+        "arrival_radius_m": 3000.0,
+        "reward": [
+            {"type": "step", "value": -1.0},
+            {"type": "detection", "value": 1.0},
+            {"type": "event", "name": "arrived", "value": 1000.0}
+        ]
+    }
+}

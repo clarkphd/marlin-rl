@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+
+# Tooling caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+
+# Docs build output
+site/
+
+# Experiment / training artifacts
+wandb/
+runs/
+*.log
+*.tfevents.*
+
+# Model checkpoints and cached acoustic fields are never committed; the
+# trained policies of the paper are listed with their SHA-256 digests in
+# experiments/paper_a/MANIFEST.sha256.
+*.zip
+*.npz
+
+# Paper experiments: everything a step writes or downloads stays out of git.
+experiments/paper_a/output/
+experiments/paper_a/cache/
+experiments/paper_a/results/
+# Third-party reference codes from the Ocean Acoustics Library
+# (COUPLE07, Acoustics Toolbox, RAM), built locally by the user.
+experiments/paper_a/tools/
+# The pool of training sound-speed profiles is the one data file shipped.
+!experiments/paper_a/inputs/*.npz
+
+# OS
+.DS_Store

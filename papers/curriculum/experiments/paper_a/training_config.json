@@ -1,0 +1,51 @@
+{
+    "_description": "Paper A training config — PPO, 10 seeds x 1e7 steps. Literature-backed HPs + 5x-steeper linear LR decay: reducing total_timesteps 5e7->1e7 makes the linear LR anneal freeze the policy soon after break-through (LR ~1.5e-4 at 5M, ~6e-5 at 8M, 0 at 10M), which mitigates the plasticity-loss collapse seen after policy converges. Prior 5e7 run showed seed 42 peak at ~5M then collapse to 0 by 7M — the LR at collapse time was still 2.6e-4 because the 50M linear decay was too gentle.",
+    "algorithm": "PPO",
+    "policy": "MlpPolicy",
+    "total_timesteps": 10000000,
+    "n_envs": 8,
+    "seed": 42,
+    "device": "auto",
+    "hyperparams": {
+        "learning_rate": 3.0e-4,
+        "lr_schedule": "linear",
+        "ppo_n_steps": 4096,
+        "batch_size": 128,
+        "ppo_n_epochs": 10,
+        "gamma": 0.995,
+        "gae_lambda": 0.95,
+        "clip_range": 0.2,
+        "ent_coef": 0.005,
+        "vf_coef": 0.5,
+        "max_grad_norm": 0.5,
+        "net_arch": [
+            128,
+            128
+        ]
+    },
+    "eval": {
+        "eval_freq": 10000,
+        "n_eval_episodes": 10,
+        "deterministic": true,
+        "gif_freq": 0
+    },
+    "checkpoint": {
+        "save_freq": 50000,
+        "save_dir": "checkpoints/paper_a/"
+    },
+    "wandb": {
+        "enabled": true,
+        "project": "marlin-paper-a",
+        "entity": null,
+        "run_name": null,
+        "tags": [
+            "paper-a",
+            "spherical",
+            "2dof"
+        ]
+    },
+    "curriculum": {
+        "enabled": false,
+        "stages": []
+    }
+}

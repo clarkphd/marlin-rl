@@ -1,0 +1,74 @@
+{
+ "a": {
+  "site": "atl3",
+  "episode": 57,
+  "policy": "cur5_s3_seed45_final",
+  "captured": true,
+  "steps": 87,
+  "steps_detecting": 81,
+  "depth_m": [
+   99.4,
+   1586.1
+  ]
+ },
+ "d": {
+  "site": "atl3",
+  "episode": 57,
+  "policy": "cur5_s4a_seed45_final",
+  "captured": true,
+  "steps": 84,
+  "steps_detecting": 78,
+  "depth_m": [
+   100.0,
+   1482.0
+  ]
+ },
+ "b": {
+  "site": "celtic_sea",
+  "episode": 84,
+  "policy": "cur5_s3_seed45_final",
+  "captured": true,
+  "steps": 744,
+  "steps_detecting": 744,
+  "depth_m": [
+   26.9,
+   59.6
+  ]
+ },
+ "e": {
+  "site": "celtic_sea",
+  "episode": 84,
+  "policy": "cur5_s4a_seed45_final",
+  "captured": true,
+  "steps": 740,
+  "steps_detecting": 739,
+  "depth_m": [
+   5.6,
+   69.4
+  ]
+ },
+ "c": {
+  "site": "north_sea",
+  "episode": 82,
+  "policy": "cur5_s3_seed45_final",
+  "captured": true,
+  "steps": 192,
+  "steps_detecting": 56,
+  "depth_m": [
+   5.0,
+   58.7
+  ]
+ },
+ "f": {
+  "site": "north_sea",
+  "episode": 82,
+  "policy": "cur5_s4a_seed45_final",
+  "captured": true,
+  "steps": 220,
+  "steps_detecting": 35,
+  "depth_m": [
+   5.0,
+   67.7
+  ]
+ }
+}

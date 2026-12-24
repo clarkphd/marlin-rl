@@ -1,0 +1,802 @@
+{
+ "cur5_s0s1": {
+  "config": "cur5_s0s1.json",
+  "env_config": "env_config_prog_v2.json",
+  "description": "cur5 s0s1: Stage 0 then Stage 1, each to its promotion threshold (configuration of search trial 61)",
+  "est_hours_per_seed": 12
+ },
+ "cur5_s1d": {
+  "config": "cur5_s1d.json",
+  "env_config": "env_config_prog_v2.json",
+  "description": "cur5 s1d: Stage 1 from scratch to its threshold (does Stage 0 save time?) (configuration of search trial 61)",
+  "est_hours_per_seed": 12
+ },
+ "cur5_s2": {
+  "config": "cur5_s2.json",
+  "env_config": "env_config_prog_v2.json",
+  "description": "cur5 s2: Stage 2 from the end of Stage 1, to the plateau (configuration of search trial 61)",
+  "est_hours_per_seed": 12,
+  "reuse": {
+   "from": "cur5_s0s1",
+   "n_stages": 2,
+   "require_promoted": true
+  }
+ },
+ "cur5_s2d": {
+  "config": "cur5_s2d.json",
+  "env_config": "env_config_prog_v2.json",
+  "description": "cur5 s2d: Stage 2 from scratch, to the plateau (is a single-site stage needed?) (configuration of search trial 61)",
+  "est_hours_per_seed": 12
+ },
+ "cur5_s3": {
+  "config": "cur5_s3.json",
+  "env_config": "env_config_prog_v2.json",
+  "description": "cur5 s3: Stage 3 from Stage 2's threshold checkpoint (RI then RD fine-tuning) (configuration of search trial 61)",
+  "est_hours_per_seed": 80,
+  "reuse": {
+   "from": "cur5_s2",
+   "n_stages": 3,
+   "gate_model": true
+  }
+ },
+ "cur5_s3f2d": {
+  "config": "cur5_s3f2d.json",
+  "env_config": "env_config_prog_v2.json",
+  "description": "cur5 s3f2d: Stage 3 from Stage 2d's hand-over checkpoint (is the single-site stage needed before Stage 3?) (configuration of search trial 61)",
+  "est_hours_per_seed": 80,
+  "reuse": {
+   "from": "cur5_s2d",
+   "n_stages": 1,
+   "gate_model": true
+  }
+ },
+ "cur5_s3d": {
+  "config": "cur5_s3d.json",
+  "env_config": "env_config_prog_v2.json",
+  "description": "cur5 s3d: Stage 3 from scratch: the single-stage baseline (RD throughout) (configuration of search trial 61)",
+  "est_hours_per_seed": 80
+ },
+ "cur5_s4d": {
+  "config": "cur5_s4d.json",
+  "env_config": "env_config_prog_v2.json",
+  "description": "cur5 s4d: Stage 4a from scratch: the S4-ablation (RD throughout, field estimate observed) (configuration of search trial 61)",
+  "est_hours_per_seed": 80
+ },
+ "cur5_s4a": {
+  "config": "cur5_s4a.json",
+  "env_config": "env_config_prog_v2.json",
+  "description": "cur5 s4a: Stage 4a from Stage 3's threshold checkpoint (final stage in the deployment setting), to the plateau (configuration of search trial 61)",
+  "est_hours_per_seed": 80,
+  "reuse": {
+   "from": "cur5_s3",
+   "n_stages": 4,
+   "gate_model": true
+  }
+ },
+ "cur5_s4b": {
+  "config": "cur5_s4b.json",
+  "env_config": "env_config_prog_v2.json",
+  "description": "cur5 s4b: Stage 4b from Stage 2's threshold checkpoint (the cheaper final stage), to the plateau (configuration of search trial 61)",
+  "est_hours_per_seed": 12,
+  "reuse": {
+   "from": "cur5_s2",
+   "n_stages": 3,
+   "gate_model": true
+  }
+ },
+ "cur5_s1x_ne_pacific": {
+  "config": "cur5_s1x_ne_pacific.json",
+  "env_config": "env_config_prog_v2.json",
+  "description": "cur5 s1x_ne_pacific: Stage 1 at ne_pacific from Stage 0, one seed (environment probe) (configuration of search trial 61)",
+  "est_hours_per_seed": 12,
+  "reuse": {
+   "from": "cur5_s0s1",
+   "n_stages": 1,
+   "require_promoted": true
+  }
+ },
+ "cur5_s1x_indian_ocean": {
+  "config": "cur5_s1x_indian_ocean.json",
+  "env_config": "env_config_prog_v2.json",
+  "description": "cur5 s1x_indian_ocean: Stage 1 at indian_ocean from Stage 0, one seed (environment probe) (configuration of search trial 61)",
+  "est_hours_per_seed": 12,
+  "reuse": {
+   "from": "cur5_s0s1",
+   "n_stages": 1,
+   "require_promoted": true
+  }
+ },
+ "cur5_s1x_celtic_sea": {
+  "config": "cur5_s1x_celtic_sea.json",
+  "env_config": "env_config_prog_v2.json",
+  "description": "cur5 s1x_celtic_sea: Stage 1 at celtic_sea from Stage 0, one seed (environment probe) (configuration of search trial 61)",
+  "est_hours_per_seed": 12,
+  "reuse": {
+   "from": "cur5_s0s1",
+   "n_stages": 1,
+   "require_promoted": true
+  }
+ },
+ "cur5_s1x_grand_banks": {
+  "config": "cur5_s1x_grand_banks.json",
+  "env_config": "env_config_prog_v2.json",
+  "description": "cur5 s1x_grand_banks: Stage 1 at grand_banks from Stage 0, one seed (environment probe) (configuration of search trial 61)",
+  "est_hours_per_seed": 12,
+  "reuse": {
+   "from": "cur5_s0s1",
+   "n_stages": 1,
+   "require_promoted": true
+  }
+ },
+ "cur5_s1x_nw_australia": {
+  "config": "cur5_s1x_nw_australia.json",
+  "env_config": "env_config_prog_v2.json",
+  "description": "cur5 s1x_nw_australia: Stage 1 at nw_australia from Stage 0, one seed (environment probe) (configuration of search trial 61)",
+  "est_hours_per_seed": 12,
+  "reuse": {
+   "from": "cur5_s0s1",
+   "n_stages": 1,
+   "require_promoted": true
+  }
+ },
+ "cur5_s1x_north_sea": {
+  "config": "cur5_s1x_north_sea.json",
+  "env_config": "env_config_prog_v2.json",
+  "description": "cur5 s1x_north_sea: Stage 1 at north_sea from Stage 0, one seed (environment probe) (configuration of search trial 61)",
+  "est_hours_per_seed": 12,
+  "reuse": {
+   "from": "cur5_s0s1",
+   "n_stages": 1,
+   "require_promoted": true
+  }
+ },
+ "cur5_s1x_yellow_sea": {
+  "config": "cur5_s1x_yellow_sea.json",
+  "env_config": "env_config_prog_v2.json",
+  "description": "cur5 s1x_yellow_sea: Stage 1 at yellow_sea from Stage 0, one seed (environment probe) (configuration of search trial 61)",
+  "est_hours_per_seed": 12,
+  "reuse": {
+   "from": "cur5_s0s1",
+   "n_stages": 1,
+   "require_promoted": true
+  }
+ },
+ "cur5_s1x_persian_gulf": {
+  "config": "cur5_s1x_persian_gulf.json",
+  "env_config": "env_config_prog_v2.json",
+  "description": "cur5 s1x_persian_gulf: Stage 1 at persian_gulf from Stage 0, one seed (environment probe) (configuration of search trial 61)",
+  "est_hours_per_seed": 12,
+  "reuse": {
+   "from": "cur5_s0s1",
+   "n_stages": 1,
+   "require_promoted": true
+  }
+ },
+ "cur5_s3f1x_ne_pacific": {
+  "config": "cur5_s3f1x_ne_pacific.json",
+  "env_config": "env_config_prog_v2.json",
+  "description": "cur5 s3f1x_ne_pacific: Stage 3 from Stage 1 at ne_pacific (no Stage 2), one seed (configuration of search trial 61)",
+  "est_hours_per_seed": 80,
+  "reuse": {
+   "from": "cur5_s1x_ne_pacific",
+   "n_stages": 2,
+   "require_promoted": true
+  }
+ },
+ "cur5_s3f1x_indian_ocean": {
+  "config": "cur5_s3f1x_indian_ocean.json",
+  "env_config": "env_config_prog_v2.json",
+  "description": "cur5 s3f1x_indian_ocean: Stage 3 from Stage 1 at indian_ocean (no Stage 2), one seed (configuration of search trial 61)",
+  "est_hours_per_seed": 80,
+  "reuse": {
+   "from": "cur5_s1x_indian_ocean",
+   "n_stages": 2,
+   "require_promoted": true
+  }
+ },
+ "cur5_s3f1x_celtic_sea": {
+  "config": "cur5_s3f1x_celtic_sea.json",
+  "env_config": "env_config_prog_v2.json",
+  "description": "cur5 s3f1x_celtic_sea: Stage 3 from Stage 1 at celtic_sea (no Stage 2), one seed (configuration of search trial 61)",
+  "est_hours_per_seed": 80,
+  "reuse": {
+   "from": "cur5_s1x_celtic_sea",
+   "n_stages": 2,
+   "require_promoted": true
+  }
+ },
+ "cur5_s3f1x_grand_banks": {
+  "config": "cur5_s3f1x_grand_banks.json",
+  "env_config": "env_config_prog_v2.json",
+  "description": "cur5 s3f1x_grand_banks: Stage 3 from Stage 1 at grand_banks (no Stage 2), one seed (configuration of search trial 61)",
+  "est_hours_per_seed": 80,
+  "reuse": {
+   "from": "cur5_s1x_grand_banks",
+   "n_stages": 2,
+   "require_promoted": true
+  }
+ },
+ "cur5_s3f1x_nw_australia": {
+  "config": "cur5_s3f1x_nw_australia.json",
+  "env_config": "env_config_prog_v2.json",
+  "description": "cur5 s3f1x_nw_australia: Stage 3 from Stage 1 at nw_australia (no Stage 2), one seed (configuration of search trial 61)",
+  "est_hours_per_seed": 80,
+  "reuse": {
+   "from": "cur5_s1x_nw_australia",
+   "n_stages": 2,
+   "require_promoted": true
+  }
+ },
+ "cur5_s3f1x_north_sea": {
+  "config": "cur5_s3f1x_north_sea.json",
+  "env_config": "env_config_prog_v2.json",
+  "description": "cur5 s3f1x_north_sea: Stage 3 from Stage 1 at north_sea (no Stage 2), one seed (configuration of search trial 61)",
+  "est_hours_per_seed": 80,
+  "reuse": {
+   "from": "cur5_s1x_north_sea",
+   "n_stages": 2,
+   "require_promoted": true
+  }
+ },
+ "cur5_s3f1x_yellow_sea": {
+  "config": "cur5_s3f1x_yellow_sea.json",
+  "env_config": "env_config_prog_v2.json",
+  "description": "cur5 s3f1x_yellow_sea: Stage 3 from Stage 1 at yellow_sea (no Stage 2), one seed (configuration of search trial 61)",
+  "est_hours_per_seed": 80,
+  "reuse": {
+   "from": "cur5_s1x_yellow_sea",
+   "n_stages": 2,
+   "require_promoted": true
+  }
+ },
+ "cur5_s3f1x_persian_gulf": {
+  "config": "cur5_s3f1x_persian_gulf.json",
+  "env_config": "env_config_prog_v2.json",
+  "description": "cur5 s3f1x_persian_gulf: Stage 3 from Stage 1 at persian_gulf (no Stage 2), one seed (configuration of search trial 61)",
+  "est_hours_per_seed": 80,
+  "reuse": {
+   "from": "cur5_s1x_persian_gulf",
+   "n_stages": 2,
+   "require_promoted": true
+  }
+ },
+ "cur5_s4bf1x_ne_pacific": {
+  "config": "cur5_s4bf1x_ne_pacific.json",
+  "env_config": "env_config_prog_v2.json",
+  "description": "cur5 s4bf1x_ne_pacific: Stage 4b from Stage 1 at ne_pacific (no Stage 2), one seed (configuration of search trial 61)",
+  "est_hours_per_seed": 12,
+  "reuse": {
+   "from": "cur5_s1x_ne_pacific",
+   "n_stages": 2,
+   "require_promoted": true
+  }
+ },
+ "cur5_s4af1x_ne_pacific": {
+  "config": "cur5_s4af1x_ne_pacific.json",
+  "env_config": "env_config_prog_v2.json",
+  "description": "cur5 s4af1x_ne_pacific: Stage 4a from the Stage 3 follow-on of Stage 1 at ne_pacific, one seed (configuration of search trial 61)",
+  "est_hours_per_seed": 80,
+  "reuse": {
+   "from": "cur5_s3f1x_ne_pacific",
+   "n_stages": 3,
+   "require_promoted": true,
+   "gate_model": true
+  }
+ },
+ "cur5_s4bf1x_indian_ocean": {
+  "config": "cur5_s4bf1x_indian_ocean.json",
+  "env_config": "env_config_prog_v2.json",
+  "description": "cur5 s4bf1x_indian_ocean: Stage 4b from Stage 1 at indian_ocean (no Stage 2), one seed (configuration of search trial 61)",
+  "est_hours_per_seed": 12,
+  "reuse": {
+   "from": "cur5_s1x_indian_ocean",
+   "n_stages": 2,
+   "require_promoted": true
+  }
+ },
+ "cur5_s4af1x_indian_ocean": {
+  "config": "cur5_s4af1x_indian_ocean.json",
+  "env_config": "env_config_prog_v2.json",
+  "description": "cur5 s4af1x_indian_ocean: Stage 4a from the Stage 3 follow-on of Stage 1 at indian_ocean, one seed (configuration of search trial 61)",
+  "est_hours_per_seed": 80,
+  "reuse": {
+   "from": "cur5_s3f1x_indian_ocean",
+   "n_stages": 3,
+   "require_promoted": true,
+   "gate_model": true
+  }
+ },
+ "cur5_s4bf1x_celtic_sea": {
+  "config": "cur5_s4bf1x_celtic_sea.json",
+  "env_config": "env_config_prog_v2.json",
+  "description": "cur5 s4bf1x_celtic_sea: Stage 4b from Stage 1 at celtic_sea (no Stage 2), one seed (configuration of search trial 61)",
+  "est_hours_per_seed": 12,
+  "reuse": {
+   "from": "cur5_s1x_celtic_sea",
+   "n_stages": 2,
+   "require_promoted": true
+  }
+ },
+ "cur5_s4af1x_celtic_sea": {
+  "config": "cur5_s4af1x_celtic_sea.json",
+  "env_config": "env_config_prog_v2.json",
+  "description": "cur5 s4af1x_celtic_sea: Stage 4a from the Stage 3 follow-on of Stage 1 at celtic_sea, one seed (configuration of search trial 61)",
+  "est_hours_per_seed": 80,
+  "reuse": {
+   "from": "cur5_s3f1x_celtic_sea",
+   "n_stages": 3,
+   "require_promoted": true,
+   "gate_model": true
+  }
+ },
+ "cur5_s4bf1x_grand_banks": {
+  "config": "cur5_s4bf1x_grand_banks.json",
+  "env_config": "env_config_prog_v2.json",
+  "description": "cur5 s4bf1x_grand_banks: Stage 4b from Stage 1 at grand_banks (no Stage 2), one seed (configuration of search trial 61)",
+  "est_hours_per_seed": 12,
+  "reuse": {
+   "from": "cur5_s1x_grand_banks",
+   "n_stages": 2,
+   "require_promoted": true
+  }
+ },
+ "cur5_s4af1x_grand_banks": {
+  "config": "cur5_s4af1x_grand_banks.json",
+  "env_config": "env_config_prog_v2.json",
+  "description": "cur5 s4af1x_grand_banks: Stage 4a from the Stage 3 follow-on of Stage 1 at grand_banks, one seed (configuration of search trial 61)",
+  "est_hours_per_seed": 80,
+  "reuse": {
+   "from": "cur5_s3f1x_grand_banks",
+   "n_stages": 3,
+   "require_promoted": true,
+   "gate_model": true
+  }
+ },
+ "cur5_s4bf1x_nw_australia": {
+  "config": "cur5_s4bf1x_nw_australia.json",
+  "env_config": "env_config_prog_v2.json",
+  "description": "cur5 s4bf1x_nw_australia: Stage 4b from Stage 1 at nw_australia (no Stage 2), one seed (configuration of search trial 61)",
+  "est_hours_per_seed": 12,
+  "reuse": {
+   "from": "cur5_s1x_nw_australia",
+   "n_stages": 2,
+   "require_promoted": true
+  }
+ },
+ "cur5_s4af1x_nw_australia": {
+  "config": "cur5_s4af1x_nw_australia.json",
+  "env_config": "env_config_prog_v2.json",
+  "description": "cur5 s4af1x_nw_australia: Stage 4a from the Stage 3 follow-on of Stage 1 at nw_australia, one seed (configuration of search trial 61)",
+  "est_hours_per_seed": 80,
+  "reuse": {
+   "from": "cur5_s3f1x_nw_australia",
+   "n_stages": 3,
+   "require_promoted": true,
+   "gate_model": true
+  }
+ },
+ "cur5_s4bf1x_north_sea": {
+  "config": "cur5_s4bf1x_north_sea.json",
+  "env_config": "env_config_prog_v2.json",
+  "description": "cur5 s4bf1x_north_sea: Stage 4b from Stage 1 at north_sea (no Stage 2), one seed (configuration of search trial 61)",
+  "est_hours_per_seed": 12,
+  "reuse": {
+   "from": "cur5_s1x_north_sea",
+   "n_stages": 2,
+   "require_promoted": true
+  }
+ },
+ "cur5_s4af1x_north_sea": {
+  "config": "cur5_s4af1x_north_sea.json",
+  "env_config": "env_config_prog_v2.json",
+  "description": "cur5 s4af1x_north_sea: Stage 4a from the Stage 3 follow-on of Stage 1 at north_sea, one seed (configuration of search trial 61)",
+  "est_hours_per_seed": 80,
+  "reuse": {
+   "from": "cur5_s3f1x_north_sea",
+   "n_stages": 3,
+   "require_promoted": true,
+   "gate_model": true
+  }
+ },
+ "cur5_s4bf1x_yellow_sea": {
+  "config": "cur5_s4bf1x_yellow_sea.json",
+  "env_config": "env_config_prog_v2.json",
+  "description": "cur5 s4bf1x_yellow_sea: Stage 4b from Stage 1 at yellow_sea (no Stage 2), one seed (configuration of search trial 61)",
+  "est_hours_per_seed": 12,
+  "reuse": {
+   "from": "cur5_s1x_yellow_sea",
+   "n_stages": 2,
+   "require_promoted": true
+  }
+ },
+ "cur5_s4af1x_yellow_sea": {
+  "config": "cur5_s4af1x_yellow_sea.json",
+  "env_config": "env_config_prog_v2.json",
+  "description": "cur5 s4af1x_yellow_sea: Stage 4a from the Stage 3 follow-on of Stage 1 at yellow_sea, one seed (configuration of search trial 61)",
+  "est_hours_per_seed": 80,
+  "reuse": {
+   "from": "cur5_s3f1x_yellow_sea",
+   "n_stages": 3,
+   "require_promoted": true,
+   "gate_model": true
+  }
+ },
+ "cur5_s4bf1x_persian_gulf": {
+  "config": "cur5_s4bf1x_persian_gulf.json",
+  "env_config": "env_config_prog_v2.json",
+  "description": "cur5 s4bf1x_persian_gulf: Stage 4b from Stage 1 at persian_gulf (no Stage 2), one seed (configuration of search trial 61)",
+  "est_hours_per_seed": 12,
+  "reuse": {
+   "from": "cur5_s1x_persian_gulf",
+   "n_stages": 2,
+   "require_promoted": true
+  }
+ },
+ "cur5_s4af1x_persian_gulf": {
+  "config": "cur5_s4af1x_persian_gulf.json",
+  "env_config": "env_config_prog_v2.json",
+  "description": "cur5 s4af1x_persian_gulf: Stage 4a from the Stage 3 follow-on of Stage 1 at persian_gulf, one seed (configuration of search trial 61)",
+  "est_hours_per_seed": 80,
+  "reuse": {
+   "from": "cur5_s3f1x_persian_gulf",
+   "n_stages": 3,
+   "require_promoted": true,
+   "gate_model": true
+  }
+ },
+ "cur5_s0x_atl3": {
+  "config": "cur5_s0x_atl3.json",
+  "env_config": "env_config_prog_v2.json",
+  "description": "cur5 s0x_atl3: Stage 0 in the water of atl3, then Stage 1 at atl3 (does Stage 0 in the deep domain slow Stage 1?) (configuration of search trial 61)",
+  "est_hours_per_seed": 12
+ },
+ "cur5_s0x_ne_pacific": {
+  "config": "cur5_s0x_ne_pacific.json",
+  "env_config": "env_config_prog_v2.json",
+  "description": "cur5 s0x_ne_pacific: Stage 0 in the water of ne_pacific, then Stage 1 at ne_pacific (does Stage 0 in the deep domain slow Stage 1?) (configuration of search trial 61)",
+  "est_hours_per_seed": 12
+ },
+ "cur5_s0x_indian_ocean": {
+  "config": "cur5_s0x_indian_ocean.json",
+  "env_config": "env_config_prog_v2.json",
+  "description": "cur5 s0x_indian_ocean: Stage 0 in the water of indian_ocean, then Stage 1 at indian_ocean (does Stage 0 in the deep domain slow Stage 1?) (configuration of search trial 61)",
+  "est_hours_per_seed": 12
+ },
+ "cur5_s0x_celtic_sea": {
+  "config": "cur5_s0x_celtic_sea.json",
+  "env_config": "env_config_prog_v2.json",
+  "description": "cur5 s0x_celtic_sea: Stage 0 in the water of celtic_sea, then Stage 1 at celtic_sea (does Stage 0 in the deep domain slow Stage 1?) (configuration of search trial 61)",
+  "est_hours_per_seed": 12
+ },
+ "cur5_s0x_grand_banks": {
+  "config": "cur5_s0x_grand_banks.json",
+  "env_config": "env_config_prog_v2.json",
+  "description": "cur5 s0x_grand_banks: Stage 0 in the water of grand_banks, then Stage 1 at grand_banks (does Stage 0 in the deep domain slow Stage 1?) (configuration of search trial 61)",
+  "est_hours_per_seed": 12
+ },
+ "cur5_s0x_nw_australia": {
+  "config": "cur5_s0x_nw_australia.json",
+  "env_config": "env_config_prog_v2.json",
+  "description": "cur5 s0x_nw_australia: Stage 0 in the water of nw_australia, then Stage 1 at nw_australia (does Stage 0 in the deep domain slow Stage 1?) (configuration of search trial 61)",
+  "est_hours_per_seed": 12
+ },
+ "cur5_s0x_north_sea": {
+  "config": "cur5_s0x_north_sea.json",
+  "env_config": "env_config_prog_v2.json",
+  "description": "cur5 s0x_north_sea: Stage 0 in the water of north_sea, then Stage 1 at north_sea (does Stage 0 in the deep domain slow Stage 1?) (configuration of search trial 61)",
+  "est_hours_per_seed": 12
+ },
+ "cur5_s0x_yellow_sea": {
+  "config": "cur5_s0x_yellow_sea.json",
+  "env_config": "env_config_prog_v2.json",
+  "description": "cur5 s0x_yellow_sea: Stage 0 in the water of yellow_sea, then Stage 1 at yellow_sea (does Stage 0 in the deep domain slow Stage 1?) (configuration of search trial 61)",
+  "est_hours_per_seed": 12
+ },
+ "cur5_s0x_persian_gulf": {
+  "config": "cur5_s0x_persian_gulf.json",
+  "env_config": "env_config_prog_v2.json",
+  "description": "cur5 s0x_persian_gulf: Stage 0 in the water of persian_gulf, then Stage 1 at persian_gulf (does Stage 0 in the deep domain slow Stage 1?) (configuration of search trial 61)",
+  "est_hours_per_seed": 12
+ },
+ "cur5_s3x0_atl3": {
+  "config": "cur5_s3x0_atl3.json",
+  "env_config": "env_config_prog_v2.json",
+  "description": "cur5 s3x0_atl3: Stage 0 and Stage 1 at atl3, then range-dependent Stage 3 at atl3 alone (test) (configuration of search trial 61)",
+  "est_hours_per_seed": 80,
+  "reuse": {
+   "from": "cur5_s0x_atl3",
+   "n_stages": 2
+  }
+ },
+ "cur5_s4bx0_atl3": {
+  "config": "cur5_s4bx0_atl3.json",
+  "env_config": "env_config_prog_v2.json",
+  "description": "cur5 s4bx0_atl3: Stage 0 and Stage 1 at atl3, then range-independent Stage 4b at atl3 alone (test) (configuration of search trial 61)",
+  "est_hours_per_seed": 12,
+  "reuse": {
+   "from": "cur5_s0x_atl3",
+   "n_stages": 2
+  }
+ },
+ "cur5_s4ax0_atl3": {
+  "config": "cur5_s4ax0_atl3.json",
+  "env_config": "env_config_prog_v2.json",
+  "description": "cur5 s4ax0_atl3: Stage 0, Stage 1 and Stage 3 at atl3, then range-dependent Stage 4a at atl3 alone (test) (configuration of search trial 61)",
+  "est_hours_per_seed": 80,
+  "reuse": {
+   "from": "cur5_s3x0_atl3",
+   "n_stages": 3,
+   "gate_model": true
+  }
+ },
+ "cur5_s3x0_ne_pacific": {
+  "config": "cur5_s3x0_ne_pacific.json",
+  "env_config": "env_config_prog_v2.json",
+  "description": "cur5 s3x0_ne_pacific: Stage 0 and Stage 1 at ne_pacific, then range-dependent Stage 3 at ne_pacific alone (test) (configuration of search trial 61)",
+  "est_hours_per_seed": 80,
+  "reuse": {
+   "from": "cur5_s0x_ne_pacific",
+   "n_stages": 2
+  }
+ },
+ "cur5_s4bx0_ne_pacific": {
+  "config": "cur5_s4bx0_ne_pacific.json",
+  "env_config": "env_config_prog_v2.json",
+  "description": "cur5 s4bx0_ne_pacific: Stage 0 and Stage 1 at ne_pacific, then range-independent Stage 4b at ne_pacific alone (test) (configuration of search trial 61)",
+  "est_hours_per_seed": 12,
+  "reuse": {
+   "from": "cur5_s0x_ne_pacific",
+   "n_stages": 2
+  }
+ },
+ "cur5_s4ax0_ne_pacific": {
+  "config": "cur5_s4ax0_ne_pacific.json",
+  "env_config": "env_config_prog_v2.json",
+  "description": "cur5 s4ax0_ne_pacific: Stage 0, Stage 1 and Stage 3 at ne_pacific, then range-dependent Stage 4a at ne_pacific alone (test) (configuration of search trial 61)",
+  "est_hours_per_seed": 80,
+  "reuse": {
+   "from": "cur5_s3x0_ne_pacific",
+   "n_stages": 3,
+   "gate_model": true
+  }
+ },
+ "cur5_s3x0_indian_ocean": {
+  "config": "cur5_s3x0_indian_ocean.json",
+  "env_config": "env_config_prog_v2.json",
+  "description": "cur5 s3x0_indian_ocean: Stage 0 and Stage 1 at indian_ocean, then range-dependent Stage 3 at indian_ocean alone (test) (configuration of search trial 61)",
+  "est_hours_per_seed": 80,
+  "reuse": {
+   "from": "cur5_s0x_indian_ocean",
+   "n_stages": 2
+  }
+ },
+ "cur5_s4bx0_indian_ocean": {
+  "config": "cur5_s4bx0_indian_ocean.json",
+  "env_config": "env_config_prog_v2.json",
+  "description": "cur5 s4bx0_indian_ocean: Stage 0 and Stage 1 at indian_ocean, then range-independent Stage 4b at indian_ocean alone (test) (configuration of search trial 61)",
+  "est_hours_per_seed": 12,
+  "reuse": {
+   "from": "cur5_s0x_indian_ocean",
+   "n_stages": 2
+  }
+ },
+ "cur5_s4ax0_indian_ocean": {
+  "config": "cur5_s4ax0_indian_ocean.json",
+  "env_config": "env_config_prog_v2.json",
+  "description": "cur5 s4ax0_indian_ocean: Stage 0, Stage 1 and Stage 3 at indian_ocean, then range-dependent Stage 4a at indian_ocean alone (test) (configuration of search trial 61)",
+  "est_hours_per_seed": 80,
+  "reuse": {
+   "from": "cur5_s3x0_indian_ocean",
+   "n_stages": 3,
+   "gate_model": true
+  }
+ },
+ "cur5_s3x0_celtic_sea": {
+  "config": "cur5_s3x0_celtic_sea.json",
+  "env_config": "env_config_prog_v2.json",
+  "description": "cur5 s3x0_celtic_sea: Stage 0 and Stage 1 at celtic_sea, then range-dependent Stage 3 at celtic_sea alone (test) (configuration of search trial 61)",
+  "est_hours_per_seed": 80,
+  "reuse": {
+   "from": "cur5_s0x_celtic_sea",
+   "n_stages": 2
+  }
+ },
+ "cur5_s4bx0_celtic_sea": {
+  "config": "cur5_s4bx0_celtic_sea.json",
+  "env_config": "env_config_prog_v2.json",
+  "description": "cur5 s4bx0_celtic_sea: Stage 0 and Stage 1 at celtic_sea, then range-independent Stage 4b at celtic_sea alone (test) (configuration of search trial 61)",
+  "est_hours_per_seed": 12,
+  "reuse": {
+   "from": "cur5_s0x_celtic_sea",
+   "n_stages": 2
+  }
+ },
+ "cur5_s4ax0_celtic_sea": {
+  "config": "cur5_s4ax0_celtic_sea.json",
+  "env_config": "env_config_prog_v2.json",
+  "description": "cur5 s4ax0_celtic_sea: Stage 0, Stage 1 and Stage 3 at celtic_sea, then range-dependent Stage 4a at celtic_sea alone (test) (configuration of search trial 61)",
+  "est_hours_per_seed": 80,
+  "reuse": {
+   "from": "cur5_s3x0_celtic_sea",
+   "n_stages": 3,
+   "gate_model": true
+  }
+ },
+ "cur5_s3x0_grand_banks": {
+  "config": "cur5_s3x0_grand_banks.json",
+  "env_config": "env_config_prog_v2.json",
+  "description": "cur5 s3x0_grand_banks: Stage 0 and Stage 1 at grand_banks, then range-dependent Stage 3 at grand_banks alone (test) (configuration of search trial 61)",
+  "est_hours_per_seed": 80,
+  "reuse": {
+   "from": "cur5_s0x_grand_banks",
+   "n_stages": 2
+  }
+ },
+ "cur5_s4bx0_grand_banks": {
+  "config": "cur5_s4bx0_grand_banks.json",
+  "env_config": "env_config_prog_v2.json",
+  "description": "cur5 s4bx0_grand_banks: Stage 0 and Stage 1 at grand_banks, then range-independent Stage 4b at grand_banks alone (test) (configuration of search trial 61)",
+  "est_hours_per_seed": 12,
+  "reuse": {
+   "from": "cur5_s0x_grand_banks",
+   "n_stages": 2
+  }
+ },
+ "cur5_s4ax0_grand_banks": {
+  "config": "cur5_s4ax0_grand_banks.json",
+  "env_config": "env_config_prog_v2.json",
+  "description": "cur5 s4ax0_grand_banks: Stage 0, Stage 1 and Stage 3 at grand_banks, then range-dependent Stage 4a at grand_banks alone (test) (configuration of search trial 61)",
+  "est_hours_per_seed": 80,
+  "reuse": {
+   "from": "cur5_s3x0_grand_banks",
+   "n_stages": 3,
+   "gate_model": true
+  }
+ },
+ "cur5_s3x0_nw_australia": {
+  "config": "cur5_s3x0_nw_australia.json",
+  "env_config": "env_config_prog_v2.json",
+  "description": "cur5 s3x0_nw_australia: Stage 0 and Stage 1 at nw_australia, then range-dependent Stage 3 at nw_australia alone (test) (configuration of search trial 61)",
+  "est_hours_per_seed": 80,
+  "reuse": {
+   "from": "cur5_s0x_nw_australia",
+   "n_stages": 2
+  }
+ },
+ "cur5_s4bx0_nw_australia": {
+  "config": "cur5_s4bx0_nw_australia.json",
+  "env_config": "env_config_prog_v2.json",
+  "description": "cur5 s4bx0_nw_australia: Stage 0 and Stage 1 at nw_australia, then range-independent Stage 4b at nw_australia alone (test) (configuration of search trial 61)",
+  "est_hours_per_seed": 12,
+  "reuse": {
+   "from": "cur5_s0x_nw_australia",
+   "n_stages": 2
+  }
+ },
+ "cur5_s4ax0_nw_australia": {
+  "config": "cur5_s4ax0_nw_australia.json",
+  "env_config": "env_config_prog_v2.json",
+  "description": "cur5 s4ax0_nw_australia: Stage 0, Stage 1 and Stage 3 at nw_australia, then range-dependent Stage 4a at nw_australia alone (test) (configuration of search trial 61)",
+  "est_hours_per_seed": 80,
+  "reuse": {
+   "from": "cur5_s3x0_nw_australia",
+   "n_stages": 3,
+   "gate_model": true
+  }
+ },
+ "cur5_s3x0_north_sea": {
+  "config": "cur5_s3x0_north_sea.json",
+  "env_config": "env_config_prog_v2.json",
+  "description": "cur5 s3x0_north_sea: Stage 0 and Stage 1 at north_sea, then range-dependent Stage 3 at north_sea alone (test) (configuration of search trial 61)",
+  "est_hours_per_seed": 80,
+  "reuse": {
+   "from": "cur5_s0x_north_sea",
+   "n_stages": 2
+  }
+ },
+ "cur5_s4bx0_north_sea": {
+  "config": "cur5_s4bx0_north_sea.json",
+  "env_config": "env_config_prog_v2.json",
+  "description": "cur5 s4bx0_north_sea: Stage 0 and Stage 1 at north_sea, then range-independent Stage 4b at north_sea alone (test) (configuration of search trial 61)",
+  "est_hours_per_seed": 12,
+  "reuse": {
+   "from": "cur5_s0x_north_sea",
+   "n_stages": 2
+  }
+ },
+ "cur5_s4ax0_north_sea": {
+  "config": "cur5_s4ax0_north_sea.json",
+  "env_config": "env_config_prog_v2.json",
+  "description": "cur5 s4ax0_north_sea: Stage 0, Stage 1 and Stage 3 at north_sea, then range-dependent Stage 4a at north_sea alone (test) (configuration of search trial 61)",
+  "est_hours_per_seed": 80,
+  "reuse": {
+   "from": "cur5_s3x0_north_sea",
+   "n_stages": 3,
+   "gate_model": true
+  }
+ },
+ "cur5_s3x0_yellow_sea": {
+  "config": "cur5_s3x0_yellow_sea.json",
+  "env_config": "env_config_prog_v2.json",
+  "description": "cur5 s3x0_yellow_sea: Stage 0 and Stage 1 at yellow_sea, then range-dependent Stage 3 at yellow_sea alone (test) (configuration of search trial 61)",
+  "est_hours_per_seed": 80,
+  "reuse": {
+   "from": "cur5_s0x_yellow_sea",
+   "n_stages": 2
+  }
+ },
+ "cur5_s4bx0_yellow_sea": {
+  "config": "cur5_s4bx0_yellow_sea.json",
+  "env_config": "env_config_prog_v2.json",
+  "description": "cur5 s4bx0_yellow_sea: Stage 0 and Stage 1 at yellow_sea, then range-independent Stage 4b at yellow_sea alone (test) (configuration of search trial 61)",
+  "est_hours_per_seed": 12,
+  "reuse": {
+   "from": "cur5_s0x_yellow_sea",
+   "n_stages": 2
+  }
+ },
+ "cur5_s4ax0_yellow_sea": {
+  "config": "cur5_s4ax0_yellow_sea.json",
+  "env_config": "env_config_prog_v2.json",
+  "description": "cur5 s4ax0_yellow_sea: Stage 0, Stage 1 and Stage 3 at yellow_sea, then range-dependent Stage 4a at yellow_sea alone (test) (configuration of search trial 61)",
+  "est_hours_per_seed": 80,
+  "reuse": {
+   "from": "cur5_s3x0_yellow_sea",
+   "n_stages": 3,
+   "gate_model": true
+  }
+ },
+ "cur5_s3x0_persian_gulf": {
+  "config": "cur5_s3x0_persian_gulf.json",
+  "env_config": "env_config_prog_v2.json",
+  "description": "cur5 s3x0_persian_gulf: Stage 0 and Stage 1 at persian_gulf, then range-dependent Stage 3 at persian_gulf alone (test) (configuration of search trial 61)",
+  "est_hours_per_seed": 80,
+  "reuse": {
+   "from": "cur5_s0x_persian_gulf",
+   "n_stages": 2
+  }
+ },
+ "cur5_s4bx0_persian_gulf": {
+  "config": "cur5_s4bx0_persian_gulf.json",
+  "env_config": "env_config_prog_v2.json",
+  "description": "cur5 s4bx0_persian_gulf: Stage 0 and Stage 1 at persian_gulf, then range-independent Stage 4b at persian_gulf alone (test) (configuration of search trial 61)",
+  "est_hours_per_seed": 12,
+  "reuse": {
+   "from": "cur5_s0x_persian_gulf",
+   "n_stages": 2
+  }
+ },
+ "cur5_s4ax0_persian_gulf": {
+  "config": "cur5_s4ax0_persian_gulf.json",
+  "env_config": "env_config_prog_v2.json",
+  "description": "cur5 s4ax0_persian_gulf: Stage 0, Stage 1 and Stage 3 at persian_gulf, then range-dependent Stage 4a at persian_gulf alone (test) (configuration of search trial 61)",
+  "est_hours_per_seed": 80,
+  "reuse": {
+   "from": "cur5_s3x0_persian_gulf",
+   "n_stages": 3,
+   "gate_model": true
+  }
+ },
+ "cur5_s2f1d": {
+  "config": "cur5_s2f1d.json",
+  "env_config": "env_config_prog_v2.json",
+  "description": "cur5 s2f1d: Stage 2 from the from-scratch Stage 1 (no Stage 0), to the plateau (test) (configuration of search trial 61)",
+  "est_hours_per_seed": 12,
+  "reuse": {
+   "from": "cur5_s1d",
+   "n_stages": 1,
+   "require_promoted": true
+  }
+ },
+ "cur5_s3f1d": {
+  "config": "cur5_s3f1d.json",
+  "env_config": "env_config_prog_v2.json",
+  "description": "cur5 s3f1d: Stage 3 from the threshold checkpoint of the Stage 2 without Stage 0 (test) (configuration of search trial 61)",
+  "est_hours_per_seed": 80,
+  "reuse": {
+   "from": "cur5_s2f1d",
+   "n_stages": 2,
+   "gate_model": true
+  }
+ }
+}

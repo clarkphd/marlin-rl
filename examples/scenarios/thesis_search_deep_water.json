@@ -1,0 +1,160 @@
+{
+    "_description": "The search problem of the thesis, with only what a vehicle could know. A 40 km box of deep ocean (Munk profile, flat seabed at 3900 m), a 100 Hz source of 190 dB at 500 m, noise of 90 dB, a vehicle at 1 m/s with 500 s steps, 112 heading-and-dive actions, detection at 10 dB and 120 h of endurance; success is coming within 3 km of the source. Propagation is a range-independent parabolic equation field. The vehicle navigates by dead reckoning, runs a particle tracker and sees a signal-to-noise ratio only when it has a detection.",
+    "time_step_s": 500.0,
+    "ocean": {
+        "type": "idealised",
+        "x_km": 40.0,
+        "y_km": 40.0,
+        "z_m": 4000.0,
+        "sound_speed": "munk",
+        "bathymetry": {
+            "type": "flat",
+            "depth_m": 3900.0
+        }
+    },
+    "propagation": {
+        "model": {
+            "type": "ram",
+            "depth_decimation": 4
+        },
+        "mode": "range_independent",
+        "spacing_m": 50.0
+    },
+    "noise": {
+        "type": "constant",
+        "level_db": 90.0
+    },
+    "platforms": [
+        {
+            "id": "source",
+            "roles": [
+                "target"
+            ],
+            "placement": {
+                "type": "random",
+                "depth_m": 500.0,
+                "shallow_fraction": 0.5
+            },
+            "tones": [
+                {
+                    "frequency_hz": 100.0,
+                    "level_db": 190.0
+                }
+            ]
+        },
+        {
+            "id": "vehicle",
+            "roles": [
+                "searcher"
+            ],
+            "placement": {
+                "type": "random",
+                "depth_m": 100.0,
+                "shallow_fraction": 0.25,
+                "min_separation_m": {
+                    "source": 9000.0
+                },
+                "min_separation_fraction": 0.25
+            },
+            "dynamics": {
+                "type": "ideal",
+                "speed_m_s": 1.0
+            },
+            "actions": {
+                "type": "heading_dive",
+                "n_headings": 16,
+                "dive_angles_deg": [
+                    3,
+                    6,
+                    9
+                ]
+            },
+            "sensors": {
+                "sonar": {
+                    "type": "passive_sonar",
+                    "detector": {
+                        "type": "threshold",
+                        "threshold_db": 10.0
+                    },
+                    "snr_noise_db": 2.0
+                }
+            },
+            "navigator": {
+                "type": "dead_reckoning"
+            },
+            "estimators": {
+                "tracker": {
+                    "type": "particle",
+                    "n_particles": 4000,
+                    "source_level_db": 190.0,
+                    "snr_sigma_db": 6.0,
+                    "detection_threshold_db": 10.0,
+                    "depth_prior_m": [
+                        500.0,
+                        500.0
+                    ],
+                    "roughening_m": 150.0,
+                    "model": "world",
+                    "reciprocal": false
+                }
+            },
+            "report_sensor": "sonar"
+        }
+    ],
+    "task": {
+        "type": "localise",
+        "arrival_radius_m": 3000.0,
+        "max_steps": 864,
+        "shared_reward": true,
+        "error_tolerance_m": 1000.0,
+        "spread_tolerance_m": 2000.0,
+        "reward": [
+            {
+                "type": "localisation_gain",
+                "scale_m": 2000.0
+            },
+            {
+                "type": "event",
+                "name": "success",
+                "value": 10.0
+            },
+            {
+                "type": "step",
+                "value": -0.02
+            }
+        ],
+        "observation": [
+            {
+                "type": "position",
+                "horizontal_m": 40000.0,
+                "depth_m": 4000.0
+            },
+            {
+                "type": "heading",
+                "encoding": "sincos"
+            },
+            {
+                "type": "snr"
+            },
+            {
+                "type": "estimate",
+                "range_m": 40000.0
+            },
+            {
+                "type": "belief_map",
+                "n_bearings": 8,
+                "range_edges_km": [
+                    3.0,
+                    8.0,
+                    20.0
+                ]
+            },
+            {
+                "type": "history",
+                "steps": 8,
+                "horizontal_m": 40000.0,
+                "depth_m": 4000.0
+            }
+        ]
+    }
+}

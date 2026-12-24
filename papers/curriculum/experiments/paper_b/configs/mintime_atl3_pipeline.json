@@ -1,0 +1,279 @@
+{
+    "_description": "ARM B-ATL3 — mismatch curriculum IN THE ATL3 REGION (train robustness where the ATL3 paper measured real variability). v2 ladder shape learned from the NA S7a collapse (S4 policy = 10% on a new ocean even at lambda=0): S1-S4 identical to mintime_curriculum (stage dirs reused per seed, runner skip-loads), then S4b BRIDGE (real ATL3 ocean + real GEBCO bathymetry, FIXED median profile, lambda=0) absorbs the world change alone, then the severity ramp 0.33/0.66/1.0 varies ONLY SSP variability. Patch: 0.4x0.4 deg at (0N, 10W), ~44x44 km, depths 4130-5267 m — geometry-matched to S4's 40x40 km. Pool: naive CMEMS daily profiles (sigma_target null — RMSD-derived calibration for ATL3 pending, Friday item); severity is lambda x measured pool sigma.",
+    "algorithm": "PPO",
+    "policy": "MlpPolicy",
+    "total_timesteps": 530000000,
+    "n_envs": 8,
+    "seed": 42,
+    "device": "auto",
+    "hyperparams": {
+        "learning_rate": 3.29e-4,
+        "ppo_n_steps": 4096,
+        "batch_size": 256,
+        "ppo_n_epochs": 5,
+        "gamma": 0.95,
+        "gae_lambda": 0.95,
+        "clip_range": 0.2,
+        "ent_coef": 0.00184,
+        "vf_coef": 0.5,
+        "max_grad_norm": 0.5,
+        "net_arch": [256, 256]
+    },
+    "eval": {
+        "eval_freq": 1000000,
+        "n_eval_episodes": 100,
+        "deterministic": true,
+        "gif_freq": 0
+    },
+    "checkpoint": {
+        "save_freq": 5000000,
+        "save_dir": "checkpoints/paper_b/"
+    },
+    "wandb": {
+        "enabled": true,
+        "project": "marlin-paper-b-v31",
+        "entity": null,
+        "run_name": null,
+        "tags": ["paper-b", "v31", "mintime", "atl3", "s7-ramp", "gebco"]
+    },
+    "curriculum": {
+        "enabled": true,
+        "stop_on_failure": true,
+        "target_stage": "S7atl3_r100_mismatch",
+        "consolidate_to_total": null,
+        "stages": [
+            {
+                "name": "S1_fixed_fixed",
+                "env_overrides": {
+                    "propagation": {"model": "spherical"},
+                    "source": {
+                        "frequency_hz": 100.0,
+                        "position_m": [30000.0, 30000.0, 500.0]
+                    },
+                    "platform": {"position_m": [5000.0, 5000.0, 100.0]}
+                },
+                "timesteps": 10000000,
+                "success_threshold": 0.7,
+                "min_reward": 200,
+                "min_timesteps": 1000000,
+                "eval_freq": 500000,
+                "n_eval_episodes": 100,
+                "promotion_rule": "lcb95",
+                "optuna_trials": 0
+            },
+            {
+                "name": "S2_fixed_random",
+                "env_overrides": {
+                    "propagation": {"model": "spherical"},
+                    "source": {
+                        "frequency_hz": 100.0,
+                        "position_m": [30000.0, 30000.0, 500.0]
+                    },
+                    "platform": {"position_m": "random"}
+                },
+                "timesteps": 20000000,
+                "success_threshold": 0.7,
+                "min_reward": 200,
+                "min_timesteps": 1000000,
+                "eval_freq": 500000,
+                "n_eval_episodes": 100,
+                "promotion_rule": "lcb95",
+                "optuna_trials": 0
+            },
+            {
+                "name": "S3_random_random",
+                "env_overrides": {
+                    "propagation": {"model": "spherical"},
+                    "source": {
+                        "frequency_hz": 100.0,
+                        "position_m": "random"
+                    },
+                    "platform": {"position_m": "random"}
+                },
+                "timesteps": 200000000,
+                "success_threshold": 0.7,
+                "min_reward": 200,
+                "min_timesteps": 1000000,
+                "eval_freq": 500000,
+                "n_eval_episodes": 100,
+                "promotion_rule": "lcb95",
+                "optuna_trials": 0
+            },
+            {
+                "name": "S4_interp_pe",
+                "env_overrides": {
+                    "propagation": {"model": "pyram", "mode": "median"},
+                    "source": {
+                        "frequency_hz": 15.0,
+                        "position_m": "random"
+                    },
+                    "platform": {"position_m": "random"}
+                },
+                "timesteps": 100000000,
+                "success_threshold": 0.7,
+                "min_reward": 200,
+                "min_timesteps": 5000000,
+                "eval_freq": 1000000,
+                "n_eval_episodes": 100,
+                "promotion_rule": "lcb95",
+                "optuna_trials": 0
+            },
+            {
+                "name": "S4b_atl3_bridge",
+                "_description": "Bridge: real ATL3 ocean (CMEMS field + real GEBCO bathymetry from the local subset) with the FIXED median profile (lambda=0). Absorbs the Munk->ATL3 world change with zero SSP variability, so the following ramp isolates the mismatch axis. Lesson from the NA collapse: never change the world and the variability in the same stage.",
+                "env_overrides": {
+                    "propagation": {"model": "pyram", "mode": "median"},
+                    "source": {
+                        "frequency_hz": 15.0,
+                        "position_m": "random"
+                    },
+                    "platform": {"position_m": "random"},
+                    "ocean": {
+                        "type": "mismatch",
+                        "region": {
+                            "lat_min": -0.2,
+                            "lat_max": 0.2,
+                            "lon_min": -10.2,
+                            "lon_max": -9.8
+                        },
+                        "time": {"year": 2025, "month": 6, "day": 15},
+                        "gebco_path": "experiments/paper_b/cache/gebco_atl3_subset.nc",
+                        "ssp_mismatch": {
+                            "enabled": true,
+                            "sigma_target": null,
+                            "n_profiles": 250,
+                            "profile_cache": "experiments/paper_b/cache/atl3_train_tb.npz",
+                            "mismatch_scale": 0.0
+                        },
+                        "resolution": {"horizontal_m": 1000.0}
+                    }
+                },
+                "timesteps": 40000000,
+                "success_threshold": 0.6,
+                "min_reward": 100,
+                "min_timesteps": 2000000,
+                "eval_freq": 1000000,
+                "n_eval_episodes": 100,
+                "promotion_rule": "lcb95",
+                "optuna_trials": 0
+            },
+            {
+                "name": "S7atl3_r033_mismatch",
+                "env_overrides": {
+                    "propagation": {"model": "pyram", "mode": "median"},
+                    "source": {
+                        "frequency_hz": 15.0,
+                        "position_m": "random"
+                    },
+                    "platform": {"position_m": "random"},
+                    "ocean": {
+                        "type": "mismatch",
+                        "region": {
+                            "lat_min": -0.2,
+                            "lat_max": 0.2,
+                            "lon_min": -10.2,
+                            "lon_max": -9.8
+                        },
+                        "time": {"year": 2025, "month": 6, "day": 15},
+                        "gebco_path": "experiments/paper_b/cache/gebco_atl3_subset.nc",
+                        "ssp_mismatch": {
+                            "enabled": true,
+                            "sigma_target": null,
+                            "n_profiles": 250,
+                            "profile_cache": "experiments/paper_b/cache/atl3_train_tb.npz",
+                            "mismatch_scale": 0.33
+                        },
+                        "resolution": {"horizontal_m": 1000.0}
+                    }
+                },
+                "timesteps": 40000000,
+                "success_threshold": 0.6,
+                "min_reward": 100,
+                "min_timesteps": 5000000,
+                "eval_freq": 1000000,
+                "n_eval_episodes": 100,
+                "promotion_rule": "lcb95",
+                "optuna_trials": 0
+            },
+            {
+                "name": "S7atl3_r066_mismatch",
+                "env_overrides": {
+                    "propagation": {"model": "pyram", "mode": "median"},
+                    "source": {
+                        "frequency_hz": 15.0,
+                        "position_m": "random"
+                    },
+                    "platform": {"position_m": "random"},
+                    "ocean": {
+                        "type": "mismatch",
+                        "region": {
+                            "lat_min": -0.2,
+                            "lat_max": 0.2,
+                            "lon_min": -10.2,
+                            "lon_max": -9.8
+                        },
+                        "time": {"year": 2025, "month": 6, "day": 15},
+                        "gebco_path": "experiments/paper_b/cache/gebco_atl3_subset.nc",
+                        "ssp_mismatch": {
+                            "enabled": true,
+                            "sigma_target": null,
+                            "n_profiles": 250,
+                            "profile_cache": "experiments/paper_b/cache/atl3_train_tb.npz",
+                            "mismatch_scale": 0.66
+                        },
+                        "resolution": {"horizontal_m": 1000.0}
+                    }
+                },
+                "timesteps": 40000000,
+                "success_threshold": 0.6,
+                "min_reward": 100,
+                "min_timesteps": 5000000,
+                "eval_freq": 1000000,
+                "n_eval_episodes": 100,
+                "promotion_rule": "lcb95",
+                "optuna_trials": 0
+            },
+            {
+                "name": "S7atl3_r100_mismatch",
+                "_description": "Full severity; early_stop=false so the deployed checkpoint trains to budget (robustness-eval policy).",
+                "env_overrides": {
+                    "propagation": {"model": "pyram", "mode": "median"},
+                    "source": {
+                        "frequency_hz": 15.0,
+                        "position_m": "random"
+                    },
+                    "platform": {"position_m": "random"},
+                    "ocean": {
+                        "type": "mismatch",
+                        "region": {
+                            "lat_min": -0.2,
+                            "lat_max": 0.2,
+                            "lon_min": -10.2,
+                            "lon_max": -9.8
+                        },
+                        "time": {"year": 2025, "month": 6, "day": 15},
+                        "gebco_path": "experiments/paper_b/cache/gebco_atl3_subset.nc",
+                        "ssp_mismatch": {
+                            "enabled": true,
+                            "sigma_target": null,
+                            "n_profiles": 250,
+                            "profile_cache": "experiments/paper_b/cache/atl3_train_tb.npz",
+                            "mismatch_scale": 1.0
+                        },
+                        "resolution": {"horizontal_m": 1000.0}
+                    }
+                },
+                "timesteps": 120000000,
+                "success_threshold": 0.6,
+                "min_reward": 100,
+                "min_timesteps": 5000000,
+                "eval_freq": 1000000,
+                "n_eval_episodes": 100,
+                "promotion_rule": "lcb95",
+                "early_stop": false,
+                "optuna_trials": 0
+            }
+        ]
+    },
+    "seeds": [42, 43, 44, 45, 46]
+}

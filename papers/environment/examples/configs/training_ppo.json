@@ -1,0 +1,28 @@
+{
+    "$comment": "PPO settings for examples/configs/search_task.json, the same as examples/train_sb3_minimal.py. Use with `marlin run examples/configs/search_task.json -t examples/configs/training_ppo.json`. PPO and A2C take either action space; SAC and TD3 need platform.movement.type \"continuous\".",
+    "algorithm": "PPO",
+    "policy": "MlpPolicy",
+    "total_timesteps": 200000,
+    "n_envs": 8,
+    "hyperparams": {
+        "learning_rate": 0.0003,
+        "ppo_n_steps": 512,
+        "batch_size": 128,
+        "gamma": 0.995,
+        "net_arch": [
+            128,
+            128
+        ]
+    },
+    "eval": {
+        "eval_freq": 20000,
+        "n_eval_episodes": 20
+    },
+    "checkpoint": {
+        "save_freq": 50000,
+        "save_dir": "checkpoints"
+    },
+    "wandb": {
+        "enabled": false
+    }
+}

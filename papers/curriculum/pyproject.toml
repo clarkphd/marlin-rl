@@ -1,0 +1,98 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "marlin3"
+version = "3.1.0a1"
+description = "Marine Acoustic Reinforcement Learning INtelligence — an ocean-acoustic digital twin with in-loop detection-probability evaluation for passive-sonar planning and RL"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10,<3.14"
+authors = [{ name = "Edward Clark" }]
+keywords = ["underwater-acoustics", "reinforcement-learning", "sonar", "gymnasium", "pyram"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+
+dependencies = [
+    "numpy>=1.26,<3",
+    "scipy>=1.13",
+    "matplotlib>=3.9",
+    "gymnasium>=1.0",
+    "pydantic>=2.7",
+    "pyram>=1.2",
+    "xarray>=2024.1",
+    "netcdf4>=1.7",
+    "copernicusmarine>=2.0",
+    "utm>=0.7",
+    "pyproj>=3.6",
+    "geopy>=2.4",
+    "gsw>=3.6",
+    "pillow>=10",
+    "tqdm>=4.60",
+    "rich>=13",
+    "click>=8.1",
+    "stable-baselines3>=2.8.0",
+]
+
+[project.optional-dependencies]
+rl = [
+    "stable-baselines3>=2.3",
+    "torch>=2.1",
+    "wandb>=0.16",
+    "optuna>=3.5",
+    "tensorboard>=2.16",
+]
+gpu = ["cupyram>=0.3"]
+docs = [
+    "mkdocs-material>=9.5",
+    "mkdocstrings[python]>=0.24",
+    "mkdocs-mermaid2-plugin>=1.1",
+]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=5.0",
+    "ruff>=0.4",
+    "mypy>=1.10",
+    "pre-commit>=3.7",
+]
+## all extra temporarily removed to avoid self-reference in Poetry 2.x
+## all = ["marlin3[rl,docs,dev]"]
+
+[project.scripts]
+marlin = "marlin.cli.main:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/marlin"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "slow: marks tests as slow (deselect with '-m \"not slow\"')",
+    "cmems: requires CMEMS credentials",
+    "gpu: requires NVIDIA GPU + CuPyRAM",
+]
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 99
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.3",
+]

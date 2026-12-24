@@ -1,0 +1,140 @@
+{
+ "detection_limit_db": 90.0,
+ "input_limit_db": 70.0,
+ "frequency_hz": 15.0,
+ "profile_date": "2025-08-24",
+ "grid_m": [
+  1.5625,
+  25.0
+ ],
+ "sites": {
+  "atl3": {
+   "tag": "Atl",
+   "name": "ATL3",
+   "group": "Deep water",
+   "profile_date": "2025-08-24",
+   "source_depth_m": 500.0,
+   "transect_km": 58.83128419472075,
+   "seabed_m": [
+    4582.214501411991,
+    5216.721374433605
+   ],
+   "sediment_share_of_transect": {
+    "Clay": 1.0
+   },
+   "cutoff_depth_m": {},
+   "transect_deeper_than_cutoff_pct": null,
+   "receiver_depth_m": [
+    100.0,
+    100.0
+   ],
+   "limit_ends_km": 3.225,
+   "detection_ends_km": 5.875,
+   "detection_returns_km": 47.1,
+   "transect_at_or_above_30db_pct": 5.354866128346791,
+   "transect_10_to_30db_pct": 22.311942201444964,
+   "transect_without_detection_pct": 72.33319167020824,
+   "water_section_detectable_pct": 64.52745106808992,
+   "water_section_at_or_above_30db_pct": 5.376385640108742,
+   "limit_contour_max_km": 8.7
+  },
+  "grand_banks": {
+   "tag": "Grb",
+   "name": "Grand Banks",
+   "group": "Sand shelf",
+   "profile_date": "2025-08-24",
+   "source_depth_m": 33.99996426381617,
+   "transect_km": 58.83128419472075,
+   "seabed_m": [
+    60.88332261263481,
+    74.8579537242259
+   ],
+   "sediment_share_of_transect": {
+    "Sand": 1.0
+   },
+   "cutoff_depth_m": {
+    "sand": 47.306750574141226
+   },
+   "transect_deeper_than_cutoff_pct": 100.0,
+   "receiver_depth_m": [
+    15.221059366444024,
+    18.706639258376537
+   ],
+   "limit_ends_km": 4.85,
+   "detection_ends_km": 12.875,
+   "detection_returns_km": null,
+   "transect_at_or_above_30db_pct": 8.244793880152997,
+   "transect_10_to_30db_pct": 13.599660008499786,
+   "transect_without_detection_pct": 78.15554611134722,
+   "water_section_detectable_pct": 24.24782324223665,
+   "water_section_at_or_above_30db_pct": 10.208868085963058,
+   "limit_contour_max_km": 7.55
+  },
+  "celtic_sea": {
+   "tag": "Cel",
+   "name": "Celtic Sea",
+   "group": "Gravel shelf",
+   "profile_date": "2025-08-24",
+   "source_depth_m": 62.25018158830929,
+   "transect_km": 58.84662267284334,
+   "seabed_m": [
+    114.33976998738044,
+    134.42492095694297
+   ],
+   "sediment_share_of_transect": {
+    "Sand": 0.42675050985723995,
+    "Gravel": 0.57324949014276
+   },
+   "cutoff_depth_m": {
+    "gravel": 30.052739406706415,
+    "sand": 47.39463903091466
+   },
+   "transect_deeper_than_cutoff_pct": 100.0,
+   "receiver_depth_m": [
+    28.58494649671437,
+    33.604819244154264
+   ],
+   "limit_ends_km": 10.025,
+   "detection_ends_km": null,
+   "detection_returns_km": null,
+   "transect_at_or_above_30db_pct": 17.042073948151295,
+   "transect_10_to_30db_pct": 82.9579260518487,
+   "transect_without_detection_pct": 0.0,
+   "water_section_detectable_pct": 92.49401016225775,
+   "water_section_at_or_above_30db_pct": 22.09335960311526,
+   "limit_contour_max_km": 17.125
+  },
+  "north_sea": {
+   "tag": "Nse",
+   "name": "North Sea",
+   "group": "Shallow sea",
+   "profile_date": "2025-08-24",
+   "source_depth_m": 26.86877793524541,
+   "transect_km": 58.83128419472075,
+   "seabed_m": [
+    31.001195952564355,
+    65.801213952507
+   ],
+   "sediment_share_of_transect": {
+    "Sand": 1.0
+   },
+   "cutoff_depth_m": {
+    "sand": 47.52259307562765
+   },
+   "transect_deeper_than_cutoff_pct": 11.388747237803841,
+   "receiver_depth_m": [
+    7.750839624942816,
+    16.448309324199727
+   ],
+   "limit_ends_km": 2.1,
+   "detection_ends_km": 2.65,
+   "detection_returns_km": null,
+   "transect_at_or_above_30db_pct": 3.5699107522311944,
+   "transect_10_to_30db_pct": 0.8924776880577986,
+   "transect_without_detection_pct": 95.53761155971101,
+   "water_section_detectable_pct": 5.975356166973139,
+   "water_section_at_or_above_30db_pct": 4.902988537352421,
+   "limit_contour_max_km": 2.4
+  }
+ }
+}

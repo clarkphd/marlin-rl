@@ -1,0 +1,12 @@
+{
+ "seeds": [
+  42,
+  43,
+  44
+ ],
+ "drawn": "cross-site matrix only (output/paper_sitespec.json: cross)",
+ "size_in": [
+  5.45,
+  3.747
+ ]
+}

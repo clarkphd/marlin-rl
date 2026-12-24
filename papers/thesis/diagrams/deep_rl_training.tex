@@ -1,0 +1,11 @@
+\begin{tikzpicture}[
+    lbox/.style={rectangle, rounded corners=2pt, draw, align=center, text width=3.5cm, minimum height=1.05cm, inner sep=2pt, font=\ovfont, line width=0.6pt},
+    larr/.style={-{Stealth[length=2mm]}, line width=1pt}]
+    \node (agent) [lbox, fill=red!15] at (0,0) {Deep Q-network agent\\$Q(s,a;\boldsymbol{\theta})$};
+    \node (env) [lbox, fill=yellow!25] at (7.5,0) {Training\\environment};
+    \node (nn) [lbox, fill=purple!12] at (0,-2.6) {Network\\update};
+    \draw [larr, orange!85!black] (agent.north east) to[bend left=25] node[above, font=\ovfont] {action $a_t$} (env.north west);
+    \draw [larr, blue!70!black] (env.south west) to[bend left=25] node[below, font=\ovfont] {$s_{t+1}$, $r_{t+1}$} (agent.south east);
+    \draw [larr, cyan!60!black] (agent.south) -- node[right, font=\ovfont] {experience} (nn.north);
+    \draw [larr, red!80!black] (nn.west) to[bend left=50] node[left, font=\ovfont] {update $\boldsymbol{\theta}$} (agent.west);
+\end{tikzpicture}

@@ -1,0 +1,1483 @@
+{
+ "figure": "pcv4_mismatch_summary.pdf",
+ "script": "experiments/paper_c/figures/fig_pcv4_mismatch_summary.py",
+ "panel_a": {
+  "quantity": "pooled std of the per-depth estimate-minus-truth sound speed deviation over the wet column (m/s); the estimate is the same site's CMEMS GLO12 state earlier by the bin's age; each unordered pair of the 224 dated states counted once",
+  "source_script": "experiments/paper_c/figures/fig_pcv4_mismatch.py (load_record, pair_stats)",
+  "source_data": "the dated pools sites.SITES[site]['pool_train'] + ['pool_eval'] (listed per site), wet column from sites.site_report(site)",
+  "sigma_target_file": "experiments/paper_c/output/sigma_target_ch6.json (the chapter's recipe; sigma_target_m_s: valid CMEMS column, plotted; sigma_target_truth_column_m_s: the truth's column, listed for reference)",
+  "cross_check_max_abs_diff_vs_pcv4_mismatch_numbers_json": 0.0,
+  "bins": {
+   "1-7": {
+    "age_range_d": [
+     5,
+     6
+    ],
+    "age_median_d": 6.0,
+    "n_pairs": 223
+   },
+   "8-30": {
+    "age_range_d": [
+     11,
+     30
+    ],
+    "age_median_d": 18.0,
+    "n_pairs": 882
+   },
+   "31-90": {
+    "age_range_d": [
+     35,
+     88
+    ],
+    "age_median_d": 59.0,
+    "n_pairs": 2135
+   },
+   "91-365": {
+    "age_range_d": [
+     93,
+     364
+    ],
+    "age_median_d": 222.0,
+    "n_pairs": 8695
+   }
+  },
+  "plotted": "thin lines: sites; bold lines with markers: median of the regime's three sites at each bin; x at the bin's median age; brackets: sigma_target per site (ticks) and regime range",
+  "per_regime": {
+   "deep": {
+    "sites": [
+     "atl3",
+     "ne_pacific",
+     "indian_ocean"
+    ],
+    "pooled_std_range_m_s": {
+     "1-7": [
+      0.35798609151899774,
+      0.7197945881513993
+     ],
+     "8-30": [
+      0.6759557087690305,
+      1.0812553421976174
+     ],
+     "31-90": [
+      1.1046839490659348,
+      1.660570856114183
+     ],
+     "91-365": [
+      1.319651591822237,
+      2.109597783041214
+     ]
+    },
+    "pooled_std_median_m_s (bold line)": {
+     "1-7": 0.5576036318932657,
+     "8-30": 1.0516538517532334,
+     "31-90": 1.4729699142222688,
+     "91-365": 1.5833762792920323
+    },
+    "random_pair_range_m_s": [
+     1.283748998992744,
+     2.027407604189471
+    ],
+    "sigma_target_range_m_s (bracket)": [
+     1.3796413694831458,
+     1.4319640723539842
+    ],
+    "sigma_target_truth_column_range_m_s": [
+     1.3796413694831458,
+     1.4497575878702011
+    ],
+    "ratio_91_365_over_31_90_range": [
+     1.074954935605768,
+     1.2704051593304342
+    ]
+   },
+   "shelf": {
+    "sites": [
+     "celtic_sea",
+     "grand_banks",
+     "nw_australia"
+    ],
+    "pooled_std_range_m_s": {
+     "1-7": [
+      0.8582515683131606,
+      2.690395848261375
+     ],
+     "8-30": [
+      2.1080123519017153,
+      7.312998974593473
+     ],
+     "31-90": [
+      4.5731986990862845,
+      17.457936025420356
+     ],
+     "91-365": [
+      6.584413981433221,
+      25.073652465451154
+     ]
+    },
+    "pooled_std_median_m_s (bold line)": {
+     "1-7": 1.0839688601403374,
+     "8-30": 2.5178982956698475,
+     "31-90": 5.443094189672604,
+     "91-365": 7.917202334535127
+    },
+    "random_pair_range_m_s": [
+     5.979173745350835,
+     23.09356107611103
+    ],
+    "sigma_target_range_m_s (bracket)": [
+     2.5025417850538596,
+     4.090105791259189
+    ],
+    "sigma_target_truth_column_range_m_s": [
+     2.3785957159931503,
+     4.027165109765685
+    ],
+    "ratio_91_365_over_31_90_range": [
+     1.4362323489409983,
+     1.4545407554322218
+    ]
+   },
+   "shallow": {
+    "sites": [
+     "north_sea",
+     "yellow_sea",
+     "persian_gulf"
+    ],
+    "pooled_std_range_m_s": {
+     "1-7": [
+      1.3818719681659728,
+      1.921910784201138
+     ],
+     "8-30": [
+      3.4464384060664903,
+      5.307086884850704
+     ],
+     "31-90": [
+      8.177861812454703,
+      13.074420879826398
+     ],
+     "91-365": [
+      12.086663776115131,
+      19.4908617530508
+     ]
+    },
+    "pooled_std_median_m_s (bold line)": {
+     "1-7": 1.838703837757752,
+     "8-30": 5.262439257511218,
+     "31-90": 12.862895991433325,
+     "91-365": 18.774711433412968
+    },
+    "random_pair_range_m_s": [
+     10.802994389894279,
+     17.607150574345535
+    ],
+    "sigma_target_range_m_s (bracket)": [
+     2.491787460129228,
+     3.5485808697117296
+    ],
+    "sigma_target_truth_column_range_m_s": [
+     2.3629602141489046,
+     3.491750837369544
+    ],
+    "ratio_91_365_over_31_90_range": [
+     1.4596022113462557,
+     1.4907629127286899
+    ]
+   }
+  },
+  "per_site": {
+   "atl3": {
+    "label": "ATL3",
+    "regime": "deep",
+    "wet_column_m": 4833.291015625,
+    "n_wet_levels": 484,
+    "pooled_std_m_s": {
+     "1-7": 0.7197945881513993,
+     "8-30": 1.0516538517532334,
+     "31-90": 1.4729699142222688,
+     "91-365": 1.5833762792920323
+    },
+    "random_pair_pooled_std_m_s": 1.539332874577181,
+    "ratio_91_365_over_31_90": 1.074954935605768,
+    "ratio_31_90_over_random": 0.9568884927679202,
+    "sigma_target_m_s": 1.4010591219950719,
+    "sigma_target_truth_column_m_s": 1.4378541884560851,
+    "pool_files": [
+     "experiments/paper_b/cache/atl3_train_tb.npz",
+     "experiments/paper_b/cache/atl3_eval_tb.npz"
+    ]
+   },
+   "ne_pacific": {
+    "label": "North-east Pacific",
+    "regime": "deep",
+    "wet_column_m": 4721.0,
+    "n_wet_levels": 473,
+    "pooled_std_m_s": {
+     "1-7": 0.35798609151899774,
+     "8-30": 0.6759557087690305,
+     "31-90": 1.1046839490659348,
+     "91-365": 1.319651591822237
+    },
+    "random_pair_pooled_std_m_s": 1.283748998992744,
+    "ratio_91_365_over_31_90": 1.194596511462005,
+    "ratio_31_90_over_random": 0.8605139711366417,
+    "sigma_target_m_s": 1.4319640723539842,
+    "sigma_target_truth_column_m_s": 1.4497575878702011,
+    "pool_files": [
+     "experiments/paper_c/cache/ne_pacific_train_tb.npz",
+     "experiments/paper_c/cache/ne_pacific_eval_tb.npz"
+    ]
+   },
+   "indian_ocean": {
+    "label": "Central Indian Ocean",
+    "regime": "deep",
+    "wet_column_m": 5274.7841796875,
+    "n_wet_levels": 528,
+    "pooled_std_m_s": {
+     "1-7": 0.5576036318932657,
+     "8-30": 1.0812553421976174,
+     "31-90": 1.660570856114183,
+     "91-365": 2.109597783041214
+    },
+    "random_pair_pooled_std_m_s": 2.027407604189471,
+    "ratio_91_365_over_31_90": 1.2704051593304342,
+    "ratio_31_90_over_random": 0.8190611758004408,
+    "sigma_target_m_s": 1.3796413694831458,
+    "sigma_target_truth_column_m_s": 1.3796413694831458,
+    "pool_files": [
+     "experiments/paper_c/cache/indian_ocean_train_tb.npz",
+     "experiments/paper_c/cache/indian_ocean_eval_tb.npz"
+    ]
+   },
+   "celtic_sea": {
+    "label": "Celtic Sea",
+    "regime": "shelf",
+    "wet_column_m": 109.72930145263672,
+    "n_wet_levels": 11,
+    "pooled_std_m_s": {
+     "1-7": 1.0839688601403374,
+     "8-30": 2.5178982956698475,
+     "31-90": 5.443094189672604,
+     "91-365": 7.917202334535127
+    },
+    "random_pair_pooled_std_m_s": 7.437995397703098,
+    "ratio_91_365_over_31_90": 1.4545407554322218,
+    "ratio_31_90_over_random": 0.7317958534033872,
+    "sigma_target_m_s": 3.367577560176415,
+    "sigma_target_truth_column_m_s": 3.404768715966318,
+    "pool_files": [
+     "experiments/paper_c/cache/celtic_sea_train_tb.npz",
+     "experiments/paper_c/cache/celtic_sea_eval_tb.npz"
+    ]
+   },
+   "grand_banks": {
+    "label": "Grand Banks",
+    "regime": "shelf",
+    "wet_column_m": 65.80726623535156,
+    "n_wet_levels": 7,
+    "pooled_std_m_s": {
+     "1-7": 2.690395848261375,
+     "8-30": 7.312998974593473,
+     "31-90": 17.457936025420356,
+     "91-365": 25.073652465451154
+    },
+    "random_pair_pooled_std_m_s": 23.09356107611103,
+    "ratio_91_365_over_31_90": 1.4362323489409983,
+    "ratio_31_90_over_random": 0.7559655251038608,
+    "sigma_target_m_s": 4.090105791259189,
+    "sigma_target_truth_column_m_s": 4.027165109765685,
+    "pool_files": [
+     "experiments/paper_c/cache/grand_banks_train_tb.npz",
+     "experiments/paper_c/cache/grand_banks_eval_tb.npz"
+    ]
+   },
+   "nw_australia": {
+    "label": "North-west Australia",
+    "regime": "shelf",
+    "wet_column_m": 86.0,
+    "n_wet_levels": 9,
+    "pooled_std_m_s": {
+     "1-7": 0.8582515683131606,
+     "8-30": 2.1080123519017153,
+     "31-90": 4.5731986990862845,
+     "91-365": 6.584413981433221
+    },
+    "random_pair_pooled_std_m_s": 5.979173745350835,
+    "ratio_91_365_over_31_90": 1.4397830522318598,
+    "ratio_31_90_over_random": 0.7648546260496645,
+    "sigma_target_m_s": 2.5025417850538596,
+    "sigma_target_truth_column_m_s": 2.3785957159931503,
+    "pool_files": [
+     "experiments/paper_c/cache/nw_australia_train_tb.npz",
+     "experiments/paper_c/cache/nw_australia_eval_tb.npz"
+    ]
+   },
+   "north_sea": {
+    "label": "Southern North Sea",
+    "regime": "shallow",
+    "wet_column_m": 40.0,
+    "n_wet_levels": 5,
+    "pooled_std_m_s": {
+     "1-7": 1.921910784201138,
+     "8-30": 5.262439257511218,
+     "31-90": 13.074420879826398,
+     "91-365": 19.4908617530508
+    },
+    "random_pair_pooled_std_m_s": 17.607150574345535,
+    "ratio_91_365_over_31_90": 1.4907629127286899,
+    "ratio_31_90_over_random": 0.7425631322126851,
+    "sigma_target_m_s": 3.5485808697117296,
+    "sigma_target_truth_column_m_s": 3.491750837369544,
+    "pool_files": [
+     "experiments/paper_c/cache/north_sea_train_tb.npz",
+     "experiments/paper_c/cache/north_sea_eval_tb.npz"
+    ]
+   },
+   "yellow_sea": {
+    "label": "Yellow Sea",
+    "regime": "shallow",
+    "wet_column_m": 65.80726623535156,
+    "n_wet_levels": 7,
+    "pooled_std_m_s": {
+     "1-7": 1.838703837757752,
+     "8-30": 5.307086884850704,
+     "31-90": 12.862895991433325,
+     "91-365": 18.774711433412968
+    },
+    "random_pair_pooled_std_m_s": 16.763467369886353,
+    "ratio_91_365_over_31_90": 1.4596022113462557,
+    "ratio_31_90_over_random": 0.7673171491084263,
+    "sigma_target_m_s": 3.285021116245622,
+    "sigma_target_truth_column_m_s": 3.285021116245622,
+    "pool_files": [
+     "experiments/paper_c/cache/yellow_sea_train_tb.npz",
+     "experiments/paper_c/cache/yellow_sea_eval_tb.npz"
+    ]
+   },
+   "persian_gulf": {
+    "label": "Persian Gulf",
+    "regime": "shallow",
+    "wet_column_m": 50.0,
+    "n_wet_levels": 6,
+    "pooled_std_m_s": {
+     "1-7": 1.3818719681659728,
+     "8-30": 3.4464384060664903,
+     "31-90": 8.177861812454703,
+     "91-365": 12.086663776115131
+    },
+    "random_pair_pooled_std_m_s": 10.802994389894279,
+    "ratio_91_365_over_31_90": 1.477973589344272,
+    "ratio_31_90_over_random": 0.7569995426550188,
+    "sigma_target_m_s": 2.491787460129228,
+    "sigma_target_truth_column_m_s": 2.3629602141489046,
+    "pool_files": [
+     "experiments/paper_c/cache/persian_gulf_train_tb.npz",
+     "experiments/paper_c/cache/persian_gulf_eval_tb.npz"
+    ]
+   }
+  },
+  "saturation_check_not_plotted": {
+   "method": "the same pair_stats (source function, same data) in finer age bins; pooled std (m/s)",
+   "bins": [
+    "1-7",
+    "8-30",
+    "31-45",
+    "46-60",
+    "61-90",
+    "91-120",
+    "121-150",
+    "151-210",
+    "211-270",
+    "271-330",
+    "331-365",
+    "366-400",
+    "401-545",
+    "546-730"
+   ],
+   "per_regime": {
+    "deep": {
+     "peak_over_46_60_range": [
+      1.2020267571216907,
+      1.4403204623465522
+     ],
+     "331_365_over_peak_range": [
+      0.7068575038682707,
+      0.8320655437395168
+     ],
+     "peak_bins": [
+      "91-120",
+      "151-210",
+      "546-730"
+     ]
+    },
+    "shelf": {
+     "peak_over_46_60_range": [
+      1.8054537354190978,
+      1.9603970303153242
+     ],
+     "331_365_over_peak_range": [
+      0.2983922135297571,
+      0.6282419569286012
+     ],
+     "peak_bins": [
+      "151-210",
+      "151-210",
+      "151-210"
+     ]
+    },
+    "shallow": {
+     "peak_over_46_60_range": [
+      1.9997792711016624,
+      2.1034943938677135
+     ],
+     "331_365_over_peak_range": [
+      0.2211609297485298,
+      0.2719958640412981
+     ],
+     "peak_bins": [
+      "151-210",
+      "151-210",
+      "151-210"
+     ]
+    }
+   },
+   "per_site": {
+    "atl3": {
+     "label": "ATL3",
+     "regime": "deep",
+     "pooled_std_m_s": {
+      "1-7": 0.7197945881513993,
+      "8-30": 1.0516538517532334,
+      "31-45": 1.2774808637091917,
+      "46-60": 1.4105596575225825,
+      "61-90": 1.5815571930503172,
+      "91-120": 1.6955304508585525,
+      "121-150": 1.678564773739102,
+      "151-210": 1.6295501692610042,
+      "211-270": 1.6684792045442143,
+      "271-330": 1.4929039760249205,
+      "331-365": 1.19849842222652,
+      "366-400": 1.2537678882994232,
+      "401-545": 1.6605340643450137,
+      "546-730": 1.560185660335705
+     },
+     "age_median_d": {
+      "1-7": 6.0,
+      "8-30": 18.0,
+      "31-45": 36.0,
+      "46-60": 53.0,
+      "61-90": 76.0,
+      "91-120": 105.0,
+      "121-150": 135.0,
+      "151-210": 176.0,
+      "211-270": 240.0,
+      "271-330": 299.0,
+      "331-365": 346.0,
+      "366-400": 381.0,
+      "401-545": 469.0,
+      "546-730": 633.0
+     },
+     "random_pair_pooled_std_m_s": 1.539332874577181,
+     "peak_bin_after_60d": "91-120",
+     "peak_over_46_60": 1.2020267571216907,
+     "331_365_over_peak": 0.7068575038682707
+    },
+    "ne_pacific": {
+     "label": "North-east Pacific",
+     "regime": "deep",
+     "pooled_std_m_s": {
+      "1-7": 0.35798609151899774,
+      "8-30": 0.6759557087690305,
+      "31-45": 0.8956250797171252,
+      "46-60": 1.0512030286458494,
+      "61-90": 1.2096395235540924,
+      "91-120": 1.2843286681260866,
+      "121-150": 1.3448036723232175,
+      "151-210": 1.460197679741482,
+      "211-270": 1.3681558789879114,
+      "271-330": 1.1911930657305312,
+      "331-365": 1.1388537554905793,
+      "366-400": 1.1535284717428198,
+      "401-545": 1.3700875487312059,
+      "546-730": 1.2826826003698364
+     },
+     "age_median_d": {
+      "1-7": 6.0,
+      "8-30": 18.0,
+      "31-45": 36.0,
+      "46-60": 53.0,
+      "61-90": 76.0,
+      "91-120": 105.0,
+      "121-150": 135.0,
+      "151-210": 176.0,
+      "211-270": 240.0,
+      "271-330": 299.0,
+      "331-365": 346.0,
+      "366-400": 381.0,
+      "401-545": 469.0,
+      "546-730": 633.0
+     },
+     "random_pair_pooled_std_m_s": 1.283748998992744,
+     "peak_bin_after_60d": "151-210",
+     "peak_over_46_60": 1.389072938290994,
+     "331_365_over_peak": 0.7799312184170883
+    },
+    "indian_ocean": {
+     "label": "Central Indian Ocean",
+     "regime": "deep",
+     "pooled_std_m_s": {
+      "1-7": 0.5576036318932657,
+      "8-30": 1.0812553421976174,
+      "31-45": 1.3904381433457904,
+      "46-60": 1.5719118918890673,
+      "61-90": 1.8089951219696245,
+      "91-120": 2.0294727852122274,
+      "121-150": 2.13903760563453,
+      "151-210": 2.203617936857821,
+      "211-270": 2.198812340803972,
+      "271-330": 2.0452220107459786,
+      "331-365": 1.8838437046808354,
+      "366-400": 1.8965509573721737,
+      "401-545": 2.2279164227032315,
+      "546-730": 2.264056862893705
+     },
+     "age_median_d": {
+      "1-7": 6.0,
+      "8-30": 18.0,
+      "31-45": 36.0,
+      "46-60": 53.0,
+      "61-90": 76.0,
+      "91-120": 105.0,
+      "121-150": 135.0,
+      "151-210": 176.0,
+      "211-270": 240.0,
+      "271-330": 299.0,
+      "331-365": 346.0,
+      "366-400": 381.0,
+      "401-545": 469.0,
+      "546-730": 633.0
+     },
+     "random_pair_pooled_std_m_s": 2.027407604189471,
+     "peak_bin_after_60d": "546-730",
+     "peak_over_46_60": 1.4403204623465522,
+     "331_365_over_peak": 0.8320655437395168
+    },
+    "celtic_sea": {
+     "label": "Celtic Sea",
+     "regime": "shelf",
+     "pooled_std_m_s": {
+      "1-7": 1.0839688601403374,
+      "8-30": 2.5178982956698475,
+      "31-45": 3.829787003768274,
+      "46-60": 4.831363819670477,
+      "61-90": 6.295350441687325,
+      "91-120": 7.755198589040538,
+      "121-150": 8.774599347726957,
+      "151-210": 9.469811956629886,
+      "211-270": 8.754179371579044,
+      "271-330": 6.090501946219549,
+      "331-365": 3.7081500830755663,
+      "366-400": 3.9018271097460433,
+      "401-545": 8.127295172246697,
+      "546-730": 7.994705631162286
+     },
+     "age_median_d": {
+      "1-7": 6.0,
+      "8-30": 18.0,
+      "31-45": 36.0,
+      "46-60": 53.0,
+      "61-90": 76.0,
+      "91-120": 105.0,
+      "121-150": 135.0,
+      "151-210": 176.0,
+      "211-270": 240.0,
+      "271-330": 299.0,
+      "331-365": 346.0,
+      "366-400": 381.0,
+      "401-545": 469.0,
+      "546-730": 633.0
+     },
+     "random_pair_pooled_std_m_s": 7.437995397703098,
+     "peak_bin_after_60d": "151-210",
+     "peak_over_46_60": 1.960070139631044,
+     "331_365_over_peak": 0.3915758940154522
+    },
+    "grand_banks": {
+     "label": "Grand Banks",
+     "regime": "shelf",
+     "pooled_std_m_s": {
+      "1-7": 2.690395848261375,
+      "8-30": 7.312998974593473,
+      "31-45": 11.885888065148743,
+      "46-60": 15.428065956449261,
+      "61-90": 20.322598159104775,
+      "91-120": 25.00022373455382,
+      "121-150": 28.285825805858213,
+      "151-210": 30.245134684532083,
+      "211-270": 27.887997704774534,
+      "271-330": 18.658461662292808,
+      "331-365": 9.024912687023159,
+      "366-400": 10.176309556134454,
+      "401-545": 25.61187315630227,
+      "546-730": 24.50900691043074
+     },
+     "age_median_d": {
+      "1-7": 6.0,
+      "8-30": 18.0,
+      "31-45": 36.0,
+      "46-60": 53.0,
+      "61-90": 76.0,
+      "91-120": 105.0,
+      "121-150": 135.0,
+      "151-210": 176.0,
+      "211-270": 240.0,
+      "271-330": 299.0,
+      "331-365": 346.0,
+      "366-400": 381.0,
+      "401-545": 469.0,
+      "546-730": 633.0
+     },
+     "random_pair_pooled_std_m_s": 23.09356107611103,
+     "peak_bin_after_60d": "151-210",
+     "peak_over_46_60": 1.9603970303153242,
+     "331_365_over_peak": 0.2983922135297571
+    },
+    "nw_australia": {
+     "label": "North-west Australia",
+     "regime": "shelf",
+     "pooled_std_m_s": {
+      "1-7": 0.8582515683131606,
+      "8-30": 2.1080123519017153,
+      "31-45": 3.249747736696904,
+      "46-60": 4.0885467706823135,
+      "61-90": 5.267726465062892,
+      "91-120": 6.335532581966782,
+      "121-150": 6.9788117578422755,
+      "151-210": 7.3816820395640725,
+      "211-270": 7.096612580460835,
+      "271-330": 5.814127901984958,
+      "331-365": 4.637482369960441,
+      "366-400": 4.578635572609428,
+      "401-545": 6.363015668055652,
+      "546-730": 5.478596740014953
+     },
+     "age_median_d": {
+      "1-7": 6.0,
+      "8-30": 18.0,
+      "31-45": 36.0,
+      "46-60": 53.0,
+      "61-90": 76.0,
+      "91-120": 105.0,
+      "121-150": 135.0,
+      "151-210": 176.0,
+      "211-270": 240.0,
+      "271-330": 299.0,
+      "331-365": 346.0,
+      "366-400": 381.0,
+      "401-545": 469.0,
+      "546-730": 633.0
+     },
+     "random_pair_pooled_std_m_s": 5.979173745350835,
+     "peak_bin_after_60d": "151-210",
+     "peak_over_46_60": 1.8054537354190978,
+     "331_365_over_peak": 0.6282419569286012
+    },
+    "north_sea": {
+     "label": "Southern North Sea",
+     "regime": "shallow",
+     "pooled_std_m_s": {
+      "1-7": 1.921910784201138,
+      "8-30": 5.262439257511218,
+      "31-45": 8.652940022992121,
+      "46-60": 11.418731062126852,
+      "61-90": 15.340266586621151,
+      "91-120": 19.352761973695454,
+      "121-150": 22.231880898000707,
+      "151-210": 24.019236774266954,
+      "211-270": 21.701710956853574,
+      "271-330": 13.753881934699606,
+      "331-365": 5.312116736846957,
+      "366-400": 5.835385627579817,
+      "401-545": 19.023163785095086,
+      "546-730": 18.65262085336435
+     },
+     "age_median_d": {
+      "1-7": 6.0,
+      "8-30": 18.0,
+      "31-45": 36.0,
+      "46-60": 53.0,
+      "61-90": 76.0,
+      "91-120": 105.0,
+      "121-150": 135.0,
+      "151-210": 176.0,
+      "211-270": 240.0,
+      "271-330": 299.0,
+      "331-365": 346.0,
+      "366-400": 381.0,
+      "401-545": 469.0,
+      "546-730": 633.0
+     },
+     "random_pair_pooled_std_m_s": 17.607150574345535,
+     "peak_bin_after_60d": "151-210",
+     "peak_over_46_60": 2.1034943938677135,
+     "331_365_over_peak": 0.2211609297485298
+    },
+    "yellow_sea": {
+     "label": "Yellow Sea",
+     "regime": "shallow",
+     "pooled_std_m_s": {
+      "1-7": 1.838703837757752,
+      "8-30": 5.307086884850704,
+      "31-45": 8.673174928192553,
+      "46-60": 11.31564594336397,
+      "61-90": 15.017548783859215,
+      "91-120": 18.57473730161869,
+      "121-150": 21.009400215989448,
+      "151-210": 22.628794196664884,
+      "211-270": 21.013591290786966,
+      "271-330": 14.198493979663356,
+      "331-365": 6.154938429734577,
+      "366-400": 5.179842070016779,
+      "401-545": 17.59152359697664,
+      "546-730": 18.422757296328697
+     },
+     "age_median_d": {
+      "1-7": 6.0,
+      "8-30": 18.0,
+      "31-45": 36.0,
+      "46-60": 53.0,
+      "61-90": 76.0,
+      "91-120": 105.0,
+      "121-150": 135.0,
+      "151-210": 176.0,
+      "211-270": 240.0,
+      "271-330": 299.0,
+      "331-365": 346.0,
+      "366-400": 381.0,
+      "401-545": 469.0,
+      "546-730": 633.0
+     },
+     "random_pair_pooled_std_m_s": 16.763467369886353,
+     "peak_bin_after_60d": "151-210",
+     "peak_over_46_60": 1.9997792711016624,
+     "331_365_over_peak": 0.2719958640412981
+    },
+    "persian_gulf": {
+     "label": "Persian Gulf",
+     "regime": "shallow",
+     "pooled_std_m_s": {
+      "1-7": 1.3818719681659728,
+      "8-30": 3.4464384060664903,
+      "31-45": 5.534993422161845,
+      "46-60": 7.210006745899181,
+      "61-90": 9.535496875183158,
+      "91-120": 11.970494200987016,
+      "121-150": 13.777313820716435,
+      "151-210": 14.956420598334798,
+      "211-270": 13.448763289941247,
+      "271-330": 8.451931249851482,
+      "331-365": 3.3609584687575036,
+      "366-400": 3.8230414424206143,
+      "401-545": 11.793400267631082,
+      "546-730": 10.978285401888677
+     },
+     "age_median_d": {
+      "1-7": 6.0,
+      "8-30": 18.0,
+      "31-45": 36.0,
+      "46-60": 53.0,
+      "61-90": 76.0,
+      "91-120": 105.0,
+      "121-150": 135.0,
+      "151-210": 176.0,
+      "211-270": 240.0,
+      "271-330": 299.0,
+      "331-365": 346.0,
+      "366-400": 381.0,
+      "401-545": 469.0,
+      "546-730": 633.0
+     },
+     "random_pair_pooled_std_m_s": 10.802994389894279,
+     "peak_bin_after_60d": "151-210",
+     "peak_over_46_60": 2.074397587331181,
+     "331_365_over_peak": 0.22471676606444876
+    }
+   }
+  }
+ },
+ "panel_b": {
+  "quantity": "share of the field (%) with |dPL| above x between each truth day and the estimate the mismatch stages observe: the truth plus the deviation of a random member of the corrected chapter-6 set for that date, interpolated through the member's defined levels; water-column cells of the whole 44 km domain (radius 70 km, range >= 1 km), 15 Hz, real seabed",
+  "source_script": "experiments/paper_c/figures/fig_pcv4_pl_distribution.py (load)",
+  "source_data": "experiments/paper_c/output/pl_calibration_rd_<site>_15hz_rd_ch6pairs.json, dpl_distribution.by_radius[radius 70 km].field (curve: hist_0p1db_counts / cells; markers and quoted values: the exact exceedance fractions)",
+  "per_regime": {
+   "deep": {
+    "share_above_6db_pct_range": [
+     5.666059772647067,
+     10.431756350200391
+    ],
+    "median_abs_dpl_db_range": [
+     0.6259325366896364,
+     0.8548390557939913
+    ]
+   },
+   "shelf": {
+    "share_above_6db_pct_range": [
+     0.07607742076982126,
+     1.0563472364867437
+    ],
+    "median_abs_dpl_db_range": [
+     0.037490143970115394,
+     0.36671276396935154
+    ]
+   },
+   "shallow": {
+    "share_above_6db_pct_range": [
+     0.18411420855320434,
+     0.4085742456375339
+    ],
+    "median_abs_dpl_db_range": [
+     0.1282447038478167,
+     0.24332590729428674
+    ]
+   }
+  },
+  "per_site": {
+   "atl3": {
+    "label": "ATL3",
+    "regime": "deep",
+    "share_above_6db_pct": 5.666059772647067,
+    "share_above_pct": {
+     "1": 38.486358139876955,
+     "3": 14.708461396808348,
+     "6": 5.666059772647067,
+     "10": 2.0201867089924646,
+     "20": 0.1929760497784224
+    },
+    "quantiles_db": {
+     "50": 0.6259325366896364,
+     "75": 1.7740964964780628,
+     "90": 4.106703429753885,
+     "95": 6.449511574794975,
+     "99": 12.935952395483655
+    },
+    "max_abs_dpl_db": 73.38229370117188,
+    "cells": 140321040,
+    "pairs": 3456,
+    "realised_estimate_error_rms_m_s": 1.1241054564584274,
+    "source_file": "experiments/paper_c/output/pl_calibration_rd_atl3_15hz_rd_ch6pairs.json"
+   },
+   "ne_pacific": {
+    "label": "North-east Pacific",
+    "regime": "deep",
+    "share_above_6db_pct": 8.258462533515104,
+    "share_above_pct": {
+     "1": 46.02964211320507,
+     "3": 19.714653686106633,
+     "6": 8.258462533515104,
+     "10": 3.1918892544716555,
+     "20": 0.3786511744637825
+    },
+    "quantiles_db": {
+     "50": 0.8548390557939913,
+     "75": 2.3432888297247563,
+     "90": 5.275575046461959,
+     "95": 8.046198586037114,
+     "99": 15.43987316394014
+    },
+    "max_abs_dpl_db": 88.07878875732422,
+    "cells": 132668544,
+    "pairs": 3456,
+    "realised_estimate_error_rms_m_s": 1.062102673016865,
+    "source_file": "experiments/paper_c/output/pl_calibration_rd_ne_pacific_15hz_rd_ch6pairs.json"
+   },
+   "indian_ocean": {
+    "label": "Central Indian Ocean",
+    "regime": "deep",
+    "share_above_6db_pct": 10.431756350200391,
+    "share_above_pct": {
+     "1": 44.73770508703662,
+     "3": 21.55184181532111,
+     "6": 10.431756350200391,
+     "10": 4.506561330366368,
+     "20": 0.5134168663884534
+    },
+    "quantiles_db": {
+     "50": 0.7950049122711483,
+     "75": 2.49828580545479,
+     "90": 6.194671796728833,
+     "95": 9.496970454545446,
+     "99": 17.002297078115674
+    },
+    "max_abs_dpl_db": 76.9619140625,
+    "cells": 152872656,
+    "pairs": 3456,
+    "realised_estimate_error_rms_m_s": 1.1057968638157725,
+    "source_file": "experiments/paper_c/output/pl_calibration_rd_indian_ocean_15hz_rd_ch6pairs.json"
+   },
+   "celtic_sea": {
+    "label": "Celtic Sea",
+    "regime": "shelf",
+    "share_above_6db_pct": 1.0563472364867437,
+    "share_above_pct": {
+     "1": 12.8431806078588,
+     "3": 3.6411676461637947,
+     "6": 1.0563472364867437,
+     "10": 0.30897547453307467,
+     "20": 0.024814323481303965
+    },
+    "quantiles_db": {
+     "50": 0.16563541250866615,
+     "75": 0.4606606261410508,
+     "90": 1.301710881652106,
+     "95": 2.3911688009313146,
+     "99": 6.161173333333339
+    },
+    "max_abs_dpl_db": 49.82121276855469,
+    "cells": 3364992,
+    "pairs": 3456,
+    "realised_estimate_error_rms_m_s": 3.1967816407808134,
+    "source_file": "experiments/paper_c/output/pl_calibration_rd_celtic_sea_15hz_rd_ch6pairs.json"
+   },
+   "grand_banks": {
+    "label": "Grand Banks",
+    "regime": "shelf",
+    "share_above_6db_pct": 0.07607742076982126,
+    "share_above_pct": {
+     "1": 18.526108491428154,
+     "3": 1.9054195452717768,
+     "6": 0.07607742076982126,
+     "10": 0.0,
+     "20": 0.0
+    },
+    "quantiles_db": {
+     "50": 0.36671276396935154,
+     "75": 0.7883853264009244,
+     "90": 1.4621770736253492,
+     "95": 2.064488549618319,
+     "99": 3.6810830409356736
+    },
+    "max_abs_dpl_db": 8.2760009765625,
+    "cells": 1750848,
+    "pairs": 3456,
+    "realised_estimate_error_rms_m_s": 4.265312564218186,
+    "source_file": "experiments/paper_c/output/pl_calibration_rd_grand_banks_15hz_rd_ch6pairs.json"
+   },
+   "nw_australia": {
+    "label": "North-west Australia",
+    "regime": "shelf",
+    "share_above_6db_pct": 0.16780325619272968,
+    "share_above_pct": {
+     "1": 4.017018384215352,
+     "3": 0.709967681742108,
+     "6": 0.16780325619272968,
+     "10": 0.044565851656631336,
+     "20": 0.003486716811265221
+    },
+    "quantiles_db": {
+     "50": 0.037490143970115394,
+     "75": 0.13732012442520963,
+     "90": 0.4436878306878309,
+     "95": 0.8432108695652164,
+     "99": 2.498009411764715
+    },
+    "max_abs_dpl_db": 35.874122619628906,
+    "cells": 2495184,
+    "pairs": 3456,
+    "realised_estimate_error_rms_m_s": 2.659259099173308,
+    "source_file": "experiments/paper_c/output/pl_calibration_rd_nw_australia_15hz_rd_ch6pairs.json"
+   },
+   "north_sea": {
+    "label": "Southern North Sea",
+    "regime": "shallow",
+    "share_above_6db_pct": 0.21129161181117173,
+    "share_above_pct": {
+     "1": 10.447522882577895,
+     "3": 1.0452910475832236,
+     "6": 0.21129161181117173,
+     "10": 0.04946790169895305,
+     "20": 0.003428468434580904
+    },
+    "quantiles_db": {
+     "50": 0.24332590729428674,
+     "75": 0.5333835877862595,
+     "90": 1.0271896984924622,
+     "95": 1.4861279251170034,
+     "99": 3.0591146666666647
+    },
+    "max_abs_dpl_db": 42.12364196777344,
+    "cells": 1020864,
+    "pairs": 3456,
+    "realised_estimate_error_rms_m_s": 3.822764593093503,
+    "source_file": "experiments/paper_c/output/pl_calibration_rd_north_sea_15hz_rd_ch6pairs.json"
+   },
+   "yellow_sea": {
+    "label": "Yellow Sea",
+    "regime": "shallow",
+    "share_above_6db_pct": 0.18411420855320434,
+    "share_above_pct": {
+     "1": 4.639611427962262,
+     "3": 0.746339925021765,
+     "6": 0.18411420855320434,
+     "10": 0.04308583408844589,
+     "20": 0.0013325515697457492
+    },
+    "quantiles_db": {
+     "50": 0.14637803813705008,
+     "75": 0.34080120611673487,
+     "90": 0.6550290845207889,
+     "95": 0.9552654088050312,
+     "99": 2.582976146788986
+    },
+    "max_abs_dpl_db": 23.117446899414062,
+    "cells": 1801056,
+    "pairs": 3456,
+    "realised_estimate_error_rms_m_s": 3.134050212356169,
+    "source_file": "experiments/paper_c/output/pl_calibration_rd_yellow_sea_15hz_rd_ch6pairs.json"
+   },
+   "persian_gulf": {
+    "label": "Persian Gulf",
+    "regime": "shallow",
+    "share_above_6db_pct": 0.4085742456375339,
+    "share_above_pct": {
+     "1": 5.405721744738376,
+     "3": 1.034109089556126,
+     "6": 0.4085742456375339,
+     "10": 0.13921444605672756,
+     "20": 0.017285535340005705
+    },
+    "quantiles_db": {
+     "50": 0.1282447038478167,
+     "75": 0.27245500520600924,
+     "90": 0.5879103208349445,
+     "95": 1.0647978863936585,
+     "99": 3.075796491228077
+    },
+    "max_abs_dpl_db": 39.693702697753906,
+    "cells": 1290096,
+    "pairs": 3456,
+    "realised_estimate_error_rms_m_s": 2.536874173368168,
+    "source_file": "experiments/paper_c/output/pl_calibration_rd_persian_gulf_15hz_rd_ch6pairs.json"
+   }
+  }
+ },
+ "panel_c": {
+  "quantity": "detection discordance (% of the field): mean over unordered pairs of TWO RANDOM TRAINING DAYS of [detectable on day i xor detectable on day j], water-column cells of the whole 44 km box, 15 Hz; detectable where PL < SL - 100 dB (90 dB noise, 10 dB threshold)",
+  "source_script": "experiments/paper_c/figures/fig_pcv4_significance.py (load, panel a)",
+  "source_data": "experiments/paper_c/output/pl_calibration_rd_<site>_15hz_rd.json, field rows at radius 70 km",
+  "environment_source_level_db": 190.0,
+  "per_regime": {
+   "deep": {
+    "discordance_at_190db_pct_range": [
+     6.930701305230497,
+     11.095013561413895
+    ]
+   },
+   "shelf": {
+    "discordance_at_190db_pct_range": [
+     0.07303772114260489,
+     2.8063313174347995
+    ]
+   },
+   "shallow": {
+    "discordance_at_190db_pct_range": [
+     0.11855624400836272,
+     0.3118093042922675
+    ]
+   }
+  },
+  "per_site": {
+   "atl3": {
+    "label": "ATL3",
+    "regime": "deep",
+    "discordance_at_190db_pct": 7.1896416049513485,
+    "detectable_share_at_190db_pct": 82.46425838919097,
+    "max_discordance_pct": 8.890426841374124,
+    "max_discordance_at_sl_db": 184.0,
+    "cells": 2923355,
+    "source_file": "experiments/paper_c/output/pl_calibration_rd_atl3_15hz_rd.json"
+   },
+   "ne_pacific": {
+    "label": "North-east Pacific",
+    "regime": "deep",
+    "discordance_at_190db_pct": 6.930701305230497,
+    "detectable_share_at_190db_pct": 80.91861624711882,
+    "max_discordance_pct": 7.937184336339005,
+    "max_discordance_at_sl_db": 184.0,
+    "cells": 2763928,
+    "source_file": "experiments/paper_c/output/pl_calibration_rd_ne_pacific_15hz_rd.json"
+   },
+   "indian_ocean": {
+    "label": "Central Indian Ocean",
+    "regime": "deep",
+    "discordance_at_190db_pct": 11.095013561413895,
+    "detectable_share_at_190db_pct": 78.37725472631286,
+    "max_discordance_pct": 11.581983412111626,
+    "max_discordance_at_sl_db": 184.0,
+    "cells": 3184847,
+    "source_file": "experiments/paper_c/output/pl_calibration_rd_indian_ocean_15hz_rd.json"
+   },
+   "celtic_sea": {
+    "label": "Celtic Sea",
+    "regime": "shelf",
+    "discordance_at_190db_pct": 0.23237385711846154,
+    "detectable_share_at_190db_pct": 99.59521449085172,
+    "max_discordance_pct": 6.868090053440358,
+    "max_discordance_at_sl_db": 164.0,
+    "cells": 70104,
+    "source_file": "experiments/paper_c/output/pl_calibration_rd_celtic_sea_15hz_rd.json"
+   },
+   "grand_banks": {
+    "label": "Grand Banks",
+    "regime": "shelf",
+    "discordance_at_190db_pct": 2.8063313174347995,
+    "detectable_share_at_190db_pct": 53.718141152173125,
+    "max_discordance_pct": 3.0513408602878096,
+    "max_discordance_at_sl_db": 204.0,
+    "cells": 36476,
+    "source_file": "experiments/paper_c/output/pl_calibration_rd_grand_banks_15hz_rd.json"
+   },
+   "nw_australia": {
+    "label": "North-west Australia",
+    "regime": "shelf",
+    "discordance_at_190db_pct": 0.07303772114260489,
+    "detectable_share_at_190db_pct": 90.19218622754875,
+    "max_discordance_pct": 2.4171653635265087,
+    "max_discordance_at_sl_db": 164.0,
+    "cells": 51983,
+    "source_file": "experiments/paper_c/output/pl_calibration_rd_nw_australia_15hz_rd.json"
+   },
+   "north_sea": {
+    "label": "Southern North Sea",
+    "regime": "shallow",
+    "discordance_at_190db_pct": 0.3118093042922675,
+    "detectable_share_at_190db_pct": 7.0504984013541465,
+    "max_discordance_pct": 0.43743088874571984,
+    "max_discordance_at_sl_db": 210.0,
+    "cells": 21268,
+    "source_file": "experiments/paper_c/output/pl_calibration_rd_north_sea_15hz_rd.json"
+   },
+   "yellow_sea": {
+    "label": "Yellow Sea",
+    "regime": "shallow",
+    "discordance_at_190db_pct": 0.18995475373123877,
+    "detectable_share_at_190db_pct": 8.281363822113248,
+    "max_discordance_pct": 2.112628203746946,
+    "max_discordance_at_sl_db": 210.0,
+    "cells": 37522,
+    "source_file": "experiments/paper_c/output/pl_calibration_rd_yellow_sea_15hz_rd.json"
+   },
+   "persian_gulf": {
+    "label": "Persian Gulf",
+    "regime": "shallow",
+    "discordance_at_190db_pct": 0.11855624400836272,
+    "detectable_share_at_190db_pct": 1.7894017189418459,
+    "max_discordance_pct": 0.26491513611917916,
+    "max_discordance_at_sl_db": 210.0,
+    "cells": 26877,
+    "source_file": "experiments/paper_c/output/pl_calibration_rd_persian_gulf_15hz_rd.json"
+   }
+  },
+  "forecast_pair_discordance_not_plotted": {
+   "note": "the same statistic between each truth day and its forecast-mode estimate (the pairs of panel b), from the field rows of the ch6pairs calibration at radius 70 km and the environment's PL limit",
+   "per_site": {
+    "atl3": {
+     "label": "ATL3",
+     "regime": "deep",
+     "discordance_at_190db_pct": 5.210888545295845,
+     "source_file": "experiments/paper_c/output/pl_calibration_rd_atl3_15hz_rd_ch6pairs.json"
+    },
+    "ne_pacific": {
+     "label": "North-east Pacific",
+     "regime": "deep",
+     "discordance_at_190db_pct": 7.151014636898406,
+     "source_file": "experiments/paper_c/output/pl_calibration_rd_ne_pacific_15hz_rd_ch6pairs.json"
+    },
+    "indian_ocean": {
+     "label": "Central Indian Ocean",
+     "regime": "deep",
+     "discordance_at_190db_pct": 6.957182715527621,
+     "source_file": "experiments/paper_c/output/pl_calibration_rd_indian_ocean_15hz_rd_ch6pairs.json"
+    },
+    "celtic_sea": {
+     "label": "Celtic Sea",
+     "regime": "shelf",
+     "discordance_at_190db_pct": 0.17292760279965008,
+     "source_file": "experiments/paper_c/output/pl_calibration_rd_celtic_sea_15hz_rd_ch6pairs.json"
+    },
+    "grand_banks": {
+     "label": "Grand Banks",
+     "regime": "shelf",
+     "discordance_at_190db_pct": 0.7193085864678146,
+     "source_file": "experiments/paper_c/output/pl_calibration_rd_grand_banks_15hz_rd_ch6pairs.json"
+    },
+    "nw_australia": {
+     "label": "North-west Australia",
+     "regime": "shelf",
+     "discordance_at_190db_pct": 0.046489557483536295,
+     "source_file": "experiments/paper_c/output/pl_calibration_rd_nw_australia_15hz_rd_ch6pairs.json"
+    },
+    "north_sea": {
+     "label": "Southern North Sea",
+     "regime": "shallow",
+     "discordance_at_190db_pct": 0.07405491818694751,
+     "source_file": "experiments/paper_c/output/pl_calibration_rd_north_sea_15hz_rd_ch6pairs.json"
+    },
+    "yellow_sea": {
+     "label": "Yellow Sea",
+     "regime": "shallow",
+     "discordance_at_190db_pct": 0.06374038341950503,
+     "source_file": "experiments/paper_c/output/pl_calibration_rd_yellow_sea_15hz_rd_ch6pairs.json"
+    },
+    "persian_gulf": {
+     "label": "Persian Gulf",
+     "regime": "shallow",
+     "discordance_at_190db_pct": 0.039144373752030844,
+     "source_file": "experiments/paper_c/output/pl_calibration_rd_persian_gulf_15hz_rd_ch6pairs.json"
+    }
+   }
+  }
+ },
+ "panel_a_year_cycle": {
+  "bin_width_d": 30,
+  "min_pairs_drawn": 30,
+  "dip_ages_d": [
+   365,
+   730,
+   1095
+  ],
+  "peak_ages_d": [
+   183,
+   548,
+   913
+  ],
+  "per_site": {
+   "atl3": {
+    "label": "ATL3",
+    "regime": "deep",
+    "dip_std": [
+     1.2021465975425853,
+     1.23406260085501,
+     1.1709944114031883
+    ],
+    "peak_std": [
+     1.6329579020156577,
+     1.6589878106303122,
+     1.6467029776943412
+    ],
+    "dip_over_peak": [
+     0.7361773356549509,
+     0.7438647788413484,
+     0.7111145284031585
+    ],
+    "n_pairs_at_dips": [
+     800,
+     561,
+     185
+    ]
+   },
+   "ne_pacific": {
+    "label": "North-east Pacific",
+    "regime": "deep",
+    "dip_std": [
+     1.1477423827477509,
+     1.109851443821437,
+     1.2071503372785282
+    ],
+    "peak_std": [
+     1.4889868492078773,
+     1.4188664279234362,
+     1.5676601246824875
+    ],
+    "dip_over_peak": [
+     0.7708210340194313,
+     0.782209954354721,
+     0.770033196783023
+    ],
+    "n_pairs_at_dips": [
+     800,
+     561,
+     185
+    ]
+   },
+   "indian_ocean": {
+    "label": "Central Indian Ocean",
+    "regime": "deep",
+    "dip_std": [
+     1.8794383525975251,
+     1.8811386867216089,
+     1.2024791537449002
+    ],
+    "peak_std": [
+     2.214466115364026,
+     2.383627652426745,
+     2.0639052401298565
+    ],
+    "dip_over_peak": [
+     0.8487094652557249,
+     0.7891915017878075,
+     0.5826232379104976
+    ],
+    "n_pairs_at_dips": [
+     800,
+     561,
+     185
+    ]
+   },
+   "celtic_sea": {
+    "label": "Celtic Sea",
+    "regime": "shelf",
+    "dip_std": [
+     3.6155447198692245,
+     3.85284159821085,
+     2.926176969930694
+    ],
+    "peak_std": [
+     9.558954664645864,
+     9.981424711715343,
+     10.29979791014493
+    ],
+    "dip_over_peak": [
+     0.37823641252755874,
+     0.3860011681186869,
+     0.28410042560626503
+    ],
+    "n_pairs_at_dips": [
+     800,
+     561,
+     185
+    ]
+   },
+   "grand_banks": {
+    "label": "Grand Banks",
+    "regime": "shelf",
+    "dip_std": [
+     8.669712804014985,
+     9.110220204892022,
+     6.193519529399971
+    ],
+    "peak_std": [
+     30.477784676657954,
+     31.438935076269058,
+     30.998685173000972
+    ],
+    "dip_over_peak": [
+     0.2844600713599393,
+     0.289775088844172,
+     0.1997994268090558
+    ],
+    "n_pairs_at_dips": [
+     800,
+     561,
+     185
+    ]
+   },
+   "nw_australia": {
+    "label": "North-west Australia",
+    "regime": "shelf",
+    "dip_std": [
+     4.465322704245567,
+     2.840347841606986,
+     1.7160464504230994
+    ],
+    "peak_std": [
+     7.4281824874119105,
+     6.9383145919108555,
+     8.241266039059258
+    ],
+    "dip_over_peak": [
+     0.6011326070425274,
+     0.40937144085660954,
+     0.20822607136936772
+    ],
+    "n_pairs_at_dips": [
+     800,
+     561,
+     185
+    ]
+   },
+   "north_sea": {
+    "label": "Southern North Sea",
+    "regime": "shallow",
+    "dip_std": [
+     4.619490958508681,
+     3.9657160448330298,
+     3.317246892343773
+    ],
+    "peak_std": [
+     24.183126325229175,
+     24.404306731520613,
+     24.769348515987318
+    ],
+    "dip_over_peak": [
+     0.19102124747573984,
+     0.16250066385663434,
+     0.13392548012325248
+    ],
+    "n_pairs_at_dips": [
+     800,
+     561,
+     185
+    ]
+   },
+   "yellow_sea": {
+    "label": "Yellow Sea",
+    "regime": "shallow",
+    "dip_std": [
+     4.177562441509629,
+     4.195412791526624,
+     5.858759175859146
+    ],
+    "peak_std": [
+     22.822754045102638,
+     22.882394111355087,
+     21.588494030593196
+    ],
+    "dip_over_peak": [
+     0.18304374806186285,
+     0.18334675869622863,
+     0.2713834122730682
+    ],
+    "n_pairs_at_dips": [
+     800,
+     561,
+     185
+    ]
+   },
+   "persian_gulf": {
+    "label": "Persian Gulf",
+    "regime": "shallow",
+    "dip_std": [
+     2.998679368166252,
+     2.9162510738655443,
+     2.3936835621357724
+    ],
+    "peak_std": [
+     15.063456485161025,
+     14.819820748402412,
+     14.881395612025106
+    ],
+    "dip_over_peak": [
+     0.1990698065294804,
+     0.19678045526832155,
+     0.16085074441549857
+    ],
+    "n_pairs_at_dips": [
+     800,
+     561,
+     185
+    ]
+   }
+  },
+  "range": {
+   "deep": [
+    0.5826232379104976,
+    0.8487094652557249
+   ],
+   "shelf_shallow": [
+    0.13392548012325248,
+    0.6011326070425274
+   ]
+  },
+  "method": "pair_stats' deviation (std of estimate minus truth over all pairs and wet levels of the bin) in 30-day age bins over the whole record; dip_over_peak = the bin holding a whole-year age over the bin holding the half-year age before it"
+ }
+}

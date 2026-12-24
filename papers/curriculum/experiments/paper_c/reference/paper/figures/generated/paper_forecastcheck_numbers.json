@@ -1,0 +1,30 @@
+{
+ "atl3": {
+  "profiles": 1007,
+  "levels_drawn": 39,
+  "deepest_level_drawn_m": 1941.8929443359375,
+  "x_max": 8.0,
+  "largest_value_drawn": 5.650333855773869
+ },
+ "ne_pacific": {
+  "profiles": 310,
+  "levels_drawn": 37,
+  "deepest_level_drawn_m": 1941.8929443359375,
+  "x_max": 8.0,
+  "largest_value_drawn": 4.0323559257693145
+ },
+ "indian_ocean": {
+  "profiles": 440,
+  "levels_drawn": 39,
+  "deepest_level_drawn_m": 1941.8929443359375,
+  "x_max": 8.0,
+  "largest_value_drawn": 4.003500225463532
+ },
+ "yellow_sea": {
+  "profiles": 634,
+  "levels_drawn": 19,
+  "deepest_level_drawn_m": 65.80726623535156,
+  "x_max": 8.0,
+  "largest_value_drawn": 6.550719085279966
+ }
+}

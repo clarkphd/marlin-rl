@@ -1,0 +1,128 @@
+{
+ "a": {
+  "construction": "range",
+  "end_range_km": 2.6764093021036834,
+  "site": "atl3",
+  "episode": 57,
+  "policy": "cur5_s3_seed45",
+  "captured": true,
+  "steps": 88,
+  "steps_detecting": 82,
+  "start_range_km": 22.68571713581569,
+  "max_range_km": 22.68571713581569,
+  "depth_m": [
+   100.0,
+   1507.9
+  ],
+  "steps_beyond_field": 0,
+  "field_minus_track_loss_db": {
+   "median_abs": 0.28273593424064813,
+   "p90_abs": 0.8005111013637702
+  }
+ },
+ "d": {
+  "construction": "range",
+  "end_range_km": 2.8059185457459423,
+  "site": "atl3",
+  "episode": 57,
+  "policy": "cur5_s4a_seed45",
+  "captured": true,
+  "steps": 151,
+  "steps_detecting": 145,
+  "start_range_km": 22.68571713581569,
+  "max_range_km": 22.68571713581569,
+  "depth_m": [
+   70.4,
+   1586.1
+  ],
+  "steps_beyond_field": 0,
+  "field_minus_track_loss_db": {
+   "median_abs": 0.34089082171684026,
+   "p90_abs": 1.049146431733796
+  }
+ },
+ "b": {
+  "construction": "track",
+  "end_range_km": 27.455420227713823,
+  "site": "celtic_sea",
+  "episode": 84,
+  "policy": "cur5_s3_seed45",
+  "captured": false,
+  "steps": 865,
+  "steps_detecting": 865,
+  "start_range_km": 14.342773546588996,
+  "max_range_km": 32.55598044638526,
+  "depth_m": [
+   23.5,
+   124.8
+  ],
+  "steps_beyond_field": 77,
+  "field_minus_track_loss_db": {
+   "median_abs": 4.468095244340233,
+   "p90_abs": 10.60794319567294
+  }
+ },
+ "e": {
+  "construction": "track",
+  "end_range_km": 2.5956891286432073,
+  "site": "celtic_sea",
+  "episode": 84,
+  "policy": "cur5_s4a_seed45",
+  "captured": true,
+  "steps": 394,
+  "steps_detecting": 394,
+  "start_range_km": 14.342773546588996,
+  "max_range_km": 32.741695279991944,
+  "depth_m": [
+   31.6,
+   94.5
+  ],
+  "steps_beyond_field": 33,
+  "field_minus_track_loss_db": {
+   "median_abs": 3.090064004610678,
+   "p90_abs": 8.008468379300615
+  }
+ },
+ "c": {
+  "construction": "track",
+  "end_range_km": 2.6339571744113655,
+  "site": "north_sea",
+  "episode": 82,
+  "policy": "cur5_s3_seed45",
+  "captured": true,
+  "steps": 133,
+  "steps_detecting": 5,
+  "start_range_km": 22.270669262574213,
+  "max_range_km": 22.701926298941544,
+  "depth_m": [
+   5.0,
+   50.4
+  ],
+  "steps_beyond_field": 31,
+  "field_minus_track_loss_db": {
+   "median_abs": 20.922679442193868,
+   "p90_abs": 101.63009732319445
+  }
+ },
+ "f": {
+  "construction": "track",
+  "end_range_km": 2.5370665214477355,
+  "site": "north_sea",
+  "episode": 82,
+  "policy": "cur5_s4a_seed45",
+  "captured": true,
+  "steps": 148,
+  "steps_detecting": 2,
+  "start_range_km": 22.270669262574213,
+  "max_range_km": 23.69941851452605,
+  "depth_m": [
+   5.0,
+   50.1
+  ],
+  "steps_beyond_field": 35,
+  "field_minus_track_loss_db": {
+   "median_abs": 18.10094051654457,
+   "p90_abs": 79.66858478507368
+  }
+ }
+}

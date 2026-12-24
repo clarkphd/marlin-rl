@@ -1,0 +1,87 @@
+{
+    "_description": "ARM E3 - full-length PER-STEP (uncached) PE baseline. Identical to ARM E1 (mintime_pe_baseline_full.json) in task, learner and hyperparameters; the ONLY change is propagation.mode 'median' -> 'full', so the parabolic-equation field is re-solved at every environment step instead of once per episode reset. This is Paper A's highest-fidelity learning demonstration: it shows the randomised-source/randomised-platform task is still learnable when every step pays a full PE solve, but so slowly that a rigorous multi-seed study is impractical - which is the motivation for the cached-PE setting used elsewhere and for the curriculum work in Paper B. Measured throughput on the benchmark machine (Apple M4, 15 Hz, 40x40 km x 3900 m Munk waveguide): 5.2 steps/s single-env, ~42 steps/s across 8 envs, i.e. ~25M steps/week. Budget is therefore set to 50M steps (~2 weeks) rather than E1's 200M. early_stop=false so the full curve and any plateau are recorded; the run is resumable (checkpoint every 1M steps) so it can be stopped and restarted across days.",
+    "algorithm": "PPO",
+    "policy": "MlpPolicy",
+    "total_timesteps": 10000000,
+    "n_envs": 8,
+    "seed": 42,
+    "device": "auto",
+    "hyperparams": {
+        "learning_rate": 0.000329,
+        "ppo_n_steps": 4096,
+        "batch_size": 256,
+        "ppo_n_epochs": 5,
+        "gamma": 0.95,
+        "gae_lambda": 0.95,
+        "clip_range": 0.2,
+        "ent_coef": 0.00184,
+        "vf_coef": 0.5,
+        "max_grad_norm": 0.5,
+        "net_arch": [
+            256,
+            256
+        ]
+    },
+    "eval": {
+        "eval_freq": 2000000,
+        "n_eval_episodes": 100,
+        "deterministic": true,
+        "gif_freq": 0
+    },
+    "checkpoint": {
+        "save_freq": 250000,
+        "save_dir": "checkpoints/paper_b/"
+    },
+    "wandb": {
+        "enabled": true,
+        "project": "marlin-paper-b-v31",
+        "entity": null,
+        "run_name": null,
+        "tags": [
+            "paper-b",
+            "paper-a",
+            "v31",
+            "mintime",
+            "pe-perstep-full"
+        ]
+    },
+    "curriculum": {
+        "enabled": true,
+        "stop_on_failure": false,
+        "target_stage": null,
+        "consolidate_to_total": null,
+        "stages": [
+            {
+                "name": "pe_perstep_full",
+                "_description": "Direct per-step (uncached) PE training on the random-source/random-platform task. propagation.mode='full' re-solves the PE field on every step along the current source-platform bearing, so the agent sees bearing-consistent range-dependent physics rather than one radial slice reused for all bearings. Promotion is recorded (lcb95) but never stops training, so the complete learning curve is captured even if the run is cut short.",
+                "env_overrides": {
+                    "propagation": {
+                        "model": "pyram",
+                        "mode": "full"
+                    },
+                    "source": {
+                        "frequency_hz": 15.0,
+                        "position_m": "random"
+                    },
+                    "platform": {
+                        "position_m": "random"
+                    }
+                },
+                "timesteps": 10000000,
+                "success_threshold": 0.7,
+                "min_reward": 200,
+                "min_timesteps": 1000000,
+                "eval_freq": 2000000,
+                "n_eval_episodes": 100,
+                "promotion_rule": "lcb95",
+                "early_stop": false,
+                "optuna_trials": 0
+            }
+        ]
+    },
+    "seeds": [
+        42
+    ],
+    "_checkpoint_note": "save_freq 250k (~8 h at the measured 8.8 steps/s) replaces the 5M cadence inherited from the cached-PE arm, which at per-step speed meant six days between checkpoints - one crash would have lost everything. 2026-07-24.",
+    "_budget_note": "Budget cut 50M -> 10M (E. Clark, 2026-07-24): measured per-step throughput is 8.8 steps/s on the 3900 m mintime domain (not the ~42 estimated from the shallow smoke test), so 50M was ~66 days. 10M is ~13 days and still demonstrates learnability at reference physics."
+}

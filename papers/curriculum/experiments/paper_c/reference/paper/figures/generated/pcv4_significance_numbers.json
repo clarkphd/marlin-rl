@@ -1,0 +1,290 @@
+{
+ "atl3": {
+  "label": "ATL3",
+  "regime": "deep",
+  "f15": {
+   "radius_m": 70000.0,
+   "cells": 2923355,
+   "n_profiles": 48,
+   "flip_190": 0.07033191492030356,
+   "det_190": 0.8241288191706676,
+   "best_flip": 0.08682617996802496,
+   "best_sl": 184.0,
+   "n_solves": 3456,
+   "domain_km": [
+    44.0,
+    44.0
+   ]
+  },
+  "f30": {
+   "radius_m": 70000.0,
+   "cells": 11676054,
+   "n_profiles": 48,
+   "flip_190": 0.12055035910758674,
+   "det_190": 0.8211436932517323,
+   "best_flip": 0.1600549108384471,
+   "best_sl": 184.0,
+   "n_solves": 3456,
+   "domain_km": [
+    44.0,
+    44.0
+   ]
+  }
+ },
+ "ne_pacific": {
+  "label": "North-east Pacific",
+  "regime": "deep",
+  "f15": {
+   "radius_m": 70000.0,
+   "cells": 2763928,
+   "n_profiles": 48,
+   "flip_190": 0.0667389242991437,
+   "det_190": 0.8087193600315685,
+   "best_flip": 0.07592498772329996,
+   "best_sl": 184.0,
+   "n_solves": 3456,
+   "domain_km": [
+    44.0,
+    44.0
+   ]
+  },
+  "f30": {
+   "radius_m": 70000.0,
+   "cells": 11039872,
+   "n_profiles": 48,
+   "flip_190": 0.1091342638022877,
+   "det_190": 0.7995453434605039,
+   "best_flip": 0.13518426205195902,
+   "best_sl": 184.0,
+   "n_solves": 3456,
+   "domain_km": [
+    44.0,
+    44.0
+   ]
+  }
+ },
+ "indian_ocean": {
+  "label": "Central Indian Ocean",
+  "regime": "deep",
+  "f15": {
+   "radius_m": 70000.0,
+   "cells": 3184847,
+   "n_profiles": 48,
+   "flip_190": 0.10850674441586175,
+   "det_190": 0.7827861118603185,
+   "best_flip": 0.1141030869343096,
+   "best_sl": 184.0,
+   "n_solves": 3456,
+   "domain_km": [
+    44.0,
+    44.0
+   ]
+  },
+  "f30": {
+   "radius_m": 70000.0,
+   "cells": 12719457,
+   "n_profiles": 48,
+   "flip_190": 0.14890463841263596,
+   "det_190": 0.7759630154285149,
+   "best_flip": 0.19929018271569823,
+   "best_sl": 182.0,
+   "n_solves": 3456,
+   "domain_km": [
+    44.0,
+    44.0
+   ]
+  }
+ },
+ "celtic_sea": {
+  "label": "Celtic Sea",
+  "regime": "shelf",
+  "f15": {
+   "radius_m": 70000.0,
+   "cells": 70104,
+   "n_profiles": 48,
+   "flip_190": 0.0023130275343704147,
+   "det_190": 0.995961951766899,
+   "best_flip": 0.06883538226489035,
+   "best_sl": 164.0,
+   "n_solves": 3456,
+   "domain_km": [
+    43.0,
+    45.0
+   ]
+  },
+  "f30": {
+   "radius_m": 70000.0,
+   "cells": 286223,
+   "n_profiles": 48,
+   "flip_190": 0.005521004514582355,
+   "det_190": 0.9961374085939981,
+   "best_flip": 0.15020161212889532,
+   "best_sl": 164.0,
+   "n_solves": 3456,
+   "domain_km": [
+    43.0,
+    45.0
+   ]
+  }
+ },
+ "grand_banks": {
+  "label": "Grand Banks",
+  "regime": "shelf",
+  "f15": {
+   "radius_m": 70000.0,
+   "cells": 36476,
+   "n_profiles": 48,
+   "flip_190": 0.02757849035487436,
+   "det_190": 0.5374841219797492,
+   "best_flip": 0.03014339944889442,
+   "best_sl": 204.0,
+   "n_solves": 3456,
+   "domain_km": [
+    44.0,
+    44.0
+   ]
+  },
+  "f30": {
+   "radius_m": 70000.0,
+   "cells": 150478,
+   "n_profiles": 48,
+   "flip_190": 0.05308542074763362,
+   "det_190": 0.8323788748742895,
+   "best_flip": 0.05551001117102106,
+   "best_sl": 182.0,
+   "n_solves": 3456,
+   "domain_km": [
+    44.0,
+    44.0
+   ]
+  }
+ },
+ "nw_australia": {
+  "label": "North-west Australia",
+  "regime": "shelf",
+  "f15": {
+   "radius_m": 70000.0,
+   "cells": 51983,
+   "n_profiles": 48,
+   "flip_190": 0.0007280919580501153,
+   "det_190": 0.9019210607313931,
+   "best_flip": 0.02356159330866896,
+   "best_sl": 164.0,
+   "n_solves": 3456,
+   "domain_km": [
+    44.0,
+    44.0
+   ]
+  },
+  "f30": {
+   "radius_m": 70000.0,
+   "cells": 213817,
+   "n_profiles": 48,
+   "flip_190": 0.0031685808607393694,
+   "det_190": 0.9035031514488242,
+   "best_flip": 0.11929494075549525,
+   "best_sl": 164.0,
+   "n_solves": 3456,
+   "domain_km": [
+    44.0,
+    44.0
+   ]
+  }
+ },
+ "north_sea": {
+  "label": "Southern North Sea",
+  "regime": "shallow",
+  "f15": {
+   "radius_m": 70000.0,
+   "cells": 21268,
+   "n_profiles": 48,
+   "flip_190": 0.00312071910385129,
+   "det_190": 0.07055885994608486,
+   "best_flip": 0.004548796046936296,
+   "best_sl": 218.0,
+   "n_solves": 3456,
+   "domain_km": [
+    44.0,
+    44.0
+   ]
+  },
+  "f30": {
+   "radius_m": 70000.0,
+   "cells": 93158,
+   "n_profiles": 48,
+   "flip_190": 0.013116566699235454,
+   "det_190": 0.42947510322963844,
+   "best_flip": 0.019229731947812603,
+   "best_sl": 202.0,
+   "n_solves": 3456,
+   "domain_km": [
+    44.0,
+    44.0
+   ]
+  }
+ },
+ "yellow_sea": {
+  "label": "Yellow Sea",
+  "regime": "shallow",
+  "f15": {
+   "radius_m": 70000.0,
+   "cells": 37522,
+   "n_profiles": 48,
+   "flip_190": 0.0018358733089353528,
+   "det_190": 0.08277088552493637,
+   "best_flip": 0.024798288550149865,
+   "best_sl": 216.0,
+   "n_solves": 3456,
+   "domain_km": [
+    44.0,
+    44.0
+   ]
+  },
+  "f30": {
+   "radius_m": 70000.0,
+   "cells": 164077,
+   "n_profiles": 48,
+   "flip_190": 0.003781550281464895,
+   "det_190": 0.07115879028342376,
+   "best_flip": 0.026679595426070707,
+   "best_sl": 210.0,
+   "n_solves": 3456,
+   "domain_km": [
+    44.0,
+    44.0
+   ]
+  }
+ },
+ "persian_gulf": {
+  "label": "Persian Gulf",
+  "regime": "shallow",
+  "f15": {
+   "radius_m": 70000.0,
+   "cells": 26877,
+   "n_profiles": 48,
+   "flip_190": 0.0012011971004236,
+   "det_190": 0.01786301174486239,
+   "best_flip": 0.0113640891510762,
+   "best_sl": 220.0,
+   "n_solves": 3456,
+   "domain_km": [
+    44.0,
+    44.0
+   ]
+  },
+  "f30": {
+   "radius_m": 70000.0,
+   "cells": 114356,
+   "n_profiles": 48,
+   "flip_190": 0.0014894696144849646,
+   "det_190": 0.005983143283547279,
+   "best_flip": 0.014313488871011,
+   "best_sl": 220.0,
+   "n_solves": 3456,
+   "domain_km": [
+    44.0,
+    44.0
+   ]
+  }
+ }
+}

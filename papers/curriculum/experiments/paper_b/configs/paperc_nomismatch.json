@@ -1,0 +1,313 @@
+{
+    "_description": "Paper C mismatch ablation: reuses the ladder's S1-S5 per seed, then continues with the day's profile observed (no mismatch) for the budget the ramp R1-R3 realised (budget_match), so the mismatch-trained R3 policy and this one are compared at equal budget under realistic mismatch.",
+    "algorithm": "PPO",
+    "policy": "MlpPolicy",
+    "total_timesteps": 570000000,
+    "n_envs": 8,
+    "seed": 42,
+    "device": "auto",
+    "hyperparams": {
+        "learning_rate": 0.000329,
+        "ppo_n_steps": 4096,
+        "batch_size": 256,
+        "ppo_n_epochs": 5,
+        "gamma": 0.95,
+        "gae_lambda": 0.95,
+        "clip_range": 0.2,
+        "ent_coef": 0.00184,
+        "vf_coef": 0.5,
+        "max_grad_norm": 0.5,
+        "net_arch": [
+            256,
+            256
+        ]
+    },
+    "eval": {
+        "eval_freq": 1000000,
+        "n_eval_episodes": 100,
+        "deterministic": true,
+        "gif_freq": 0
+    },
+    "checkpoint": {
+        "save_freq": 5000000,
+        "save_dir": "checkpoints/paper_b/"
+    },
+    "wandb": {
+        "enabled": true,
+        "project": "marlin-paper-b-v32",
+        "entity": null,
+        "run_name": null,
+        "tags": [
+            "paper-b",
+            "v32",
+            "atl3",
+            "constant-depth",
+            "paper-c",
+            "no-mismatch-ablation"
+        ]
+    },
+    "curriculum": {
+        "enabled": true,
+        "stop_on_failure": true,
+        "target_stage": "R_nomismatch",
+        "consolidate_to_total": null,
+        "stages": [
+            {
+                "name": "S1_fixed_fixed",
+                "_description": "S1: fixed source + platform, spherical 100 Hz.",
+                "env_overrides": {
+                    "propagation": {
+                        "model": "spherical"
+                    },
+                    "source": {
+                        "frequency_hz": 100.0,
+                        "position_m": [
+                            30000.0,
+                            30000.0,
+                            500.0
+                        ]
+                    },
+                    "platform": {
+                        "position_m": [
+                            5000.0,
+                            5000.0,
+                            100.0
+                        ]
+                    }
+                },
+                "timesteps": 10000000,
+                "success_threshold": 0.7,
+                "min_reward": 200,
+                "min_timesteps": 1000000,
+                "eval_freq": 500000,
+                "n_eval_episodes": 100,
+                "promotion_rule": "lcb95",
+                "optuna_trials": 0,
+                "ent_coef": 0.01
+            },
+            {
+                "name": "S2_fixed_random",
+                "_description": "S2: random platform start (x,y; depth pinned at 100 m), fixed source.",
+                "env_overrides": {
+                    "propagation": {
+                        "model": "spherical"
+                    },
+                    "source": {
+                        "frequency_hz": 100.0,
+                        "position_m": [
+                            30000.0,
+                            30000.0,
+                            500.0
+                        ]
+                    },
+                    "platform": {
+                        "position_m": "random"
+                    }
+                },
+                "timesteps": 20000000,
+                "success_threshold": 0.7,
+                "min_reward": 200,
+                "min_timesteps": 1000000,
+                "eval_freq": 500000,
+                "n_eval_episodes": 100,
+                "promotion_rule": "lcb95",
+                "optuna_trials": 0,
+                "ent_coef": 0.01
+            },
+            {
+                "name": "S3_random_random",
+                "_description": "S3: both randomised in x,y at constant depth, spherical. Full spatial task.",
+                "env_overrides": {
+                    "propagation": {
+                        "model": "spherical"
+                    },
+                    "source": {
+                        "frequency_hz": 100.0,
+                        "position_m": "random"
+                    },
+                    "platform": {
+                        "position_m": "random"
+                    }
+                },
+                "timesteps": 200000000,
+                "success_threshold": 0.7,
+                "min_reward": 200,
+                "min_timesteps": 1000000,
+                "eval_freq": 500000,
+                "n_eval_episodes": 100,
+                "promotion_rule": "lcb95",
+                "optuna_trials": 0
+            },
+            {
+                "name": "S4_atl3_real",
+                "_description": "The real environment: ATL3 with its GEBCO seabed (platform clamp and seabed observation) and the training-median profile, which is also the profile observed; Range-independent PE at 15 Hz over the flat median depth. Acoustic fidelity and the real world arrive together.",
+                "env_overrides": {
+                    "propagation": {
+                        "model": "pyram",
+                        "mode": "median"
+                    },
+                    "source": {
+                        "frequency_hz": 15.0,
+                        "position_m": "random"
+                    },
+                    "platform": {
+                        "position_m": "random"
+                    },
+                    "ocean": {
+                        "type": "mismatch",
+                        "region": {
+                            "lat_min": -0.2,
+                            "lat_max": 0.2,
+                            "lon_min": -10.2,
+                            "lon_max": -9.8
+                        },
+                        "time": {
+                            "year": 2025,
+                            "month": 6,
+                            "day": 15
+                        },
+                        "gebco_path": "experiments/paper_b/cache/gebco_atl3_subset.nc",
+                        "bathymetry": {
+                            "type": "gebco"
+                        },
+                        "ssp_mismatch": {
+                            "enabled": true,
+                            "sigma_target": null,
+                            "n_profiles": 250,
+                            "profile_cache": "experiments/paper_b/cache/atl3_train_tb.npz",
+                            "mismatch_scale": 0.0,
+                            "observed_profile": "median"
+                        },
+                        "resolution": {
+                            "horizontal_m": 1000.0
+                        }
+                    }
+                },
+                "timesteps": 100000000,
+                "success_threshold": 0.6,
+                "min_reward": 100,
+                "min_timesteps": 5000000,
+                "eval_freq": 1000000,
+                "n_eval_episodes": 100,
+                "promotion_rule": "lcb95",
+                "optuna_trials": 0
+            },
+            {
+                "name": "S5_atl3_day",
+                "_description": "A random day: every episode draws a real profile of the training record as the true profile and observes the same profile (no mismatch); the policy learns to read the profile.",
+                "env_overrides": {
+                    "propagation": {
+                        "model": "pyram",
+                        "mode": "median"
+                    },
+                    "source": {
+                        "frequency_hz": 15.0,
+                        "position_m": "random"
+                    },
+                    "platform": {
+                        "position_m": "random"
+                    },
+                    "ocean": {
+                        "type": "mismatch",
+                        "region": {
+                            "lat_min": -0.2,
+                            "lat_max": 0.2,
+                            "lon_min": -10.2,
+                            "lon_max": -9.8
+                        },
+                        "time": {
+                            "year": 2025,
+                            "month": 6,
+                            "day": 15
+                        },
+                        "gebco_path": "experiments/paper_b/cache/gebco_atl3_subset.nc",
+                        "bathymetry": {
+                            "type": "gebco"
+                        },
+                        "ssp_mismatch": {
+                            "enabled": true,
+                            "sigma_target": null,
+                            "n_profiles": 250,
+                            "profile_cache": "experiments/paper_b/cache/atl3_train_tb.npz",
+                            "mismatch_scale": 1.0,
+                            "observed_profile": "true"
+                        },
+                        "resolution": {
+                            "horizontal_m": 1000.0
+                        }
+                    }
+                },
+                "timesteps": 40000000,
+                "success_threshold": 0.6,
+                "min_reward": 100,
+                "min_timesteps": 5000000,
+                "eval_freq": 1000000,
+                "n_eval_episodes": 100,
+                "promotion_rule": "lcb95",
+                "optuna_trials": 0
+            },
+            {
+                "name": "R_nomismatch",
+                "_description": "Day's profile observed, no mismatch, for the ramp's realised budget.",
+                "env_overrides": {
+                    "propagation": {
+                        "model": "pyram",
+                        "mode": "median"
+                    },
+                    "source": {
+                        "frequency_hz": 15.0,
+                        "position_m": "random"
+                    },
+                    "platform": {
+                        "position_m": "random"
+                    },
+                    "ocean": {
+                        "type": "mismatch",
+                        "region": {
+                            "lat_min": -0.2,
+                            "lat_max": 0.2,
+                            "lon_min": -10.2,
+                            "lon_max": -9.8
+                        },
+                        "time": {
+                            "year": 2025,
+                            "month": 6,
+                            "day": 15
+                        },
+                        "gebco_path": "experiments/paper_b/cache/gebco_atl3_subset.nc",
+                        "bathymetry": {
+                            "type": "gebco"
+                        },
+                        "ssp_mismatch": {
+                            "enabled": true,
+                            "sigma_target": null,
+                            "n_profiles": 250,
+                            "profile_cache": "experiments/paper_b/cache/atl3_train_tb.npz",
+                            "mismatch_scale": 1.0,
+                            "observed_profile": "true"
+                        },
+                        "resolution": {
+                            "horizontal_m": 1000.0
+                        }
+                    }
+                },
+                "timesteps": 200000000,
+                "success_threshold": 0.6,
+                "min_reward": 100,
+                "min_timesteps": 5000000,
+                "eval_freq": 1000000,
+                "n_eval_episodes": 100,
+                "promotion_rule": "lcb95",
+                "optuna_trials": 0,
+                "early_stop": false
+            }
+        ]
+    },
+    "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+    ]
+}

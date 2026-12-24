@@ -1,0 +1,162 @@
+{
+ "source": "MARLIN3/experiments/paper_c/output/paper_bench.json",
+ "policies": 20,
+ "policy_labels": [
+  "cur5_s2_seed42_final",
+  "cur5_s2_seed43_final",
+  "cur5_s2_seed44_final",
+  "cur5_s2_seed45_final",
+  "cur5_s2_seed46_final",
+  "cur5_s3_seed42_final",
+  "cur5_s3_seed43_final",
+  "cur5_s3_seed44_final",
+  "cur5_s3_seed45_final",
+  "cur5_s3_seed46_final",
+  "cur5_s4a_seed42_final",
+  "cur5_s4a_seed43_final",
+  "cur5_s4a_seed44_final",
+  "cur5_s4a_seed45_final",
+  "cur5_s4a_seed46_final",
+  "cur5_s4b_seed42_cap200",
+  "cur5_s4b_seed43_cap200",
+  "cur5_s4b_seed44_cap200",
+  "cur5_s4b_seed45_cap200",
+  "cur5_s4b_seed46_cap200"
+ ],
+ "band_percentiles": [
+  5.0,
+  95.0
+ ],
+ "battery_depletion_risk_rises_h": 96.11111111111111,
+ "limit_h": 120.13888888888889,
+ "drawn": {
+  "deep": {
+   "24h": {
+    "policies_mean": 96.2,
+    "policies_p5": 92.6,
+    "policies_p95": 98.7,
+    "spiral": 26.7,
+    "lawnmower": 22.3,
+    "crw": 16.7,
+    "infotaxis_sa": 75.3,
+    "nested_search": 17.0
+   },
+   "96h": {
+    "policies_mean": 99.2,
+    "policies_p5": 98.3,
+    "policies_p95": 100.0,
+    "spiral": 95.3,
+    "lawnmower": 99.3,
+    "crw": 55.3,
+    "infotaxis_sa": 98.7,
+    "nested_search": 60.3
+   },
+   "120h": {
+    "policies_mean": 99.5,
+    "policies_p5": 98.3,
+    "policies_p95": 100.0,
+    "spiral": 100.0,
+    "lawnmower": 99.3,
+    "crw": 62.3,
+    "infotaxis_sa": 99.0,
+    "nested_search": 66.7
+   }
+  },
+  "grand_banks": {
+   "24h": {
+    "policies_mean": 75.8,
+    "policies_p5": 61.9,
+    "policies_p95": 88.1,
+    "spiral": 25.0,
+    "lawnmower": 16.0,
+    "crw": 9.0,
+    "infotaxis_sa": 96.0,
+    "nested_search": 30.0
+   },
+   "96h": {
+    "policies_mean": 90.8,
+    "policies_p5": 82.6,
+    "policies_p95": 98.0,
+    "spiral": 94.0,
+    "lawnmower": 98.0,
+    "crw": 50.0,
+    "infotaxis_sa": 100.0,
+    "nested_search": 100.0
+   },
+   "120h": {
+    "policies_mean": 93.2,
+    "policies_p5": 85.8,
+    "policies_p95": 99.0,
+    "spiral": 100.0,
+    "lawnmower": 98.0,
+    "crw": 58.0,
+    "infotaxis_sa": 100.0,
+    "nested_search": 100.0
+   }
+  },
+  "gravel": {
+   "24h": {
+    "policies_mean": 26.4,
+    "policies_p5": 17.9,
+    "policies_p95": 31.2,
+    "spiral": 23.0,
+    "lawnmower": 22.5,
+    "crw": 16.0,
+    "infotaxis_sa": 66.5,
+    "nested_search": 19.5
+   },
+   "96h": {
+    "policies_mean": 49.8,
+    "policies_p5": 40.0,
+    "policies_p95": 61.5,
+    "spiral": 95.0,
+    "lawnmower": 99.5,
+    "crw": 46.0,
+    "infotaxis_sa": 85.5,
+    "nested_search": 66.5
+   },
+   "120h": {
+    "policies_mean": 57.2,
+    "policies_p5": 47.5,
+    "policies_p95": 68.6,
+    "spiral": 99.0,
+    "lawnmower": 99.5,
+    "crw": 53.5,
+    "infotaxis_sa": 85.5,
+    "nested_search": 90.5
+   }
+  },
+  "shallow": {
+   "24h": {
+    "policies_mean": 29.1,
+    "policies_p5": 25.2,
+    "policies_p95": 34.7,
+    "spiral": 29.3,
+    "lawnmower": 22.0,
+    "crw": 13.7,
+    "infotaxis_sa": 26.0,
+    "nested_search": 29.3
+   },
+   "96h": {
+    "policies_mean": 41.1,
+    "policies_p5": 31.6,
+    "policies_p95": 54.7,
+    "spiral": 96.0,
+    "lawnmower": 99.7,
+    "crw": 52.0,
+    "infotaxis_sa": 34.7,
+    "nested_search": 97.7
+   },
+   "120h": {
+    "policies_mean": 48.6,
+    "policies_p5": 39.0,
+    "policies_p95": 57.1,
+    "spiral": 99.3,
+    "lawnmower": 99.7,
+    "crw": 59.0,
+    "infotaxis_sa": 34.7,
+    "nested_search": 99.3
+   }
+  }
+ }
+}

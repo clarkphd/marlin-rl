@@ -1,0 +1,149 @@
+{
+ "episodes": {
+  "atl3": 57,
+  "celtic_sea": 84,
+  "north_sea": 82
+ },
+ "methods": {
+  "Lawnmower": {
+   "atl3": {
+    "episode": 57,
+    "success": true,
+    "steps": 407,
+    "detections": null
+   },
+   "celtic_sea": {
+    "episode": 84,
+    "success": true,
+    "steps": 371,
+    "detections": null
+   },
+   "north_sea": {
+    "episode": 82,
+    "success": true,
+    "steps": 389,
+    "detections": null
+   }
+  },
+  "Spiral": {
+   "atl3": {
+    "episode": 57,
+    "success": true,
+    "steps": 54,
+    "detections": null
+   },
+   "celtic_sea": {
+    "episode": 84,
+    "success": true,
+    "steps": 121,
+    "detections": null
+   },
+   "north_sea": {
+    "episode": 82,
+    "success": true,
+    "steps": 166,
+    "detections": null
+   }
+  },
+  "Expanding square": {
+   "atl3": {
+    "episode": 57,
+    "success": true,
+    "steps": 496,
+    "detections": null
+   },
+   "celtic_sea": {
+    "episode": 84,
+    "success": true,
+    "steps": 170,
+    "detections": null
+   },
+   "north_sea": {
+    "episode": 82,
+    "success": true,
+    "steps": 423,
+    "detections": null
+   }
+  },
+  "Lawnmower, square at each detection": {
+   "atl3": {
+    "episode": 57,
+    "success": true,
+    "steps": 364,
+    "detections": 8
+   },
+   "celtic_sea": {
+    "episode": 84,
+    "success": true,
+    "steps": 178,
+    "detections": 178
+   },
+   "north_sea": {
+    "episode": 82,
+    "success": true,
+    "steps": 457,
+    "detections": 20
+   }
+  },
+  "Lawnmower, then gradient climb": {
+   "atl3": {
+    "episode": 57,
+    "success": true,
+    "steps": 344,
+    "detections": 12
+   },
+   "celtic_sea": {
+    "episode": 84,
+    "success": true,
+    "steps": 97,
+    "detections": 97
+   },
+   "north_sea": {
+    "episode": 82,
+    "success": true,
+    "steps": 390,
+    "detections": 10
+   }
+  },
+  "Gradient climb": {
+   "atl3": {
+    "episode": 57,
+    "success": false,
+    "steps": 865,
+    "detections": 596
+   },
+   "celtic_sea": {
+    "episode": 84,
+    "success": false,
+    "steps": 865,
+    "detections": 865
+   },
+   "north_sea": {
+    "episode": 82,
+    "success": false,
+    "steps": 865,
+    "detections": 0
+   }
+  },
+  "Stage 3 policy": {
+   "atl3": {
+    "episode": 57,
+    "success": true,
+    "steps": 87,
+    "detections": 81
+   },
+   "celtic_sea": {
+    "episode": 84,
+    "success": true,
+    "steps": 744,
+    "detections": 744
+   },
+   "north_sea": {
+    "episode": 82,
+    "success": true,
+    "steps": 192,
+    "detections": 56
+   }
+  }
+ }
+}

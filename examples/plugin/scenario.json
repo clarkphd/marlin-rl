@@ -1,0 +1,39 @@
+{
+    "_description": "The deep-water search task with the two parts of the example plugin: the 'surface_image' propagation model and the 'stay_deep' reward term.",
+    "time_step_s": 500.0,
+    "ocean": {
+        "type": "idealised",
+        "x_km": 40.0,
+        "y_km": 40.0,
+        "z_m": 4000.0,
+        "sound_speed": "isovelocity",
+        "bathymetry": {"type": "flat", "depth_m": 3900.0}
+    },
+    "propagation": {"model": {"type": "surface_image", "speed_m_s": 1500.0}, "mode": "per_path"},
+    "platforms": [
+        {
+            "id": "source",
+            "roles": ["target"],
+            "placement": {"type": "random", "depth_m": 500.0},
+            "tones": [{"frequency_hz": 100.0, "level_db": 190.0}]
+        },
+        {
+            "id": "vehicle",
+            "roles": ["searcher"],
+            "placement": {"type": "random", "depth_m": 100.0},
+            "dynamics": {"type": "ideal", "speed_m_s": 1.0},
+            "actions": {"type": "heading_dive"},
+            "sensors": {"sonar": {"type": "passive_sonar", "detector": {"type": "threshold", "threshold_db": 10.0}}},
+            "endurance_h": 120.0
+        }
+    ],
+    "task": {
+        "type": "search",
+        "arrival_radius_m": 3000.0,
+        "reward": [
+            {"type": "step", "value": -1.0},
+            {"type": "stay_deep", "depth_m": 200.0, "value": 0.1},
+            {"type": "event", "name": "arrived", "value": 1000.0}
+        ]
+    }
+}

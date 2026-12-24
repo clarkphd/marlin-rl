@@ -1,0 +1,953 @@
+{
+  "_description": "Paper C multi-stage curriculum (configuration of search trial 61), arm s4af1x_indian_ocean: Stage 4a from the Stage 3 follow-on of Stage 1 at indian_ocean, one seed.",
+  "algorithm": "PPO",
+  "policy": "MlpPolicy",
+  "total_timesteps": 360000000,
+  "n_envs": 8,
+  "seed": 42,
+  "device": "cpu",
+  "hyperparams": {
+    "learning_rate": 4.7603467923973214e-05,
+    "ppo_n_steps": 4096,
+    "batch_size": 1024,
+    "ppo_n_epochs": 5,
+    "gamma": 0.9966884695180438,
+    "gae_lambda": 0.9040361024938992,
+    "clip_range": 0.3,
+    "ent_coef": 0.0007557167422278764,
+    "vf_coef": 0.4879694261881524,
+    "max_grad_norm": 0.5,
+    "net_arch": [
+      256,
+      256
+    ]
+  },
+  "eval": {
+    "eval_freq": 1000000,
+    "n_eval_episodes": 100,
+    "deterministic": true,
+    "gif_freq": 0
+  },
+  "checkpoint": {
+    "save_freq": 1000000,
+    "save_dir": "checkpoints/paper_b/"
+  },
+  "wandb": {
+    "enabled": true,
+    "project": "marlin-paper-b-v32",
+    "entity": null,
+    "run_name": null,
+    "tags": [
+      "paper-b",
+      "v32",
+      "atl3",
+      "constant-depth",
+      "paper-c",
+      "cur5"
+    ]
+  },
+  "curriculum": {
+    "enabled": true,
+    "stop_on_failure": true,
+    "target_stage": "S4a_ninesite_rd_ch6",
+    "consolidate_to_total": null,
+    "stages": [
+      {
+        "name": "S0_spherical_sl185",
+        "_description": "Stage 0: spherical pretraining, random source and start, 100 Hz, 185 dB; to the promotion threshold.",
+        "env_overrides": {
+          "propagation": {
+            "model": "spherical"
+          },
+          "source": {
+            "frequency_hz": 100.0,
+            "position_m": "random",
+            "source_level_db": 185.0
+          },
+          "platform": {
+            "position_m": "random",
+            "min_depth_m": 5.0,
+            "min_altitude_m": 5.0,
+            "movement": {
+              "dive_reference_depth_m": 600.0
+            }
+          },
+          "reward": {
+            "type": "detect_with_terminal_bonus",
+            "detection_reward": 0.005,
+            "step_penalty": -0.01,
+            "terminal_bonus": 9.556985722028879,
+            "out_of_bounds_penalty": -0.1,
+            "coverage_reward": 0.0025,
+            "coverage_cell_m": 3000.0
+          },
+          "observation": {
+            "components": {
+              "action_sizes": true
+            }
+          }
+        },
+        "timesteps": 200000000,
+        "success_threshold": 0.7,
+        "min_reward": -1000000000000.0,
+        "min_timesteps": 1000000,
+        "eval_freq": 500000,
+        "n_eval_episodes": 100,
+        "promotion_rule": "lcb95",
+        "optuna_trials": 0,
+        "required_consecutive": 2,
+        "early_stop": true,
+        "gate_alternate_sets": true,
+        "gate_set_b_offset": 500,
+        "eval_seed_offset": 23000,
+        "save_gate_model": true
+      },
+      {
+        "name": "S1_indian_ocean_ri_median",
+        "_description": "Stage 1 at indian_ocean (single site, median profile observed, flat seabed), from Stage 0; debugging probe",
+        "env_overrides": {
+          "propagation": {
+            "model": "pyram",
+            "mode": "median",
+            "pyram": {
+              "shallow_water_depth_m": 600.0,
+              "shallow_dz_coeff": 0.0625,
+              "shallow_dr_coeff": 1.0
+            },
+            "reuse_range_independent_field": true
+          },
+          "source": {
+            "frequency_hz": 15.0,
+            "position_m": "random",
+            "source_level_db": 190.0
+          },
+          "platform": {
+            "position_m": "random",
+            "min_depth_m": 5.0,
+            "min_altitude_m": 5.0,
+            "movement": {
+              "dive_reference_depth_m": 600.0
+            }
+          },
+          "ocean": {
+            "type": "mismatch",
+            "region": {
+              "lat_min": -10.2,
+              "lat_max": -9.8,
+              "lon_min": 79.79691467762285,
+              "lon_max": 80.20308532237715
+            },
+            "time": {
+              "year": 2025,
+              "month": 6,
+              "day": 15
+            },
+            "gebco_path": null,
+            "bathymetry": {
+              "type": "flat",
+              "depth_m": 5353.0
+            },
+            "ssp_mismatch": {
+              "enabled": true,
+              "sigma_target": null,
+              "n_profiles": 250,
+              "profile_cache": "experiments/paper_c/cache/indian_ocean_train_tb.npz",
+              "mismatch_scale": 0.0,
+              "observed_profile": "median",
+              "seed_mode": "independent"
+            },
+            "resolution": {
+              "horizontal_m": 1000.0
+            }
+          },
+          "reward": {
+            "type": "detect_with_terminal_bonus",
+            "detection_reward": 0.005,
+            "step_penalty": -0.01,
+            "terminal_bonus": 9.556985722028879,
+            "out_of_bounds_penalty": -0.1,
+            "coverage_reward": 0.0025,
+            "coverage_cell_m": 3000.0
+          },
+          "observation": {
+            "components": {
+              "action_sizes": true
+            }
+          }
+        },
+        "timesteps": 100000000,
+        "success_threshold": 0.7,
+        "min_reward": -1000000000000.0,
+        "min_timesteps": 2000000,
+        "eval_freq": 1000000,
+        "n_eval_episodes": 100,
+        "promotion_rule": "lcb95",
+        "optuna_trials": 0,
+        "early_stop": true,
+        "required_consecutive": 2,
+        "gate_alternate_sets": true,
+        "gate_set_b_offset": 500,
+        "eval_seed_offset": 20000,
+        "save_gate_model": true,
+        "zero_untrained_env_inputs": true
+      },
+      {
+        "name": "S3_ninesite_rd_true",
+        "_description": "Stage 3: multi-site bathymetric PE (nine sites, Range-dependent over the real seabed, a training day observed); to the plateau or the 30M cap.",
+        "env_overrides": {
+          "propagation": {
+            "model": "pyram",
+            "mode": "full",
+            "pyram": {
+              "shallow_water_depth_m": 600.0,
+              "shallow_dz_coeff": 0.0625,
+              "shallow_dr_coeff": 1.0
+            }
+          },
+          "source": {
+            "frequency_hz": 15.0,
+            "position_m": "random",
+            "source_level_db": 190.0
+          },
+          "platform": {
+            "position_m": "random",
+            "min_depth_m": 5.0,
+            "min_altitude_m": 5.0,
+            "movement": {
+              "dive_reference_depth_m": 600.0
+            }
+          },
+          "ocean": {
+            "type": "multisite",
+            "sites": [
+              {
+                "type": "mismatch",
+                "region": {
+                  "lat_min": -0.2,
+                  "lat_max": 0.2,
+                  "lon_min": -10.2,
+                  "lon_max": -9.8
+                },
+                "time": {
+                  "year": 2025,
+                  "month": 6,
+                  "day": 15
+                },
+                "gebco_path": "experiments/paper_b/cache/gebco_atl3_subset.nc",
+                "bathymetry": {
+                  "type": "gebco"
+                },
+                "ssp_mismatch": {
+                  "enabled": true,
+                  "sigma_target": null,
+                  "n_profiles": 250,
+                  "profile_cache": "experiments/paper_b/cache/atl3_train_tb.npz",
+                  "mismatch_scale": 1.0,
+                  "observed_profile": "true",
+                  "seed_mode": "independent",
+                  "field_3d_cache": "experiments/paper_c/cache/atl3_field3d.npz",
+                  "field_3d_range_step_m": 2000.0,
+                  "field_3d_observed": "local"
+                },
+                "resolution": {
+                  "horizontal_m": 1000.0
+                }
+              },
+              {
+                "type": "mismatch",
+                "region": {
+                  "lat_min": 29.8,
+                  "lat_max": 30.2,
+                  "lon_min": -140.23094010767585,
+                  "lon_max": -139.76905989232415
+                },
+                "time": {
+                  "year": 2025,
+                  "month": 6,
+                  "day": 15
+                },
+                "gebco_path": "experiments/paper_c/cache/gebco_ne_pacific_subset.nc",
+                "bathymetry": {
+                  "type": "gebco"
+                },
+                "ssp_mismatch": {
+                  "enabled": true,
+                  "sigma_target": null,
+                  "n_profiles": 250,
+                  "profile_cache": "experiments/paper_c/cache/ne_pacific_train_tb.npz",
+                  "mismatch_scale": 1.0,
+                  "observed_profile": "true",
+                  "seed_mode": "independent",
+                  "field_3d_cache": "experiments/paper_c/cache/ne_pacific_field3d.npz",
+                  "field_3d_range_step_m": 2000.0,
+                  "field_3d_observed": "local"
+                },
+                "resolution": {
+                  "horizontal_m": 1000.0
+                }
+              },
+              {
+                "type": "mismatch",
+                "region": {
+                  "lat_min": -10.2,
+                  "lat_max": -9.8,
+                  "lon_min": 79.79691467762285,
+                  "lon_max": 80.20308532237715
+                },
+                "time": {
+                  "year": 2025,
+                  "month": 6,
+                  "day": 15
+                },
+                "gebco_path": "experiments/paper_c/cache/gebco_indian_ocean_subset.nc",
+                "bathymetry": {
+                  "type": "gebco"
+                },
+                "ssp_mismatch": {
+                  "enabled": true,
+                  "sigma_target": null,
+                  "n_profiles": 250,
+                  "profile_cache": "experiments/paper_c/cache/indian_ocean_train_tb.npz",
+                  "mismatch_scale": 1.0,
+                  "observed_profile": "true",
+                  "seed_mode": "independent",
+                  "field_3d_cache": "experiments/paper_c/cache/indian_ocean_field3d.npz",
+                  "field_3d_range_step_m": 2000.0,
+                  "field_3d_observed": "local"
+                },
+                "resolution": {
+                  "horizontal_m": 1000.0
+                }
+              },
+              {
+                "type": "mismatch",
+                "region": {
+                  "lat_min": 49.3,
+                  "lat_max": 49.7,
+                  "lon_min": -7.8079538086444735,
+                  "lon_max": -7.1920461913555265
+                },
+                "time": {
+                  "year": 2025,
+                  "month": 6,
+                  "day": 15
+                },
+                "gebco_path": "experiments/paper_c/cache/gebco_celtic_sea_subset.nc",
+                "bathymetry": {
+                  "type": "gebco"
+                },
+                "max_depth_m": 600.0,
+                "ssp_mismatch": {
+                  "enabled": true,
+                  "sigma_target": null,
+                  "n_profiles": 250,
+                  "profile_cache": "experiments/paper_c/cache/celtic_sea_train_tb.npz",
+                  "mismatch_scale": 1.0,
+                  "observed_profile": "true",
+                  "seed_mode": "independent",
+                  "field_3d_cache": "experiments/paper_c/cache/celtic_sea_field3d.npz",
+                  "field_3d_range_step_m": 2000.0,
+                  "field_3d_observed": "local"
+                },
+                "resolution": {
+                  "horizontal_m": 1000.0
+                }
+              },
+              {
+                "type": "mismatch",
+                "region": {
+                  "lat_min": 44.8,
+                  "lat_max": 45.2,
+                  "lon_min": -51.28284271247462,
+                  "lon_max": -50.71715728752538
+                },
+                "time": {
+                  "year": 2025,
+                  "month": 6,
+                  "day": 15
+                },
+                "gebco_path": "experiments/paper_c/cache/gebco_grand_banks_subset.nc",
+                "bathymetry": {
+                  "type": "gebco"
+                },
+                "max_depth_m": 600.0,
+                "ssp_mismatch": {
+                  "enabled": true,
+                  "sigma_target": null,
+                  "n_profiles": 250,
+                  "profile_cache": "experiments/paper_c/cache/grand_banks_train_tb.npz",
+                  "mismatch_scale": 1.0,
+                  "observed_profile": "true",
+                  "seed_mode": "independent",
+                  "field_3d_cache": "experiments/paper_c/cache/grand_banks_field3d.npz",
+                  "field_3d_range_step_m": 2000.0,
+                  "field_3d_observed": "local"
+                },
+                "resolution": {
+                  "horizontal_m": 1000.0
+                }
+              },
+              {
+                "type": "mismatch",
+                "region": {
+                  "lat_min": -19.7,
+                  "lat_max": -19.3,
+                  "lon_min": 116.787830260083,
+                  "lon_max": 117.212169739917
+                },
+                "time": {
+                  "year": 2025,
+                  "month": 6,
+                  "day": 15
+                },
+                "gebco_path": "experiments/paper_c/cache/gebco_nw_australia_subset.nc",
+                "bathymetry": {
+                  "type": "gebco"
+                },
+                "max_depth_m": 600.0,
+                "ssp_mismatch": {
+                  "enabled": true,
+                  "sigma_target": null,
+                  "n_profiles": 250,
+                  "profile_cache": "experiments/paper_c/cache/nw_australia_train_tb.npz",
+                  "mismatch_scale": 1.0,
+                  "observed_profile": "true",
+                  "seed_mode": "independent",
+                  "field_3d_cache": "experiments/paper_c/cache/nw_australia_field3d.npz",
+                  "field_3d_range_step_m": 2000.0,
+                  "field_3d_observed": "local"
+                },
+                "resolution": {
+                  "horizontal_m": 1000.0
+                }
+              },
+              {
+                "type": "mismatch",
+                "region": {
+                  "lat_min": 53.8,
+                  "lat_max": 54.2,
+                  "lon_min": 2.659739676659184,
+                  "lon_max": 3.340260323340816
+                },
+                "time": {
+                  "year": 2025,
+                  "month": 6,
+                  "day": 15
+                },
+                "gebco_path": "experiments/paper_c/cache/gebco_north_sea_subset.nc",
+                "bathymetry": {
+                  "type": "gebco"
+                },
+                "max_depth_m": 200.0,
+                "ssp_mismatch": {
+                  "enabled": true,
+                  "sigma_target": null,
+                  "n_profiles": 250,
+                  "profile_cache": "experiments/paper_c/cache/north_sea_train_tb.npz",
+                  "mismatch_scale": 1.0,
+                  "observed_profile": "true",
+                  "seed_mode": "independent",
+                  "field_3d_cache": "experiments/paper_c/cache/north_sea_field3d.npz",
+                  "field_3d_range_step_m": 2000.0,
+                  "field_3d_observed": "local"
+                },
+                "resolution": {
+                  "horizontal_m": 1000.0
+                }
+              },
+              {
+                "type": "mismatch",
+                "region": {
+                  "lat_min": 34.8,
+                  "lat_max": 35.2,
+                  "lon_min": 122.7558450822477,
+                  "lon_max": 123.2441549177523
+                },
+                "time": {
+                  "year": 2025,
+                  "month": 6,
+                  "day": 15
+                },
+                "gebco_path": "experiments/paper_c/cache/gebco_yellow_sea_subset.nc",
+                "bathymetry": {
+                  "type": "gebco"
+                },
+                "max_depth_m": 200.0,
+                "ssp_mismatch": {
+                  "enabled": true,
+                  "sigma_target": null,
+                  "n_profiles": 250,
+                  "profile_cache": "experiments/paper_c/cache/yellow_sea_train_tb.npz",
+                  "mismatch_scale": 1.0,
+                  "observed_profile": "true",
+                  "seed_mode": "independent",
+                  "field_3d_cache": "experiments/paper_c/cache/yellow_sea_field3d.npz",
+                  "field_3d_range_step_m": 2000.0,
+                  "field_3d_observed": "local"
+                },
+                "resolution": {
+                  "horizontal_m": 1000.0
+                }
+              },
+              {
+                "type": "mismatch",
+                "region": {
+                  "lat_min": 26.3,
+                  "lat_max": 26.7,
+                  "lon_min": 51.776519923045555,
+                  "lon_max": 52.223480076954445
+                },
+                "time": {
+                  "year": 2025,
+                  "month": 6,
+                  "day": 15
+                },
+                "gebco_path": "experiments/paper_c/cache/gebco_persian_gulf_subset.nc",
+                "bathymetry": {
+                  "type": "gebco"
+                },
+                "max_depth_m": 200.0,
+                "ssp_mismatch": {
+                  "enabled": true,
+                  "sigma_target": null,
+                  "n_profiles": 250,
+                  "profile_cache": "experiments/paper_c/cache/persian_gulf_train_tb.npz",
+                  "mismatch_scale": 1.0,
+                  "observed_profile": "true",
+                  "seed_mode": "independent",
+                  "field_3d_cache": "experiments/paper_c/cache/persian_gulf_field3d.npz",
+                  "field_3d_range_step_m": 2000.0,
+                  "field_3d_observed": "local"
+                },
+                "resolution": {
+                  "horizontal_m": 1000.0
+                }
+              }
+            ],
+            "site_seed_mode": "independent",
+            "site_selection": "stratified"
+          },
+          "reward": {
+            "type": "detect_with_terminal_bonus",
+            "detection_reward": 0.005,
+            "step_penalty": -0.01,
+            "terminal_bonus": 9.556985722028879,
+            "out_of_bounds_penalty": -0.1,
+            "coverage_reward": 0.0025,
+            "coverage_cell_m": 3000.0
+          },
+          "observation": {
+            "components": {
+              "action_sizes": true
+            }
+          }
+        },
+        "timesteps": 30000000,
+        "success_threshold": 0.7,
+        "min_reward": -1000000000000.0,
+        "min_timesteps": 1000000,
+        "eval_freq": 1000000,
+        "n_eval_episodes": 100,
+        "promotion_rule": "lcb95",
+        "optuna_trials": 0,
+        "early_stop": false,
+        "required_consecutive": 2,
+        "gate_alternate_sets": true,
+        "gate_set_b_offset": 500,
+        "eval_seed_offset": 40000,
+        "save_gate_model": true,
+        "plateau_patience": null,
+        "plateau_min_evals": 20,
+        "plateau_window": 5,
+        "plateau_after_gate": true,
+        "zero_untrained_env_inputs": true
+      },
+      {
+        "name": "S4a_ninesite_rd_ch6",
+        "_description": "Stage 4a: forecast-mismatch PE, Range-dependent (corrected chapter-6 estimate observed, the day's profile in the water), from Stage 3's threshold checkpoint; to the plateau or the 30M cap.",
+        "env_overrides": {
+          "propagation": {
+            "model": "pyram",
+            "mode": "full",
+            "pyram": {
+              "shallow_water_depth_m": 600.0,
+              "shallow_dz_coeff": 0.0625,
+              "shallow_dr_coeff": 1.0
+            }
+          },
+          "source": {
+            "frequency_hz": 15.0,
+            "position_m": "random",
+            "source_level_db": 190.0
+          },
+          "platform": {
+            "position_m": "random",
+            "min_depth_m": 5.0,
+            "min_altitude_m": 5.0,
+            "movement": {
+              "dive_reference_depth_m": 600.0
+            }
+          },
+          "ocean": {
+            "type": "multisite",
+            "sites": [
+              {
+                "type": "mismatch",
+                "region": {
+                  "lat_min": -0.2,
+                  "lat_max": 0.2,
+                  "lon_min": -10.2,
+                  "lon_max": -9.8
+                },
+                "time": {
+                  "year": 2025,
+                  "month": 6,
+                  "day": 15
+                },
+                "gebco_path": "experiments/paper_b/cache/gebco_atl3_subset.nc",
+                "bathymetry": {
+                  "type": "gebco"
+                },
+                "ssp_mismatch": {
+                  "enabled": true,
+                  "sigma_target": null,
+                  "n_profiles": 250,
+                  "profile_cache": "experiments/paper_b/cache/atl3_train_tb.npz",
+                  "mismatch_scale": 1.0,
+                  "observed_profile": "volume",
+                  "seed_mode": "independent",
+                  "field_3d_cache": "experiments/paper_c/cache/atl3_field3d.npz",
+                  "field_3d_range_step_m": 2000.0,
+                  "volume_selection_file": "experiments/paper_c/cache/atl3_ch6_volume_train_my.npz",
+                  "volume_rms_tolerance": 0.03
+                },
+                "resolution": {
+                  "horizontal_m": 1000.0
+                }
+              },
+              {
+                "type": "mismatch",
+                "region": {
+                  "lat_min": 29.8,
+                  "lat_max": 30.2,
+                  "lon_min": -140.23094010767585,
+                  "lon_max": -139.76905989232415
+                },
+                "time": {
+                  "year": 2025,
+                  "month": 6,
+                  "day": 15
+                },
+                "gebco_path": "experiments/paper_c/cache/gebco_ne_pacific_subset.nc",
+                "bathymetry": {
+                  "type": "gebco"
+                },
+                "ssp_mismatch": {
+                  "enabled": true,
+                  "sigma_target": null,
+                  "n_profiles": 250,
+                  "profile_cache": "experiments/paper_c/cache/ne_pacific_train_tb.npz",
+                  "mismatch_scale": 1.0,
+                  "observed_profile": "volume",
+                  "seed_mode": "independent",
+                  "field_3d_cache": "experiments/paper_c/cache/ne_pacific_field3d.npz",
+                  "field_3d_range_step_m": 2000.0,
+                  "volume_selection_file": "experiments/paper_c/cache/ne_pacific_ch6_volume_train_my.npz",
+                  "volume_rms_tolerance": 0.03
+                },
+                "resolution": {
+                  "horizontal_m": 1000.0
+                }
+              },
+              {
+                "type": "mismatch",
+                "region": {
+                  "lat_min": -10.2,
+                  "lat_max": -9.8,
+                  "lon_min": 79.79691467762285,
+                  "lon_max": 80.20308532237715
+                },
+                "time": {
+                  "year": 2025,
+                  "month": 6,
+                  "day": 15
+                },
+                "gebco_path": "experiments/paper_c/cache/gebco_indian_ocean_subset.nc",
+                "bathymetry": {
+                  "type": "gebco"
+                },
+                "ssp_mismatch": {
+                  "enabled": true,
+                  "sigma_target": null,
+                  "n_profiles": 250,
+                  "profile_cache": "experiments/paper_c/cache/indian_ocean_train_tb.npz",
+                  "mismatch_scale": 1.0,
+                  "observed_profile": "volume",
+                  "seed_mode": "independent",
+                  "field_3d_cache": "experiments/paper_c/cache/indian_ocean_field3d.npz",
+                  "field_3d_range_step_m": 2000.0,
+                  "volume_selection_file": "experiments/paper_c/cache/indian_ocean_ch6_volume_train_my.npz",
+                  "volume_rms_tolerance": 0.03
+                },
+                "resolution": {
+                  "horizontal_m": 1000.0
+                }
+              },
+              {
+                "type": "mismatch",
+                "region": {
+                  "lat_min": 49.3,
+                  "lat_max": 49.7,
+                  "lon_min": -7.8079538086444735,
+                  "lon_max": -7.1920461913555265
+                },
+                "time": {
+                  "year": 2025,
+                  "month": 6,
+                  "day": 15
+                },
+                "gebco_path": "experiments/paper_c/cache/gebco_celtic_sea_subset.nc",
+                "bathymetry": {
+                  "type": "gebco"
+                },
+                "max_depth_m": 600.0,
+                "ssp_mismatch": {
+                  "enabled": true,
+                  "sigma_target": null,
+                  "n_profiles": 250,
+                  "profile_cache": "experiments/paper_c/cache/celtic_sea_train_tb.npz",
+                  "mismatch_scale": 1.0,
+                  "observed_profile": "volume",
+                  "seed_mode": "independent",
+                  "field_3d_cache": "experiments/paper_c/cache/celtic_sea_field3d.npz",
+                  "field_3d_range_step_m": 2000.0,
+                  "volume_selection_file": "experiments/paper_c/cache/celtic_sea_ch6_volume_train_my.npz",
+                  "volume_rms_tolerance": 0.03
+                },
+                "resolution": {
+                  "horizontal_m": 1000.0
+                }
+              },
+              {
+                "type": "mismatch",
+                "region": {
+                  "lat_min": 44.8,
+                  "lat_max": 45.2,
+                  "lon_min": -51.28284271247462,
+                  "lon_max": -50.71715728752538
+                },
+                "time": {
+                  "year": 2025,
+                  "month": 6,
+                  "day": 15
+                },
+                "gebco_path": "experiments/paper_c/cache/gebco_grand_banks_subset.nc",
+                "bathymetry": {
+                  "type": "gebco"
+                },
+                "max_depth_m": 600.0,
+                "ssp_mismatch": {
+                  "enabled": true,
+                  "sigma_target": null,
+                  "n_profiles": 250,
+                  "profile_cache": "experiments/paper_c/cache/grand_banks_train_tb.npz",
+                  "mismatch_scale": 1.0,
+                  "observed_profile": "volume",
+                  "seed_mode": "independent",
+                  "field_3d_cache": "experiments/paper_c/cache/grand_banks_field3d.npz",
+                  "field_3d_range_step_m": 2000.0,
+                  "volume_selection_file": "experiments/paper_c/cache/grand_banks_ch6_volume_train_my.npz",
+                  "volume_rms_tolerance": 0.03
+                },
+                "resolution": {
+                  "horizontal_m": 1000.0
+                }
+              },
+              {
+                "type": "mismatch",
+                "region": {
+                  "lat_min": -19.7,
+                  "lat_max": -19.3,
+                  "lon_min": 116.787830260083,
+                  "lon_max": 117.212169739917
+                },
+                "time": {
+                  "year": 2025,
+                  "month": 6,
+                  "day": 15
+                },
+                "gebco_path": "experiments/paper_c/cache/gebco_nw_australia_subset.nc",
+                "bathymetry": {
+                  "type": "gebco"
+                },
+                "max_depth_m": 600.0,
+                "ssp_mismatch": {
+                  "enabled": true,
+                  "sigma_target": null,
+                  "n_profiles": 250,
+                  "profile_cache": "experiments/paper_c/cache/nw_australia_train_tb.npz",
+                  "mismatch_scale": 1.0,
+                  "observed_profile": "volume",
+                  "seed_mode": "independent",
+                  "field_3d_cache": "experiments/paper_c/cache/nw_australia_field3d.npz",
+                  "field_3d_range_step_m": 2000.0,
+                  "volume_selection_file": "experiments/paper_c/cache/nw_australia_ch6_volume_train_my.npz",
+                  "volume_rms_tolerance": 0.03
+                },
+                "resolution": {
+                  "horizontal_m": 1000.0
+                }
+              },
+              {
+                "type": "mismatch",
+                "region": {
+                  "lat_min": 53.8,
+                  "lat_max": 54.2,
+                  "lon_min": 2.659739676659184,
+                  "lon_max": 3.340260323340816
+                },
+                "time": {
+                  "year": 2025,
+                  "month": 6,
+                  "day": 15
+                },
+                "gebco_path": "experiments/paper_c/cache/gebco_north_sea_subset.nc",
+                "bathymetry": {
+                  "type": "gebco"
+                },
+                "max_depth_m": 200.0,
+                "ssp_mismatch": {
+                  "enabled": true,
+                  "sigma_target": null,
+                  "n_profiles": 250,
+                  "profile_cache": "experiments/paper_c/cache/north_sea_train_tb.npz",
+                  "mismatch_scale": 1.0,
+                  "observed_profile": "volume",
+                  "seed_mode": "independent",
+                  "field_3d_cache": "experiments/paper_c/cache/north_sea_field3d.npz",
+                  "field_3d_range_step_m": 2000.0,
+                  "volume_selection_file": "experiments/paper_c/cache/north_sea_ch6_volume_train_my.npz",
+                  "volume_rms_tolerance": 0.03
+                },
+                "resolution": {
+                  "horizontal_m": 1000.0
+                }
+              },
+              {
+                "type": "mismatch",
+                "region": {
+                  "lat_min": 34.8,
+                  "lat_max": 35.2,
+                  "lon_min": 122.7558450822477,
+                  "lon_max": 123.2441549177523
+                },
+                "time": {
+                  "year": 2025,
+                  "month": 6,
+                  "day": 15
+                },
+                "gebco_path": "experiments/paper_c/cache/gebco_yellow_sea_subset.nc",
+                "bathymetry": {
+                  "type": "gebco"
+                },
+                "max_depth_m": 200.0,
+                "ssp_mismatch": {
+                  "enabled": true,
+                  "sigma_target": null,
+                  "n_profiles": 250,
+                  "profile_cache": "experiments/paper_c/cache/yellow_sea_train_tb.npz",
+                  "mismatch_scale": 1.0,
+                  "observed_profile": "volume",
+                  "seed_mode": "independent",
+                  "field_3d_cache": "experiments/paper_c/cache/yellow_sea_field3d.npz",
+                  "field_3d_range_step_m": 2000.0,
+                  "volume_selection_file": "experiments/paper_c/cache/yellow_sea_ch6_volume_train_my.npz",
+                  "volume_rms_tolerance": 0.03
+                },
+                "resolution": {
+                  "horizontal_m": 1000.0
+                }
+              },
+              {
+                "type": "mismatch",
+                "region": {
+                  "lat_min": 26.3,
+                  "lat_max": 26.7,
+                  "lon_min": 51.776519923045555,
+                  "lon_max": 52.223480076954445
+                },
+                "time": {
+                  "year": 2025,
+                  "month": 6,
+                  "day": 15
+                },
+                "gebco_path": "experiments/paper_c/cache/gebco_persian_gulf_subset.nc",
+                "bathymetry": {
+                  "type": "gebco"
+                },
+                "max_depth_m": 200.0,
+                "ssp_mismatch": {
+                  "enabled": true,
+                  "sigma_target": null,
+                  "n_profiles": 250,
+                  "profile_cache": "experiments/paper_c/cache/persian_gulf_train_tb.npz",
+                  "mismatch_scale": 1.0,
+                  "observed_profile": "volume",
+                  "seed_mode": "independent",
+                  "field_3d_cache": "experiments/paper_c/cache/persian_gulf_field3d.npz",
+                  "field_3d_range_step_m": 2000.0,
+                  "volume_selection_file": "experiments/paper_c/cache/persian_gulf_ch6_volume_train_my.npz",
+                  "volume_rms_tolerance": 0.03
+                },
+                "resolution": {
+                  "horizontal_m": 1000.0
+                }
+              }
+            ],
+            "site_seed_mode": "independent",
+            "site_selection": "stratified"
+          },
+          "reward": {
+            "type": "detect_with_terminal_bonus",
+            "detection_reward": 0.005,
+            "step_penalty": -0.01,
+            "terminal_bonus": 9.556985722028879,
+            "out_of_bounds_penalty": -0.1,
+            "coverage_reward": 0.0025,
+            "coverage_cell_m": 3000.0
+          },
+          "observation": {
+            "components": {
+              "action_sizes": true
+            }
+          }
+        },
+        "timesteps": 30000000,
+        "success_threshold": 0.7,
+        "min_reward": -1000000000000.0,
+        "min_timesteps": 1000000,
+        "eval_freq": 1000000,
+        "n_eval_episodes": 100,
+        "promotion_rule": "lcb95",
+        "optuna_trials": 0,
+        "early_stop": false,
+        "required_consecutive": 2,
+        "gate_alternate_sets": true,
+        "gate_set_b_offset": 500,
+        "eval_seed_offset": 50000,
+        "save_gate_model": true,
+        "plateau_patience": null,
+        "plateau_min_evals": 20,
+        "plateau_window": 5,
+        "plateau_after_gate": true
+      }
+    ]
+  },
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ]
+}

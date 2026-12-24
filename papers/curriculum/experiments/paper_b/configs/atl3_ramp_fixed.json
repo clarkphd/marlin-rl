@@ -1,0 +1,281 @@
+{
+    "_description": "Paper B v32 ramp-vs-fixed ablation: reuses the curriculum's S1-S4b per seed, then trains at FIXED full severity (lambda=1.0). Its budget is matched at launch to the ramp's REALISED R1+R2+R3 step count for the same seed (run_experiments.py budget_match; EXPERIMENT_PLAN amendment 3, 10 Jul 2026). The 200M ceiling here is a fallback used only when the sibling ramp is incomplete.",
+    "algorithm": "PPO",
+    "policy": "MlpPolicy",
+    "total_timesteps": 570000000,
+    "n_envs": 8,
+    "seed": 42,
+    "device": "auto",
+    "hyperparams": {
+        "learning_rate": 0.000329,
+        "ppo_n_steps": 4096,
+        "batch_size": 256,
+        "ppo_n_epochs": 5,
+        "gamma": 0.95,
+        "gae_lambda": 0.95,
+        "clip_range": 0.2,
+        "ent_coef": 0.00184,
+        "vf_coef": 0.5,
+        "max_grad_norm": 0.5,
+        "net_arch": [
+            256,
+            256
+        ]
+    },
+    "eval": {
+        "eval_freq": 1000000,
+        "n_eval_episodes": 100,
+        "deterministic": true,
+        "gif_freq": 0
+    },
+    "checkpoint": {
+        "save_freq": 5000000,
+        "save_dir": "checkpoints/paper_b/"
+    },
+    "wandb": {
+        "enabled": true,
+        "project": "marlin-paper-b-v32",
+        "entity": null,
+        "run_name": null,
+        "tags": [
+            "paper-b",
+            "v32",
+            "atl3",
+            "constant-depth",
+            "ramp-fixed-ablation"
+        ]
+    },
+    "curriculum": {
+        "enabled": true,
+        "stop_on_failure": true,
+        "target_stage": "R_fixed_r100",
+        "consolidate_to_total": null,
+        "stages": [
+            {
+                "name": "S1_fixed_fixed",
+                "_description": "S1: fixed source + platform, spherical 100 Hz.",
+                "env_overrides": {
+                    "propagation": {
+                        "model": "spherical"
+                    },
+                    "source": {
+                        "frequency_hz": 100.0,
+                        "position_m": [
+                            30000.0,
+                            30000.0,
+                            500.0
+                        ]
+                    },
+                    "platform": {
+                        "position_m": [
+                            5000.0,
+                            5000.0,
+                            100.0
+                        ]
+                    }
+                },
+                "timesteps": 10000000,
+                "success_threshold": 0.7,
+                "min_reward": 200,
+                "min_timesteps": 1000000,
+                "eval_freq": 500000,
+                "n_eval_episodes": 100,
+                "promotion_rule": "lcb95",
+                "optuna_trials": 0
+            },
+            {
+                "name": "S2_fixed_random",
+                "_description": "S2: random platform start (x,y; depth pinned at 100 m), fixed source.",
+                "env_overrides": {
+                    "propagation": {
+                        "model": "spherical"
+                    },
+                    "source": {
+                        "frequency_hz": 100.0,
+                        "position_m": [
+                            30000.0,
+                            30000.0,
+                            500.0
+                        ]
+                    },
+                    "platform": {
+                        "position_m": "random"
+                    }
+                },
+                "timesteps": 20000000,
+                "success_threshold": 0.7,
+                "min_reward": 200,
+                "min_timesteps": 1000000,
+                "eval_freq": 500000,
+                "n_eval_episodes": 100,
+                "promotion_rule": "lcb95",
+                "optuna_trials": 0
+            },
+            {
+                "name": "S3_random_random",
+                "_description": "S3: both randomised in x,y at constant depth, spherical. Full spatial task.",
+                "env_overrides": {
+                    "propagation": {
+                        "model": "spherical"
+                    },
+                    "source": {
+                        "frequency_hz": 100.0,
+                        "position_m": "random"
+                    },
+                    "platform": {
+                        "position_m": "random"
+                    }
+                },
+                "timesteps": 200000000,
+                "success_threshold": 0.7,
+                "min_reward": 200,
+                "min_timesteps": 1000000,
+                "eval_freq": 500000,
+                "n_eval_episodes": 100,
+                "promotion_rule": "lcb95",
+                "optuna_trials": 0
+            },
+            {
+                "name": "S4_interp_pe",
+                "_description": "S4: cached median-SSP PyRAM at 15 Hz on the idealised Munk ocean (acoustic transfer).",
+                "env_overrides": {
+                    "propagation": {
+                        "model": "pyram",
+                        "mode": "median"
+                    },
+                    "source": {
+                        "frequency_hz": 15.0,
+                        "position_m": "random"
+                    },
+                    "platform": {
+                        "position_m": "random"
+                    }
+                },
+                "timesteps": 100000000,
+                "success_threshold": 0.7,
+                "min_reward": 200,
+                "min_timesteps": 5000000,
+                "eval_freq": 1000000,
+                "n_eval_episodes": 100,
+                "promotion_rule": "lcb95",
+                "optuna_trials": 0
+            },
+            {
+                "name": "S4b_atl3_bridge",
+                "_description": "S4b bridge: ATL3 ocean (CMEMS ensemble-median profile, flat seabed at the patch's median GEBCO depth), lambda=0. This is the Paper A first-example environment; the bridge absorbs the world change with zero SSP variability.",
+                "env_overrides": {
+                    "propagation": {
+                        "model": "pyram",
+                        "mode": "median"
+                    },
+                    "source": {
+                        "frequency_hz": 15.0,
+                        "position_m": "random"
+                    },
+                    "platform": {
+                        "position_m": "random"
+                    },
+                    "ocean": {
+                        "type": "mismatch",
+                        "region": {
+                            "lat_min": -0.2,
+                            "lat_max": 0.2,
+                            "lon_min": -10.2,
+                            "lon_max": -9.8
+                        },
+                        "time": {
+                            "year": 2025,
+                            "month": 6,
+                            "day": 15
+                        },
+                        "gebco_path": null,
+                        "bathymetry": {
+                            "type": "flat",
+                            "depth_m": 4924.0
+                        },
+                        "ssp_mismatch": {
+                            "enabled": true,
+                            "sigma_target": null,
+                            "n_profiles": 250,
+                            "profile_cache": "experiments/paper_b/cache/atl3_train_tb.npz",
+                            "mismatch_scale": 0.0
+                        },
+                        "resolution": {
+                            "horizontal_m": 1000.0
+                        }
+                    }
+                },
+                "timesteps": 40000000,
+                "success_threshold": 0.6,
+                "min_reward": 100,
+                "min_timesteps": 2000000,
+                "eval_freq": 1000000,
+                "n_eval_episodes": 100,
+                "promotion_rule": "lcb95",
+                "optuna_trials": 0
+            },
+            {
+                "name": "R_fixed_r100",
+                "_description": "Fixed lambda=1.0 for the ramp's realised budget.",
+                "env_overrides": {
+                    "propagation": {
+                        "model": "pyram",
+                        "mode": "median"
+                    },
+                    "source": {
+                        "frequency_hz": 15.0,
+                        "position_m": "random"
+                    },
+                    "platform": {
+                        "position_m": "random"
+                    },
+                    "ocean": {
+                        "type": "mismatch",
+                        "region": {
+                            "lat_min": -0.2,
+                            "lat_max": 0.2,
+                            "lon_min": -10.2,
+                            "lon_max": -9.8
+                        },
+                        "time": {
+                            "year": 2025,
+                            "month": 6,
+                            "day": 15
+                        },
+                        "gebco_path": null,
+                        "bathymetry": {
+                            "type": "flat",
+                            "depth_m": 4924.0
+                        },
+                        "ssp_mismatch": {
+                            "enabled": true,
+                            "sigma_target": null,
+                            "n_profiles": 250,
+                            "profile_cache": "experiments/paper_b/cache/atl3_train_tb.npz",
+                            "mismatch_scale": 1.0
+                        },
+                        "resolution": {
+                            "horizontal_m": 1000.0
+                        }
+                    }
+                },
+                "timesteps": 200000000,
+                "success_threshold": 0.6,
+                "min_reward": 100,
+                "min_timesteps": 5000000,
+                "eval_freq": 1000000,
+                "n_eval_episodes": 100,
+                "promotion_rule": "lcb95",
+                "optuna_trials": 0,
+                "early_stop": false
+            }
+        ]
+    },
+    "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+    ]
+}

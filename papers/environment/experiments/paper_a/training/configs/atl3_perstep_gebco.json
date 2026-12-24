@@ -1,0 +1,111 @@
+{
+    "_description": "The Range-dependent training run of the paper: the atl3_cached_direct task with one parabolic-equation solution per step along the true bearing over the GEBCO seabed of the box. 1e8 steps, seed 42.",
+    "algorithm": "PPO",
+    "policy": "MlpPolicy",
+    "total_timesteps": 100000000,
+    "n_envs": 8,
+    "seed": 42,
+    "device": "auto",
+    "hyperparams": {
+        "learning_rate": 0.000329,
+        "ppo_n_steps": 4096,
+        "batch_size": 256,
+        "ppo_n_epochs": 5,
+        "gamma": 0.95,
+        "gae_lambda": 0.95,
+        "clip_range": 0.2,
+        "ent_coef": 0.00184,
+        "vf_coef": 0.5,
+        "max_grad_norm": 0.5,
+        "net_arch": [
+            256,
+            256
+        ]
+    },
+    "eval": {
+        "eval_freq": 2000000,
+        "n_eval_episodes": 25,
+        "deterministic": true,
+        "gif_freq": 0
+    },
+    "checkpoint": {
+        "save_freq": 250000,
+        "save_dir": "checkpoints/"
+    },
+    "wandb": {
+        "enabled": false,
+        "project": "marlin-paper-a",
+        "entity": null,
+        "run_name": null,
+        "tags": [
+            "paper-a",
+            "atl3",
+            "atl3_perstep_gebco"
+        ]
+    },
+    "curriculum": {
+        "enabled": true,
+        "stop_on_failure": false,
+        "target_stage": null,
+        "consolidate_to_total": null,
+        "stages": [
+            {
+                "name": "atl3_perstep_gebco",
+                "_description": "Trains to the full budget; never stops early.",
+                "env_overrides": {
+                    "propagation": {
+                        "model": "pyram",
+                        "mode": "full"
+                    },
+                    "source": {
+                        "frequency_hz": 15.0,
+                        "position_m": "random"
+                    },
+                    "platform": {
+                        "position_m": "random"
+                    },
+                    "ocean": {
+                        "type": "mismatch",
+                        "region": {
+                            "lat_min": -0.2,
+                            "lat_max": 0.2,
+                            "lon_min": -10.2,
+                            "lon_max": -9.8
+                        },
+                        "time": {
+                            "year": 2025,
+                            "month": 6,
+                            "day": 15
+                        },
+                        "gebco_path": "experiments/paper_a/cache/gebco_atl3_subset.nc",
+                        "bathymetry": {
+                            "type": "gebco"
+                        },
+                        "ssp_mismatch": {
+                            "enabled": true,
+                            "sigma_target": null,
+                            "n_profiles": 250,
+                            "profile_cache": "experiments/paper_a/inputs/atl3_train_tb.npz",
+                            "mismatch_scale": 0.0
+                        },
+                        "resolution": {
+                            "horizontal_m": 1000.0
+                        }
+                    }
+                },
+                "timesteps": 100000000,
+                "success_threshold": 0.7,
+                "min_reward": 200,
+                "min_timesteps": 1000000,
+                "eval_freq": 2000000,
+                "n_eval_episodes": 25,
+                "promotion_rule": "lcb95",
+                "optuna_trials": 0,
+                "early_stop": false
+            }
+        ]
+    },
+    "seeds": [
+        42
+    ]
+}

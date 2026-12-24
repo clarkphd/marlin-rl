@@ -1,0 +1,113 @@
+{
+ "date": "2025-08-24",
+ "sites": {
+  "atl3": {
+   "members": 200,
+   "years": [
+    1993,
+    2025
+   ],
+   "years_used": 29,
+   "age_years_median": 18.958247775496233,
+   "after_reference_date": 4,
+   "calendar_days_from_reference_median": 24.0,
+   "within_60_calendar_days": 183,
+   "size_panel_depth_max_m": 1000.0,
+   "size_panel_dc_limit_m_s": 14.0,
+   "rms_dev_over_sigma_shown": 1.1127755431763817,
+   "candidates_after_filter": 3000,
+   "seabed_min_m": 4100.406901894574,
+   "seabed_max_m": 5260.356304019312,
+   "deepest_native_level_m": 3992.48388671875
+  },
+  "celtic_sea": {
+   "members": 200,
+   "years": [
+    1995,
+    2025
+   ],
+   "years_used": 24,
+   "age_years_median": 18.902121834360027,
+   "after_reference_date": 11,
+   "calendar_days_from_reference_median": 10.0,
+   "within_60_calendar_days": 200,
+   "size_panel_depth_max_m": 109.72930145263672,
+   "size_panel_dc_limit_m_s": 9.0,
+   "rms_dev_over_sigma_shown": 1.000406385103045,
+   "candidates_after_filter": 2701,
+   "seabed_min_m": 97.37223321762968,
+   "seabed_max_m": 138.8484059792661,
+   "deepest_native_level_m": 109.72930145263672
+  }
+ },
+ "regimes": {
+  "deep": {
+   "n": 1278000,
+   "rms_u": 1.0035006062127398,
+   "mean_u": -0.08851894301570624,
+   "beyond4": 0.001031298904538341
+  },
+  "shelf": {
+   "n": 576000,
+   "rms_u": 1.0026108346253209,
+   "mean_u": -0.036047918805722105,
+   "beyond4": 0.00021701388888888888
+  },
+  "shallow": {
+   "n": 486000,
+   "rms_u": 1.029220552158996,
+   "mean_u": -0.06970135151319051,
+   "beyond4": 0.0006172839506172839
+  }
+ },
+ "panels_in": {
+  "atl3_year": [
+   2.123,
+   1.713
+  ],
+  "atl3_month": [
+   1.477,
+   1.713
+  ],
+  "atl3_size": [
+   1.624,
+   1.777
+  ],
+  "atl3_profiles": [
+   1.802,
+   1.777
+  ],
+  "celtic_sea_year": [
+   2.123,
+   1.713
+  ],
+  "celtic_sea_month": [
+   1.525,
+   1.713
+  ],
+  "celtic_sea_size": [
+   1.575,
+   1.777
+  ],
+  "celtic_sea_profiles": [
+   1.696,
+   1.777
+  ],
+  "hist": [
+   2.525,
+   1.722
+  ],
+  "legend_origin": [
+   2.043,
+   0.157
+  ],
+  "legend_size": [
+   3.235,
+   0.164
+  ],
+  "legend_profiles": [
+   2.636,
+   0.302
+  ]
+ }
+}

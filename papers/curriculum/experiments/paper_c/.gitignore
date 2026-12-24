@@ -1,0 +1,5 @@
+# Large generated data stays local; the JSON reports and outputs are tracked.
+*.nc
+*.npz
+logs/
+!hex/logs/

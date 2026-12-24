@@ -1,0 +1,458 @@
+{
+ "s2": {
+  "learning_rate": 6.849220681319108e-05,
+  "ent_coef": 0.0006240349637195083,
+  "ppo_n_epochs": 3,
+  "clip_range": 0.2,
+  "_source": {
+   "study": "cur5_hpo_s2",
+   "trial": 3,
+   "value": 0.52,
+   "params": {
+    "learning_rate": 6.849220681319108e-05,
+    "ent_coef": 0.0006240349637195083,
+    "n_epochs": 3,
+    "clip_range": 0.2
+   },
+   "n_complete": 16,
+   "n_pruned": 17,
+   "max_ent_coef": 0.0021
+  }
+ },
+ "s2d": {
+  "learning_rate": 0.00021698517471669895,
+  "ent_coef": 0.00113887763221373,
+  "ppo_n_epochs": 10,
+  "clip_range": 0.2,
+  "_source": {
+   "study": "cur5_hpo_s2d",
+   "trial": 12,
+   "value": 0.12000000000000001,
+   "params": {
+    "learning_rate": 0.00021698517471669895,
+    "ent_coef": 0.00113887763221373,
+    "n_epochs": 10,
+    "clip_range": 0.2
+   },
+   "n_complete": 6,
+   "n_pruned": 12,
+   "max_ent_coef": 0.0021
+  }
+ },
+ "s3d": {
+  "learning_rate": 0.0001,
+  "ent_coef": 0.00011731846340496978,
+  "ppo_n_epochs": 10,
+  "clip_range": 0.2,
+  "_source": {
+   "study": "cur5_hpo_s3d",
+   "trial": 0,
+   "value": 0.09,
+   "params": {
+    "learning_rate": 0.0001,
+    "ent_coef": 0.00011731846340496978,
+    "n_epochs": 10,
+    "clip_range": 0.2
+   },
+   "n_complete": 3,
+   "n_pruned": 4
+  }
+ },
+ "s3": {
+  "learning_rate": 4.7603467923973214e-05,
+  "ent_coef": 0.0007557167422278764,
+  "ppo_n_epochs": 5,
+  "clip_range": 0.3,
+  "_source": {
+   "study": "cur5_hpo_s3",
+   "trial": 6,
+   "value": 0.725,
+   "params": {
+    "learning_rate": 4.7603467923973214e-05,
+    "ent_coef": 0.0007557167422278764,
+    "n_epochs": 5,
+    "clip_range": 0.3
+   },
+   "n_complete": 5,
+   "n_pruned": 4,
+   "max_ent_coef": 0.0021
+  }
+ },
+ "s4b": {
+  "learning_rate": 2.311180962793483e-05,
+  "ent_coef": 0.0001645990735913413,
+  "ppo_n_epochs": 3,
+  "clip_range": 0.1,
+  "_source": {
+   "study": "cur5_hpo_s4b",
+   "trial": 30,
+   "value": 0.745,
+   "params": {
+    "learning_rate": 2.311180962793483e-05,
+    "ent_coef": 0.0001645990735913413,
+    "n_epochs": 3,
+    "clip_range": 0.1
+   },
+   "n_complete": 20,
+   "n_pruned": 12,
+   "max_ent_coef": 0.0021
+  }
+ },
+ "s3f2d": {
+  "learning_rate": 4.7603467923973214e-05,
+  "ent_coef": 0.0007557167422278764,
+  "ppo_n_epochs": 5,
+  "clip_range": 0.3,
+  "_source": {
+   "study": "cur5_hpo_s3",
+   "trial": 6,
+   "value": 0.725,
+   "params": {
+    "learning_rate": 4.7603467923973214e-05,
+    "ent_coef": 0.0007557167422278764,
+    "n_epochs": 5,
+    "clip_range": 0.3
+   },
+   "n_complete": 5,
+   "n_pruned": 4,
+   "max_ent_coef": 0.0021,
+   "copied_from": "s3"
+  }
+ },
+ "s3f1x_ne_pacific": {
+  "learning_rate": 4.7603467923973214e-05,
+  "ent_coef": 0.0007557167422278764,
+  "ppo_n_epochs": 5,
+  "clip_range": 0.3,
+  "_source": {
+   "study": "cur5_hpo_s3",
+   "trial": 6,
+   "value": 0.725,
+   "params": {
+    "learning_rate": 4.7603467923973214e-05,
+    "ent_coef": 0.0007557167422278764,
+    "n_epochs": 5,
+    "clip_range": 0.3
+   },
+   "n_complete": 5,
+   "n_pruned": 4,
+   "max_ent_coef": 0.0021,
+   "copied_from": "s3"
+  }
+ },
+ "s3f1x_indian_ocean": {
+  "learning_rate": 4.7603467923973214e-05,
+  "ent_coef": 0.0007557167422278764,
+  "ppo_n_epochs": 5,
+  "clip_range": 0.3,
+  "_source": {
+   "study": "cur5_hpo_s3",
+   "trial": 6,
+   "value": 0.725,
+   "params": {
+    "learning_rate": 4.7603467923973214e-05,
+    "ent_coef": 0.0007557167422278764,
+    "n_epochs": 5,
+    "clip_range": 0.3
+   },
+   "n_complete": 5,
+   "n_pruned": 4,
+   "max_ent_coef": 0.0021,
+   "copied_from": "s3"
+  }
+ },
+ "s3f1x_celtic_sea": {
+  "learning_rate": 4.7603467923973214e-05,
+  "ent_coef": 0.0007557167422278764,
+  "ppo_n_epochs": 5,
+  "clip_range": 0.3,
+  "_source": {
+   "study": "cur5_hpo_s3",
+   "trial": 6,
+   "value": 0.725,
+   "params": {
+    "learning_rate": 4.7603467923973214e-05,
+    "ent_coef": 0.0007557167422278764,
+    "n_epochs": 5,
+    "clip_range": 0.3
+   },
+   "n_complete": 5,
+   "n_pruned": 4,
+   "max_ent_coef": 0.0021,
+   "copied_from": "s3"
+  }
+ },
+ "s3f1x_grand_banks": {
+  "learning_rate": 4.7603467923973214e-05,
+  "ent_coef": 0.0007557167422278764,
+  "ppo_n_epochs": 5,
+  "clip_range": 0.3,
+  "_source": {
+   "study": "cur5_hpo_s3",
+   "trial": 6,
+   "value": 0.725,
+   "params": {
+    "learning_rate": 4.7603467923973214e-05,
+    "ent_coef": 0.0007557167422278764,
+    "n_epochs": 5,
+    "clip_range": 0.3
+   },
+   "n_complete": 5,
+   "n_pruned": 4,
+   "max_ent_coef": 0.0021,
+   "copied_from": "s3"
+  }
+ },
+ "s3f1x_nw_australia": {
+  "learning_rate": 4.7603467923973214e-05,
+  "ent_coef": 0.0007557167422278764,
+  "ppo_n_epochs": 5,
+  "clip_range": 0.3,
+  "_source": {
+   "study": "cur5_hpo_s3",
+   "trial": 6,
+   "value": 0.725,
+   "params": {
+    "learning_rate": 4.7603467923973214e-05,
+    "ent_coef": 0.0007557167422278764,
+    "n_epochs": 5,
+    "clip_range": 0.3
+   },
+   "n_complete": 5,
+   "n_pruned": 4,
+   "max_ent_coef": 0.0021,
+   "copied_from": "s3"
+  }
+ },
+ "s3f1x_north_sea": {
+  "learning_rate": 4.7603467923973214e-05,
+  "ent_coef": 0.0007557167422278764,
+  "ppo_n_epochs": 5,
+  "clip_range": 0.3,
+  "_source": {
+   "study": "cur5_hpo_s3",
+   "trial": 6,
+   "value": 0.725,
+   "params": {
+    "learning_rate": 4.7603467923973214e-05,
+    "ent_coef": 0.0007557167422278764,
+    "n_epochs": 5,
+    "clip_range": 0.3
+   },
+   "n_complete": 5,
+   "n_pruned": 4,
+   "max_ent_coef": 0.0021,
+   "copied_from": "s3"
+  }
+ },
+ "s3f1x_yellow_sea": {
+  "learning_rate": 4.7603467923973214e-05,
+  "ent_coef": 0.0007557167422278764,
+  "ppo_n_epochs": 5,
+  "clip_range": 0.3,
+  "_source": {
+   "study": "cur5_hpo_s3",
+   "trial": 6,
+   "value": 0.725,
+   "params": {
+    "learning_rate": 4.7603467923973214e-05,
+    "ent_coef": 0.0007557167422278764,
+    "n_epochs": 5,
+    "clip_range": 0.3
+   },
+   "n_complete": 5,
+   "n_pruned": 4,
+   "max_ent_coef": 0.0021,
+   "copied_from": "s3"
+  }
+ },
+ "s3f1x_persian_gulf": {
+  "learning_rate": 4.7603467923973214e-05,
+  "ent_coef": 0.0007557167422278764,
+  "ppo_n_epochs": 5,
+  "clip_range": 0.3,
+  "_source": {
+   "study": "cur5_hpo_s3",
+   "trial": 6,
+   "value": 0.725,
+   "params": {
+    "learning_rate": 4.7603467923973214e-05,
+    "ent_coef": 0.0007557167422278764,
+    "n_epochs": 5,
+    "clip_range": 0.3
+   },
+   "n_complete": 5,
+   "n_pruned": 4,
+   "max_ent_coef": 0.0021,
+   "copied_from": "s3"
+  }
+ },
+ "s4bf1x_ne_pacific": {
+  "learning_rate": 2.311180962793483e-05,
+  "ent_coef": 0.0001645990735913413,
+  "ppo_n_epochs": 3,
+  "clip_range": 0.1,
+  "_source": {
+   "study": "cur5_hpo_s4b",
+   "trial": 30,
+   "value": 0.745,
+   "params": {
+    "learning_rate": 2.311180962793483e-05,
+    "ent_coef": 0.0001645990735913413,
+    "n_epochs": 3,
+    "clip_range": 0.1
+   },
+   "n_complete": 20,
+   "n_pruned": 12,
+   "max_ent_coef": 0.0021,
+   "copied_from": "s4b"
+  }
+ },
+ "s4bf1x_indian_ocean": {
+  "learning_rate": 2.311180962793483e-05,
+  "ent_coef": 0.0001645990735913413,
+  "ppo_n_epochs": 3,
+  "clip_range": 0.1,
+  "_source": {
+   "study": "cur5_hpo_s4b",
+   "trial": 30,
+   "value": 0.745,
+   "params": {
+    "learning_rate": 2.311180962793483e-05,
+    "ent_coef": 0.0001645990735913413,
+    "n_epochs": 3,
+    "clip_range": 0.1
+   },
+   "n_complete": 20,
+   "n_pruned": 12,
+   "max_ent_coef": 0.0021,
+   "copied_from": "s4b"
+  }
+ },
+ "s4bf1x_celtic_sea": {
+  "learning_rate": 2.311180962793483e-05,
+  "ent_coef": 0.0001645990735913413,
+  "ppo_n_epochs": 3,
+  "clip_range": 0.1,
+  "_source": {
+   "study": "cur5_hpo_s4b",
+   "trial": 30,
+   "value": 0.745,
+   "params": {
+    "learning_rate": 2.311180962793483e-05,
+    "ent_coef": 0.0001645990735913413,
+    "n_epochs": 3,
+    "clip_range": 0.1
+   },
+   "n_complete": 20,
+   "n_pruned": 12,
+   "max_ent_coef": 0.0021,
+   "copied_from": "s4b"
+  }
+ },
+ "s4bf1x_grand_banks": {
+  "learning_rate": 2.311180962793483e-05,
+  "ent_coef": 0.0001645990735913413,
+  "ppo_n_epochs": 3,
+  "clip_range": 0.1,
+  "_source": {
+   "study": "cur5_hpo_s4b",
+   "trial": 30,
+   "value": 0.745,
+   "params": {
+    "learning_rate": 2.311180962793483e-05,
+    "ent_coef": 0.0001645990735913413,
+    "n_epochs": 3,
+    "clip_range": 0.1
+   },
+   "n_complete": 20,
+   "n_pruned": 12,
+   "max_ent_coef": 0.0021,
+   "copied_from": "s4b"
+  }
+ },
+ "s4bf1x_nw_australia": {
+  "learning_rate": 2.311180962793483e-05,
+  "ent_coef": 0.0001645990735913413,
+  "ppo_n_epochs": 3,
+  "clip_range": 0.1,
+  "_source": {
+   "study": "cur5_hpo_s4b",
+   "trial": 30,
+   "value": 0.745,
+   "params": {
+    "learning_rate": 2.311180962793483e-05,
+    "ent_coef": 0.0001645990735913413,
+    "n_epochs": 3,
+    "clip_range": 0.1
+   },
+   "n_complete": 20,
+   "n_pruned": 12,
+   "max_ent_coef": 0.0021,
+   "copied_from": "s4b"
+  }
+ },
+ "s4bf1x_north_sea": {
+  "learning_rate": 2.311180962793483e-05,
+  "ent_coef": 0.0001645990735913413,
+  "ppo_n_epochs": 3,
+  "clip_range": 0.1,
+  "_source": {
+   "study": "cur5_hpo_s4b",
+   "trial": 30,
+   "value": 0.745,
+   "params": {
+    "learning_rate": 2.311180962793483e-05,
+    "ent_coef": 0.0001645990735913413,
+    "n_epochs": 3,
+    "clip_range": 0.1
+   },
+   "n_complete": 20,
+   "n_pruned": 12,
+   "max_ent_coef": 0.0021,
+   "copied_from": "s4b"
+  }
+ },
+ "s4bf1x_yellow_sea": {
+  "learning_rate": 2.311180962793483e-05,
+  "ent_coef": 0.0001645990735913413,
+  "ppo_n_epochs": 3,
+  "clip_range": 0.1,
+  "_source": {
+   "study": "cur5_hpo_s4b",
+   "trial": 30,
+   "value": 0.745,
+   "params": {
+    "learning_rate": 2.311180962793483e-05,
+    "ent_coef": 0.0001645990735913413,
+    "n_epochs": 3,
+    "clip_range": 0.1
+   },
+   "n_complete": 20,
+   "n_pruned": 12,
+   "max_ent_coef": 0.0021,
+   "copied_from": "s4b"
+  }
+ },
+ "s4bf1x_persian_gulf": {
+  "learning_rate": 2.311180962793483e-05,
+  "ent_coef": 0.0001645990735913413,
+  "ppo_n_epochs": 3,
+  "clip_range": 0.1,
+  "_source": {
+   "study": "cur5_hpo_s4b",
+   "trial": 30,
+   "value": 0.745,
+   "params": {
+    "learning_rate": 2.311180962793483e-05,
+    "ent_coef": 0.0001645990735913413,
+    "n_epochs": 3,
+    "clip_range": 0.1
+   },
+   "n_complete": 20,
+   "n_pruned": 12,
+   "max_ent_coef": 0.0021,
+   "copied_from": "s4b"
+  }
+ }
+}

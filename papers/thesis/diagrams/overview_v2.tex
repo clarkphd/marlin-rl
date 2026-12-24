@@ -1,0 +1,53 @@
+\begin{tikzpicture}[
+    node distance=0.8cm and 1.2cm, scale=0.85, transform shape,
+    block/.style={rectangle, draw, fill=blue!15, text width=5.2em,
+        align=center, rounded corners, minimum height=2.3em, font=\footnotesize},
+    data/.style={trapezium, trapezium left angle=75, trapezium right angle=105,
+        trapezium stretches=true, draw, fill=black!10, text width=4.8em,
+        align=center, minimum height=2.3em, font=\footnotesize, inner xsep=3pt},
+    decision/.style={block, text width=5em},
+    rl/.style={block, text width=7em},
+    virtual/.style={block, text width=7em},
+    arrow/.style={-{Stealth[length=2mm]}, draw=black},
+    trainarrow/.style={arrow, dashed, draw=red!75!black, line width=1pt},
+    arrowlabel/.style={font=\footnotesize, align=center, inner sep=3pt}
+]
+    % Traditional approach
+    \node (env)      [data]                         {Ocean\\data};
+    \node (prop)     [block, right=of env]         {Acoustic\\propagation\\modelling};
+    \node (analysis) [data, right=of prop]        {Detection\\maps};
+    \node (decision) [decision, right=of analysis] {Expert\\decision};
+    \node (tactical) [data, right=of decision]     {Tactical\\plan};
+
+    \draw[arrow] (env) -- (prop);
+    \draw[arrow] (prop) -- (analysis);
+    \draw[arrow] (analysis) -- (decision);
+    \draw[arrow] (decision) -- (tactical);
+
+    % Divider and original workflow headings
+    \coordinate (divL) at ([yshift=-0.75cm]env.south west);
+    \coordinate (divR) at ([yshift=-0.75cm]tactical.south east);
+    \coordinate (divC) at ($(divL)!0.5!(divR)$);
+    \draw[thick, black!35] (divL) -- (divR);
+    \node[above=0.10cm of divC, font=\footnotesize\bfseries, text=black!55]
+        {Expert-led planning};
+    \node[below=0.10cm of divC, font=\footnotesize\bfseries, text=black!55]
+        {Policy training};
+
+    % Learning-based approach
+    \node (rl) [rl, below=2.0cm of analysis] {Reinforcement\\learning agent};
+    \node (venv) [virtual, below=1.6cm of rl] {MARLIN\\environment};
+    \node (policy) [data] at (tactical.center |- rl.center) {Trained\\policy};
+
+    % Setup inputs enter MARLIN; the completed policy leaves the agent.
+    \draw[arrow] (env.south) |- ([yshift=-5pt]venv.west);
+    \draw[arrow] (prop.south) |- ([yshift=5pt]venv.west);
+    \draw[arrow] (rl.east) -- node[above, arrowlabel] {After training} (policy.west);
+
+    % Separate directions close the per-step loop.
+    \draw[trainarrow] ([xshift=-9pt]rl.south)
+        -- node[left, arrowlabel] {Action:\\manoeuvre command} ([xshift=-9pt]venv.north);
+    \draw[trainarrow] ([xshift=9pt]venv.north)
+        -- node[right, arrowlabel] {Observation:\\position, depth, SNR;\\and reward} ([xshift=9pt]rl.south);
+
+\end{tikzpicture}

@@ -1,0 +1,87 @@
+{
+    "$comment": "A small search task that PPO learns in a few minutes on a laptop: a fixed source in a 20 km box, the platform placed at random each episode (at least 5 km away), spherical spreading, and one reward, +1 on coming within 3 km of the source. Used by examples/train_sb3_minimal.py and with `marlin run` and `marlin curriculum` (training_ppo.json, training_curriculum.json).",
+    "ocean": {
+        "type": "idealised",
+        "domain": {
+            "x_km": 20.0,
+            "y_km": 20.0,
+            "z_m": 500.0
+        },
+        "sound_speed": {
+            "type": "constant",
+            "value": 1500.0
+        },
+        "bathymetry": {
+            "type": "flat",
+            "depth_m": 500.0
+        },
+        "sediment": {
+            "type": "uniform",
+            "uniform": {
+                "density": 1.5,
+                "ssr": 0.98,
+                "attenuation": 0.5
+            }
+        }
+    },
+    "source": {
+        "type": "stationary",
+        "position_m": [
+            15000.0,
+            15000.0,
+            250.0
+        ],
+        "frequency_hz": 100.0,
+        "source_level_db": 190.0
+    },
+    "platform": {
+        "position_m": "random",
+        "velocity_ms": 1.0,
+        "battery_hours": 24.0,
+        "movement": {
+            "type": "discrete",
+            "degrees_of_freedom": 2,
+            "n_directions": 16
+        },
+        "sensor": {
+            "type": "threshold",
+            "threshold_db": 10.0
+        }
+    },
+    "propagation": {
+        "model": "spherical",
+        "mode": "full"
+    },
+    "noise": {
+        "model": "constant",
+        "level_db": 90.0
+    },
+    "observation": {
+        "type": "flat",
+        "components": {
+            "platform_location": true,
+            "platform_orientation": true,
+            "platform_velocity": true,
+            "snr": true,
+            "history_steps": 2,
+            "ocean_bounds": true
+        },
+        "normalize": true
+    },
+    "reward": {
+        "components": [
+            {
+                "type": "terminal_bonus",
+                "params": {
+                    "value": 1.0
+                }
+            }
+        ]
+    },
+    "termination": {
+        "battery": true,
+        "out_of_bounds": false,
+        "min_range_m": 3000.0
+    },
+    "time_step_s": 500.0
+}

@@ -1,0 +1,67 @@
+{
+  "ocean": {
+    "type": "real",
+    "region": {"lat_min": -0.2, "lat_max": 0.2,
+               "lon_min": -10.2, "lon_max": -9.8},
+    "time": {"year": 2025, "month": 6, "day": 15},
+    "gebco_path": "experiments/paper_a/cache/gebco_atl3_subset.nc",
+    "sediment": {"type": "database"},
+    "resolution": {"horizontal_m": 1000, "vertical_m": 10}
+  },
+  "propagation": {
+    "model": "pyram",
+    "mode": "median",
+    "pyram": {"dr_coeff": 2.0, "dz_coeff": 0.125, "np_": 8, "lyrw": 20}
+  },
+  "noise": {
+    "model": "constant",
+    "level_db": 90
+  },
+  "source": {
+    "type": "stationary",
+    "position_m": "random",
+    "random_depth_m": 500,
+    "frequency_hz": 15,
+    "source_level_db": 190
+  },
+  "platform": {
+    "position_m": "random",
+    "random_depth_m": 100,
+    "velocity_ms": 1.0,
+    "battery_hours": 120,
+    "sensor": {
+      "type": "threshold",
+      "threshold_db": 10
+    },
+    "movement": {
+      "type": "discrete",
+      "degrees_of_freedom": 3,
+      "n_directions": 16,
+      "angle_range_deg": 360,
+      "dive_angles_deg": [-9, -6, -3, 0, 3, 6, 9]
+    }
+  },
+  "time_step_s": 500,
+  "termination": {
+    "min_range_m": 3000,
+    "battery": true,
+    "out_of_bounds": false
+  },
+  "observation": {
+    "type": "flat",
+    "normalize": true,
+    "components": {
+      "platform_location": true,
+      "platform_orientation": true,
+      "platform_velocity": true,
+      "ocean_bounds": true,
+      "history_steps": 10
+    }
+  },
+  "reward": {
+    "type": "detect_with_terminal_bonus",
+    "step_penalty": -1,
+    "detection_reward": 1,
+    "terminal_bonus": 1000
+  }
+}

@@ -1,0 +1,46 @@
+{
+    "$comment": "A two-stage curriculum for examples/configs/search_task.json: a 4.5 km arrival radius, then the 3 km radius of the task. Run it with `marlin curriculum examples/configs/search_task.json examples/configs/training_curriculum.json -o curriculum_runs`. A stage is passed when an evaluation reaches its success_threshold after min_timesteps, and failed at its timesteps budget.",
+    "algorithm": "PPO",
+    "policy": "MlpPolicy",
+    "n_envs": 8,
+    "hyperparams": {
+        "learning_rate": 0.0003,
+        "ppo_n_steps": 512,
+        "batch_size": 128,
+        "gamma": 0.995,
+        "net_arch": [
+            128,
+            128
+        ]
+    },
+    "wandb": {
+        "enabled": false
+    },
+    "curriculum": {
+        "enabled": true,
+        "stages": [
+            {
+                "name": "wide_arrival_radius",
+                "env_overrides": {
+                    "termination": {
+                        "min_range_m": 4500.0
+                    }
+                },
+                "success_threshold": 0.8,
+                "min_timesteps": 20000,
+                "timesteps": 150000,
+                "eval_freq": 20000,
+                "n_eval_episodes": 20
+            },
+            {
+                "name": "task_arrival_radius",
+                "env_overrides": {},
+                "success_threshold": 0.8,
+                "min_timesteps": 20000,
+                "timesteps": 200000,
+                "eval_freq": 20000,
+                "n_eval_episodes": 20
+            }
+        ]
+    }
+}

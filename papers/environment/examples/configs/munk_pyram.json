@@ -1,0 +1,81 @@
+{
+    "$comment": "Deep-water Munk profile over a uniform seabed with PyRAM parabolic-equation propagation — the configuration used by the README propagation example (paper Case B is the 3000 m variant of this scenario). Note: the domain (z_m) extends 200 m below the seabed (bathymetry.depth_m) — the PE solver requires sound-speed points below the deepest bathymetry.",
+    "ocean": {
+        "type": "idealised",
+        "domain": {
+            "x_km": 20.0,
+            "y_km": 20.0,
+            "z_m": 3200.0
+        },
+        "sound_speed": {
+            "type": "munk"
+        },
+        "bathymetry": {
+            "type": "flat",
+            "depth_m": 3000.0
+        },
+        "sediment": {
+            "type": "uniform",
+            "uniform": {
+                "density": 1.5,
+                "ssr": 0.98,
+                "attenuation": 0.5
+            }
+        }
+    },
+    "source": {
+        "type": "stationary",
+        "position_m": [10000.0, 10000.0, 500.0],
+        "frequency_hz": 50.0,
+        "source_level_db": 190.0
+    },
+    "platform": {
+        "position_m": [2000.0, 10000.0, 100.0],
+        "velocity_ms": 1.0,
+        "battery_hours": 24.0,
+        "movement": {
+            "type": "discrete",
+            "degrees_of_freedom": 2,
+            "n_directions": 16
+        },
+        "sensor": {
+            "type": "sigmoid",
+            "threshold_db": 10.0,
+            "slope": 1.0
+        }
+    },
+    "propagation": {
+        "model": "pyram",
+        "mode": "median"
+    },
+    "noise": {
+        "model": "wenz",
+        "shipping": 4,
+        "sea_state": 3,
+        "frequency_hz": 50.0
+    },
+    "observation": {
+        "type": "flat",
+        "components": {
+            "platform_location": true,
+            "platform_orientation": true,
+            "platform_velocity": true,
+            "snr": true,
+            "history_steps": 2,
+            "ocean_bounds": true
+        },
+        "normalize": true
+    },
+    "reward": {
+        "components": [
+            {"type": "terminal_bonus", "params": {"value": 1.0}},
+            {"type": "step_penalty", "params": {"value": -0.001}}
+        ]
+    },
+    "termination": {
+        "battery": true,
+        "min_range_m": 1000.0,
+        "out_of_bounds": false
+    },
+    "time_step_s": 500.0
+}

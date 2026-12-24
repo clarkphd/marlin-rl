@@ -1,0 +1,145 @@
+{
+ "pl_star_db": 90.0,
+ "frequency_hz": 15.0,
+ "env_config": "env_config_atl3_envobs_v5.json",
+ "sites": {
+  "atl3": {
+   "name": "ATL3",
+   "class": "deep",
+   "profile_date": "2025-08-24",
+   "source_depth_m": 500.0,
+   "seabed_m": [
+    4582.214501411991,
+    5216.721374433605
+   ],
+   "radial_km": 58.83128419472075,
+   "sediment_share_of_transect": {
+    "Clay": 1.0
+   },
+   "detectable_share_of_water_section": 0.6452745106808991
+  },
+  "ne_pacific": {
+   "name": "North-east Pacific",
+   "class": "deep",
+   "profile_date": "2025-08-24",
+   "source_depth_m": 500.0,
+   "seabed_m": [
+    4086.4803039686726,
+    5006.1071910425335
+   ],
+   "radial_km": 58.83128419472075,
+   "sediment_share_of_transect": {
+    "Clay": 1.0
+   },
+   "detectable_share_of_water_section": 0.6463476938576087
+  },
+  "indian_ocean": {
+   "name": "Central Indian Ocean",
+   "class": "deep",
+   "profile_date": "2025-08-24",
+   "source_depth_m": 500.0,
+   "seabed_m": [
+    5215.380453779639,
+    5393.730313130949
+   ],
+   "radial_km": 58.83128419472075,
+   "sediment_share_of_transect": {
+    "Clay": 1.0
+   },
+   "detectable_share_of_water_section": 0.5956182544475458
+  },
+  "celtic_sea": {
+   "name": "Celtic Sea",
+   "class": "shelf",
+   "profile_date": "2025-08-24",
+   "source_depth_m": 62.25018158830929,
+   "seabed_m": [
+    114.33976998738044,
+    134.42492095694297
+   ],
+   "radial_km": 58.84662267284334,
+   "sediment_share_of_transect": {
+    "Sand": 0.42675050985723995,
+    "Gravel": 0.57324949014276
+   },
+   "detectable_share_of_water_section": 0.9249401016225774
+  },
+  "grand_banks": {
+   "name": "Grand Banks",
+   "class": "shelf",
+   "profile_date": "2025-08-24",
+   "source_depth_m": 33.99996426381617,
+   "seabed_m": [
+    60.88332261263481,
+    74.8579537242259
+   ],
+   "radial_km": 58.83128419472075,
+   "sediment_share_of_transect": {
+    "Sand": 1.0
+   },
+   "detectable_share_of_water_section": 0.2424782324223665
+  },
+  "nw_australia": {
+   "name": "North-west Australia",
+   "class": "shelf",
+   "profile_date": "2025-08-24",
+   "source_depth_m": 29.225724538950335,
+   "seabed_m": [
+    58.45144907790067,
+    121.19122792506778
+   ],
+   "radial_km": 58.83128419472075,
+   "sediment_share_of_transect": {
+    "Gravel": 1.0
+   },
+   "detectable_share_of_water_section": 0.9764850610144087
+  },
+  "north_sea": {
+   "name": "Southern North Sea",
+   "class": "shallow",
+   "profile_date": "2025-08-24",
+   "source_depth_m": 26.86877793524541,
+   "seabed_m": [
+    31.001195952564355,
+    65.801213952507
+   ],
+   "radial_km": 58.83128419472075,
+   "sediment_share_of_transect": {
+    "Sand": 1.0
+   },
+   "detectable_share_of_water_section": 0.05975356166973139
+  },
+  "yellow_sea": {
+   "name": "Yellow Sea",
+   "class": "shallow",
+   "profile_date": "2025-08-24",
+   "source_depth_m": 36.0,
+   "seabed_m": [
+    69.0077101971371,
+    73.99999975461506
+   ],
+   "radial_km": 58.83128419472075,
+   "sediment_share_of_transect": {
+    "Clay": 0.7210606833248343,
+    "Silt": 0.10334863165051844,
+    "Sand": 0.17559068502464728
+   },
+   "detectable_share_of_water_section": 0.18066870885745942
+  },
+  "persian_gulf": {
+   "name": "Persian Gulf",
+   "class": "shallow",
+   "profile_date": "2025-08-24",
+   "source_depth_m": 16.467891326634287,
+   "seabed_m": [
+    19.49143732297898,
+    68.87203877579829
+   ],
+   "radial_km": 58.83128419472075,
+   "sediment_share_of_transect": {
+    "Silt": 1.0
+   },
+   "detectable_share_of_water_section": 0.007608652874890134
+  }
+ }
+}

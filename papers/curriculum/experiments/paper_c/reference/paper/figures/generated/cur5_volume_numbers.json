@@ -1,0 +1,103 @@
+{
+ "date": "2025-08-24",
+ "sites": {
+  "atl3": {
+   "members": 200,
+   "years": [
+    1993,
+    2025
+   ],
+   "within_60_calendar_days": 182,
+   "candidates_within_prefilter": 7446,
+   "rms_u_candidates": 1.6959835632200189,
+   "rms_u_selected": 0.9998597629094262,
+   "mean_u_selected": -0.0036001296452176424,
+   "column_rms_u": [
+    0.9548765117120213,
+    1.063799306282986
+   ],
+   "columns_with_water": 49,
+   "size_panel_depth_max_m": 1000.0
+  },
+  "celtic_sea": {
+   "members": 200,
+   "years": [
+    1995,
+    2025
+   ],
+   "within_60_calendar_days": 200,
+   "candidates_within_prefilter": 2549,
+   "rms_u_candidates": 1.7298282256909119,
+   "rms_u_selected": 0.9999087251656549,
+   "mean_u_selected": -0.6758817430626348,
+   "column_rms_u": [
+    0.8990243024943445,
+    1.1716368380209714
+   ],
+   "columns_with_water": 63,
+   "size_panel_depth_max_m": 130.66600036621094
+  }
+ },
+ "regimes": {
+  "deep": {
+   "n": 61016200,
+   "dates": 131,
+   "rms_u": 1.0001319894359855,
+   "mean_u": -0.03449588243430469
+  },
+  "shelf": {
+   "n": 29739000,
+   "dates": 121,
+   "rms_u": 1.000372172859803,
+   "mean_u": -0.03355101206743109
+  },
+  "shallow": {
+   "n": 27646400,
+   "dates": 124,
+   "rms_u": 1.000925902246345,
+   "mean_u": -0.02808733760182875
+  }
+ },
+ "episode": {
+  "member": 11,
+  "member_rms_u": 0.9543415509044781,
+  "vehicle_column": [
+   0,
+   0
+  ],
+  "centre_column": [
+   3,
+   3
+  ]
+ },
+ "panels_in": {
+  "episode": [
+   7.112,
+   1.976
+  ],
+  "atl3_size": [
+   1.374,
+   1.969
+  ],
+  "atl3_profiles": [
+   1.434,
+   1.969
+  ],
+  "celtic_sea_size": [
+   1.326,
+   1.969
+  ],
+  "celtic_sea_profiles": [
+   1.395,
+   1.969
+  ],
+  "hist": [
+   1.446,
+   1.969
+  ],
+  "legend": [
+   5.062,
+   0.174
+  ]
+ }
+}

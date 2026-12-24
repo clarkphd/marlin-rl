@@ -1,0 +1,51 @@
+% Shared drawing of the overview diagram (Figure 1.1 and its repeats).
+% \OverviewDiagram{}            draws every part at normal weight.
+% \OverviewDiagram{env,prop,..} draws the listed parts in full and the rest in grey.
+% Parts: env prop analysis decision plan ml agent venv (boxes),
+%        a1 a2 a3 a4 (arrows of the top row), feedenv feedprop train agentout mlpath.
+% Drawn at printed size (no scaling); lettering is 9 pt.
+\newcommand{\ovfont}{\fontsize{9}{10.5}\selectfont}
+\makeatletter
+\newcommand{\ovs}[1]{\ifcsname ov@all\endcsname ovnorm\else\ifcsname ov@#1\endcsname ovon\else ovoff\fi\fi}
+\newcommand{\ova}[1]{\ifcsname ov@all\endcsname ovanorm\else\ifcsname ov@#1\endcsname ovaon\else ovaoff\fi\fi}
+\newcommand{\OverviewDiagram}[1]{%
+\begingroup
+\def\ov@list{#1}%
+\ifx\ov@list\@empty \expandafter\def\csname ov@all\endcsname{1}\else
+  \@for\ov@x:=#1\do{\expandafter\def\csname ov@\ov@x\endcsname{1}}\fi
+\begin{tikzpicture}[
+    ovbox/.style={rectangle, rounded corners=2pt, draw, align=center, text width=2.15cm, minimum height=1.05cm, inner sep=2pt, font=\ovfont},
+    ovnorm/.style={line width=0.6pt},
+    ovon/.style={line width=1.5pt},
+    ovoff/.style={draw=gray!45, text=gray!60, fill=gray!6, line width=0.5pt},
+    ovanorm/.style={line width=0.6pt},
+    ovaon/.style={line width=1.4pt, orange!85!black},
+    ovaoff/.style={line width=0.5pt, gray!45},
+    ovarr/.style={-{Stealth[length=2mm]}},
+    pick/.style={##1}]
+  % conventional workflow
+  \node (env)      [ovbox, fill=green!20,  pick/.expanded=\ovs{env}]      at (0,0)    {Ocean\\data};
+  \node (prop)     [ovbox, fill=blue!15,   pick/.expanded=\ovs{prop}]     at (3.1,0)  {Propagation\\model};
+  \node (analysis) [ovbox, fill=blue!15,   pick/.expanded=\ovs{analysis}] at (6.2,0)  {Analysis};
+  \node (decision) [ovbox, fill=orange!20, pick/.expanded=\ovs{decision}] at (9.3,0)  {Decision};
+  \node (plan)     [ovbox, fill=blue!15,   pick/.expanded=\ovs{plan}]     at (12.4,0) {Tactical\\plan};
+  \draw [ovarr, pick/.expanded=\ova{a1}] (env) -- (prop);
+  \draw [ovarr, pick/.expanded=\ova{a2}] (prop) -- (analysis);
+  \draw [ovarr, pick/.expanded=\ova{a3}] (analysis) -- (decision);
+  \draw [ovarr, pick/.expanded=\ova{a4}] (decision) -- (plan);
+  \node [font=\ovfont\bfseries] at (10.85,0.95) {Conventional workflow};
+  % learnt propagation model (not used in this thesis)
+  \node (ml) [ovbox, text width=3.3cm, fill=purple!8, dashed, text=black!70, pick/.expanded=\ovs{ml}] at (3.1,1.8) {Learnt propagation\\model (not used)};
+  \draw [ovarr, dashed, pick/.expanded=\ova{mlpath}] (env.north) |- (ml.west);
+  \draw [ovarr, dashed, pick/.expanded=\ova{mlpath}] (ml.east) -| (analysis.north);
+  % reinforcement learning (this thesis)
+  \node (venv)  [ovbox, fill=yellow!25, pick/.expanded=\ovs{venv}]  at (3.1,-2.1) {Training\\environment};
+  \node (agent) [ovbox, fill=red!15,    pick/.expanded=\ovs{agent}] at (9.3,-2.1) {Trained\\agent};
+  \draw [ovarr, pick/.expanded=\ova{feedenv}]  (env.south) |- (venv.west);
+  \draw [ovarr, pick/.expanded=\ova{feedprop}] (prop.south) -- (venv.north);
+  \draw [{Stealth[length=2mm]}-{Stealth[length=2mm]}, pick/.expanded=\ova{train}] (venv) -- node[above, font=\ovfont, inner sep=2pt] {training} (agent);
+  \draw [ovarr, pick/.expanded=\ova{agentout}] (agent.north) -- (decision.south);
+  \node [font=\ovfont\bfseries, align=center] at (12.4,-2.1) {Reinforcement\\learning\\(this thesis)};
+\end{tikzpicture}%
+\endgroup}
+\makeatother

@@ -1,0 +1,46 @@
+% The policy and value networks of Chapters 4 and 6 (Figure in Section 2.2.7).
+% Drawn at natural size.
+\definecolor{netblue}{HTML}{1F77B4}
+\begin{tikzpicture}[
+    unit/.style={circle, draw=netblue, line width=0.6pt, fill=netblue!12, minimum size=3.6mm, inner sep=0pt},
+    inp/.style={unit, draw=black!65, fill=black!10},
+    link/.style={draw=black!30, line width=0.25pt},
+    lab/.style={font=\footnotesize, align=center},
+    head/.style={font=\footnotesize\bfseries, align=center},
+    arrow/.style={-{Latex[length=2.2mm,width=1.6mm]}, line width=0.8pt, draw=black!75}
+]
+% one column of units: name, x, y centre, style
+\newcommand{\netcolumn}[4]{%
+  \foreach \k/\dy in {1/1.05, 2/0.55, 3/-0.55, 4/-1.05} {\node[#4] (#1\k) at (#2, #3+\dy) {};}
+  \node[lab] at (#2, #3+0.08) {$\vdots$};
+}
+\newcommand{\netlinks}[2]{%
+  \foreach \a in {1,...,4} {\foreach \b in {1,...,4} {\draw[link] (#1\a) -- (#2\b);}}
+}
+% policy network (top) and value network (bottom)
+\foreach \n/\y in {p/1.95, v/-1.95} {
+  \netcolumn{\n h}{4.6}{\y}{unit}
+  \netcolumn{\n g}{7.0}{\y}{unit}
+  \netlinks{\n h}{\n g}
+}
+\netcolumn{po}{9.4}{1.95}{unit}
+\netlinks{pg}{po}
+\node[unit] (vo) at (9.4,-1.95) {};
+\foreach \a in {1,...,4} {\draw[link] (vg\a) -- (vo);}
+% shared observation
+\netcolumn{in}{2.0}{0}{inp}
+\foreach \n in {p,v} {\netlinks{in}{\n h}}
+\node[head] at (-0.15, 0.5) {Observation};
+\node[lab]  at (-0.15,-0.25) {51 values (Chapter~\ref{ch:chapter4})\\146 values (Chapter~\ref{ch:chapter5})};
+% labels
+\node[head] at (5.8, 3.85) {Policy network};
+\node[head] at (5.8,-0.05) {Value network};
+\foreach \y in {3.4,-0.5} {
+  \node[lab, fill=white, inner sep=1pt] at (4.6,\y) {256 units};
+  \node[lab] at (7.0,\y) {256 units};
+}
+\node[lab] at (9.4, 3.4) {112 actions};
+\node[lab] at (9.4,-1.5) {1 value};
+\draw[arrow] (9.85, 1.95) -- (10.55, 1.95) node[lab, right] {Probability of\\each action};
+\draw[arrow] (9.85,-1.95) -- (10.55,-1.95) node[lab, right] {Expected\\return};
+\end{tikzpicture}

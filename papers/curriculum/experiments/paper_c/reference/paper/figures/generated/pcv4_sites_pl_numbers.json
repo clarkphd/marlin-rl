@@ -1,0 +1,775 @@
+{
+ "_note": "Facts behind pcv4_sites_pl (experiments/paper_c/figures/fig_pcv4_sites_pl.py), from the cached env solves experiments/paper_c/output/pcv4_sites_pl_fields.npz. PL is the environment's own full-mode solve (MarlinEnv._run_propagation: ocean.get_slice + PyRAMModel.run) over the real GEBCO seabed at 15 Hz. 'platform_line' values are per-step env solves with the platform on the radial at its start-depth rule; 'field' values come from the radial's PE grid (the panels). Detectable iff PL < PL*.",
+ "dry_run": false,
+ "env_config": "env_config_atl3_envobs_v5.json",
+ "frequency_hz": 15.0,
+ "pl_star_db": 90.0,
+ "compute": {
+  "elapsed_s": 24.1,
+  "peak_rss_gb": 0.702,
+  "created": "2026-11-10 11:26:37",
+  "per_site": {
+   "atl3": {
+    "field_solve_s": 2.82,
+    "line_solves": 294,
+    "line_solve_s": 7.84,
+    "site_elapsed_s": 13.23,
+    "peak_rss_gb_after_site": 0.7
+   },
+   "celtic_sea": {
+    "field_solve_s": 0.49,
+    "line_solves": 294,
+    "line_solve_s": 5.62,
+    "site_elapsed_s": 6.14,
+    "peak_rss_gb_after_site": 0.7
+   },
+   "north_sea": {
+    "field_solve_s": 0.37,
+    "line_solves": 294,
+    "line_solve_s": 4.32,
+    "site_elapsed_s": 4.75,
+    "peak_rss_gb_after_site": 0.7
+   }
+  }
+ },
+ "sites": {
+  "atl3": {
+   "site": "atl3",
+   "name": "ATL3",
+   "class": "deep",
+   "profile": {
+    "block": "experiments/paper_b/cache/atl3_eval_tb.npz",
+    "n_states": 45,
+    "index": 22,
+    "date": "2025-08-24",
+    "rule": "the held-out block's state on its median date (the 23rd of its 45 dated states, 2025-04-17 to 2025-12-31)"
+   },
+   "source": {
+    "x_m": 2200.0,
+    "y_m": 2200.0,
+    "depth_m": 500.0,
+    "rule": "min(source.random_depth_m = 500 m, 0.5 x local water depth)",
+    "position_rule": "south-west corner of the env's source-draw region (0.05 X, 0.05 Y)"
+   },
+   "radial": {
+    "length_km": 58.831,
+    "bearing_deg_from_east": 45.0,
+    "end_m": [
+     43800.0,
+     43800.0
+    ],
+    "box_km": [
+     44.0,
+     44.0
+    ],
+    "water_depth_along_radial_m": {
+     "min": 4582.2,
+     "median": 4949.2,
+     "max": 5216.7
+    },
+    "water_depth_box_m": {
+     "min": 4115.6,
+     "median": 4927.5,
+     "max": 5260.6
+    }
+   },
+   "detection": {
+    "source_level_db": 190.0,
+    "noise_level_db": 90.0,
+    "detection_threshold_db": 10.0,
+    "pl_star_db": 90.0,
+    "rule": "detected iff SNR = SL - NL - PL > DT, i.e. PL < PL*",
+    "frequency_hz": 15.0
+   },
+   "propagation": {
+    "model": "pyram",
+    "mode": "full",
+    "backend": "PyRAMModel",
+    "slice_resolution_m": 10.0,
+    "dr_m": 200.0,
+    "dz_m": 12.5,
+    "field_dr_m": 25.0,
+    "field_dz_m": 1.5625,
+    "np": 8,
+    "lyrw": null,
+    "c0_m_s": 1500.0,
+    "frequency_hz": 15.0
+   },
+   "platform_line": {
+    "depth_rule": "min(platform.random_depth_m = 100 m, 0.25 x local water depth)",
+    "depth_m": {
+     "min": 100.0,
+     "median": 100.0,
+     "max": 100.0
+    },
+    "how": "one env solve (MarlinEnv._run_propagation) per platform position, every 200 m along the radial; value = pl_at_receiver",
+    "within_0_44km": {
+     "range_extent_km": [
+      0.2,
+      44.0
+     ],
+     "n_positions": 220,
+     "first_range_pl_at_or_above_pl_star_km": 5.8,
+     "last_detectable_range_km": 5.6,
+     "pl_stays_at_or_above_pl_star_beyond_km": 5.6,
+     "detectable_fraction": 0.12727272727272726,
+     "detectable_segments_km": [
+      [
+       0.2,
+       5.6
+      ]
+     ]
+    },
+    "whole_radial": {
+     "range_extent_km": [
+      0.2,
+      58.8
+     ],
+     "n_positions": 294,
+     "first_range_pl_at_or_above_pl_star_km": 5.8,
+     "last_detectable_range_km": 58.8,
+     "pl_stays_at_or_above_pl_star_beyond_km": null,
+     "detectable_fraction": 0.2653061224489796,
+     "detectable_segments_km": [
+      [
+       0.2,
+       5.6
+      ],
+      [
+       47.2,
+       48.0
+      ],
+      [
+       50.0,
+       58.8
+      ]
+     ]
+    },
+    "pl_db_at_range_km": {
+     "1": 60.0,
+     "2": 61.0,
+     "3": 68.4,
+     "5": 84.2,
+     "10": 107.4,
+     "20": 118.0,
+     "30": 116.4,
+     "35": 100.7,
+     "40": 98.6,
+     "44": 92.7,
+     "50": 89.4,
+     "55": 85.3,
+     "58.8": 85.6
+    },
+    "line_extremes": {
+     "max_pl_beyond_first_exceed": {
+      "range_km": 17.8,
+      "pl_db": 128.2
+     },
+     "min_pl_after_that_max": {
+      "range_km": 51.8,
+      "pl_db": 83.9,
+      "at_end_of_radial": false
+     }
+    },
+    "reduced_loss_zones_beyond_5km": [],
+    "reduced_loss_zone_test": "local minima of the 2 km running intensity mean of the line PL beyond 5 km with >= 3 dB prominence on both sides; a loss that keeps falling to the end of the radial is not a bracketed minimum and is not listed here (see line_extremes and detectable_segments_km)"
+   },
+   "field": {
+    "grid": {
+     "dr_m": 25.0,
+     "dz_m": 1.5625,
+     "n_ranges": 2353,
+     "n_depths": 3338,
+     "depth_extent_m": [
+      1.5625,
+      5215.625
+     ]
+    },
+    "detectable_fraction_of_water_cells_0_44km": 0.7390599525533391,
+    "detectable_fraction_of_water_cells_whole_radial": 0.6452745106808991,
+    "first_range_no_detectable_cell_in_column_km": null,
+    "ranges_with_any_detectable_cell_km": [
+     [
+      0.03,
+      58.83
+     ]
+    ],
+    "ranges_with_a_detectable_cell_above_depth_m_km": {
+     "200": [
+      [
+       0.03,
+       7.3
+      ],
+      [
+       43.05,
+       44.05
+      ],
+      [
+       45.88,
+       58.83
+      ]
+     ],
+     "500": [
+      [
+       0.03,
+       9.55
+      ],
+      [
+       9.6,
+       9.8
+      ],
+      [
+       10.03,
+       10.03
+      ],
+      [
+       20.62,
+       58.83
+      ]
+     ],
+     "1000": [
+      [
+       0.03,
+       58.83
+      ]
+     ]
+    },
+    "column_mean_pl_db_at_range_km": {
+     "1": 62.5,
+     "2": 66.4,
+     "5": 72.1,
+     "10": 77.0,
+     "20": 82.1,
+     "30": 84.5,
+     "40": 86.0,
+     "50": 86.6
+    },
+    "reduced_loss_zones_column_mean_beyond_5km": [],
+    "upper_500m_mean_pl_db_at_range_km": {
+     "1": 58.1,
+     "2": 63.6,
+     "5": 71.6,
+     "10": 98.5,
+     "20": 98.9,
+     "30": 90.6,
+     "40": 89.1,
+     "50": 82.5,
+     "55": 83.6
+    },
+    "reduced_loss_zones_upper_500m_mean_beyond_5km": [],
+    "means_note": "intensity means over the water cells of the column (or of its upper 500 m) per range; zones as for the line",
+    "line_vs_field_abs_diff_db": {
+     "median": 1.022,
+     "p95": 7.909,
+     "max": 22.0,
+     "note": "per-step env value against the radial field interpolated in depth at the platform depth"
+    }
+   },
+   "sound_speed": {
+    "c_min_m_s": 1481.73,
+    "c_min_depth_m": 760.0,
+    "c_surface_m_s": 1531.38,
+    "c_at_deepest_seabed_on_radial_m_s": 1540.48,
+    "depth_excess_sign": "c(deepest seabed) - c(surface) = +9.10 m/s",
+    "c_min_depth_over_block_m": {
+     "min": 760.0,
+     "median": 760.0,
+     "max": 770.0
+    },
+    "c_water_at_seabed_mean_m_s": 1539.48,
+    "c_at_shallowest_seabed_on_radial_m_s": 1536.1,
+    "depth_below_c_min_where_c_regains_c_surface_m": 4310.8,
+    "note": "minimum over the water column down to the deepest seabed on the radial; pool depth grid 10 m"
+   },
+   "seabed": {
+    "ssr": [
+     0.98,
+     0.98
+    ],
+    "density_g_cm3": [
+     1.145,
+     1.145
+    ],
+    "attenuation_db_per_wavelength": [
+     0.081,
+     0.081
+    ],
+    "c_sediment_top_m_s": [
+     1505.4,
+     1509.7
+    ],
+    "note": "along the radial slice; sediment speed at the seabed = ssr x water speed at the local seabed (OceanSlice._seabed_profiles)"
+   }
+  },
+  "celtic_sea": {
+   "site": "celtic_sea",
+   "name": "Celtic Sea",
+   "class": "shelf",
+   "profile": {
+    "block": "experiments/paper_c/cache/celtic_sea_eval_tb.npz",
+    "n_states": 45,
+    "index": 22,
+    "date": "2025-08-24",
+    "rule": "the held-out block's state on its median date (the 23rd of its 45 dated states, 2025-04-17 to 2025-12-31)"
+   },
+   "source": {
+    "x_m": 2150.0,
+    "y_m": 2250.0,
+    "depth_m": 62.25,
+    "rule": "min(source.random_depth_m = 500 m, 0.5 x local water depth)",
+    "position_rule": "south-west corner of the env's source-draw region (0.05 X, 0.05 Y)"
+   },
+   "radial": {
+    "length_km": 58.847,
+    "bearing_deg_from_east": 46.31,
+    "end_m": [
+     42800.0,
+     44800.0
+    ],
+    "box_km": [
+     43.0,
+     45.0
+    ],
+    "water_depth_along_radial_m": {
+     "min": 114.3,
+     "median": 122.0,
+     "max": 134.4
+    },
+    "water_depth_box_m": {
+     "min": 97.5,
+     "median": 124.6,
+     "max": 138.4
+    }
+   },
+   "detection": {
+    "source_level_db": 190.0,
+    "noise_level_db": 90.0,
+    "detection_threshold_db": 10.0,
+    "pl_star_db": 90.0,
+    "rule": "detected iff SNR = SL - NL - PL > DT, i.e. PL < PL*",
+    "frequency_hz": 15.0
+   },
+   "propagation": {
+    "model": "pyram",
+    "mode": "full",
+    "backend": "PyRAMModel",
+    "slice_resolution_m": 10.0,
+    "dr_m": 100.0,
+    "dz_m": 6.25,
+    "field_dr_m": 25.0,
+    "field_dz_m": 1.5625,
+    "np": 8,
+    "lyrw": null,
+    "c0_m_s": 1500.0,
+    "frequency_hz": 15.0
+   },
+   "platform_line": {
+    "depth_rule": "min(platform.random_depth_m = 100 m, 0.25 x local water depth)",
+    "depth_m": {
+     "min": 28.59,
+     "median": 30.5,
+     "max": 33.49
+    },
+    "how": "one env solve (MarlinEnv._run_propagation) per platform position, every 200 m along the radial; value = pl_at_receiver",
+    "within_0_44km": {
+     "range_extent_km": [
+      0.2,
+      44.0
+     ],
+     "n_positions": 220,
+     "first_range_pl_at_or_above_pl_star_km": null,
+     "last_detectable_range_km": 44.0,
+     "pl_stays_at_or_above_pl_star_beyond_km": null,
+     "detectable_fraction": 1.0,
+     "detectable_segments_km": [
+      [
+       0.2,
+       44.0
+      ]
+     ]
+    },
+    "whole_radial": {
+     "range_extent_km": [
+      0.2,
+      58.8
+     ],
+     "n_positions": 294,
+     "first_range_pl_at_or_above_pl_star_km": null,
+     "last_detectable_range_km": 58.8,
+     "pl_stays_at_or_above_pl_star_beyond_km": null,
+     "detectable_fraction": 1.0,
+     "detectable_segments_km": [
+      [
+       0.2,
+       58.8
+      ]
+     ]
+    },
+    "pl_db_at_range_km": {
+     "1": 61.0,
+     "2": 58.4,
+     "3": 60.8,
+     "5": 64.2,
+     "10": 70.0,
+     "20": 78.0,
+     "30": 82.1,
+     "35": 84.9,
+     "40": 85.6,
+     "44": 82.6,
+     "50": 83.4,
+     "55": 89.0,
+     "58.8": 85.1
+    },
+    "line_extremes": null,
+    "reduced_loss_zones_beyond_5km": [],
+    "reduced_loss_zone_test": "local minima of the 2 km running intensity mean of the line PL beyond 5 km with >= 3 dB prominence on both sides; a loss that keeps falling to the end of the radial is not a bracketed minimum and is not listed here (see line_extremes and detectable_segments_km)"
+   },
+   "field": {
+    "grid": {
+     "dr_m": 25.0,
+     "dz_m": 1.5625,
+     "n_ranges": 2353,
+     "n_depths": 86,
+     "depth_extent_m": [
+      1.5625,
+      134.375
+     ]
+    },
+    "detectable_fraction_of_water_cells_0_44km": 0.9430931685942102,
+    "detectable_fraction_of_water_cells_whole_radial": 0.9249401016225774,
+    "first_range_no_detectable_cell_in_column_km": null,
+    "ranges_with_any_detectable_cell_km": [
+     [
+      0.03,
+      58.83
+     ]
+    ],
+    "ranges_with_a_detectable_cell_above_depth_m_km": {
+     "200": [
+      [
+       0.03,
+       58.83
+      ]
+     ],
+     "500": [
+      [
+       0.03,
+       58.83
+      ]
+     ],
+     "1000": [
+      [
+       0.03,
+       58.83
+      ]
+     ]
+    },
+    "column_mean_pl_db_at_range_km": {
+     "1": 51.8,
+     "2": 54.8,
+     "5": 60.5,
+     "10": 66.5,
+     "20": 74.3,
+     "30": 78.2,
+     "40": 80.1,
+     "50": 81.6
+    },
+    "reduced_loss_zones_column_mean_beyond_5km": [],
+    "upper_500m_mean_pl_db_at_range_km": {
+     "1": 51.8,
+     "2": 54.8,
+     "5": 60.5,
+     "10": 66.5,
+     "20": 74.3,
+     "30": 78.2,
+     "40": 80.1,
+     "50": 81.6,
+     "55": 82.4
+    },
+    "reduced_loss_zones_upper_500m_mean_beyond_5km": [],
+    "means_note": "intensity means over the water cells of the column (or of its upper 500 m) per range; zones as for the line",
+    "line_vs_field_abs_diff_db": {
+     "median": 0.526,
+     "p95": 2.974,
+     "max": 5.215,
+     "note": "per-step env value against the radial field interpolated in depth at the platform depth"
+    }
+   },
+   "sound_speed": {
+    "c_min_m_s": 1498.68,
+    "c_min_depth_m": 100.0,
+    "c_surface_m_s": 1519.42,
+    "c_at_deepest_seabed_on_radial_m_s": 1498.75,
+    "depth_excess_sign": "c(deepest seabed) - c(surface) = -20.67 m/s",
+    "c_min_depth_over_block_m": {
+     "min": 0.0,
+     "median": 100.0,
+     "max": 110.0
+    },
+    "c_water_at_seabed_mean_m_s": 1498.75,
+    "c_at_shallowest_seabed_on_radial_m_s": 1498.75,
+    "depth_below_c_min_where_c_regains_c_surface_m": null,
+    "note": "minimum over the water column down to the deepest seabed on the radial; pool depth grid 10 m"
+   },
+   "seabed": {
+    "ssr": [
+     1.1782,
+     1.8
+    ],
+    "density_g_cm3": [
+     1.845,
+     2.5
+    ],
+    "attenuation_db_per_wavelength": [
+     0.748,
+     0.886
+    ],
+    "c_sediment_top_m_s": [
+     1765.8,
+     2697.7
+    ],
+    "note": "along the radial slice; sediment speed at the seabed = ssr x water speed at the local seabed (OceanSlice._seabed_profiles)"
+   }
+  },
+  "north_sea": {
+   "site": "north_sea",
+   "name": "Southern North Sea",
+   "class": "shallow",
+   "profile": {
+    "block": "experiments/paper_c/cache/north_sea_eval_tb.npz",
+    "n_states": 45,
+    "index": 22,
+    "date": "2025-08-24",
+    "rule": "the held-out block's state on its median date (the 23rd of its 45 dated states, 2025-04-17 to 2025-12-31)"
+   },
+   "source": {
+    "x_m": 2200.0,
+    "y_m": 2200.0,
+    "depth_m": 26.87,
+    "rule": "min(source.random_depth_m = 500 m, 0.5 x local water depth)",
+    "position_rule": "south-west corner of the env's source-draw region (0.05 X, 0.05 Y)"
+   },
+   "radial": {
+    "length_km": 58.831,
+    "bearing_deg_from_east": 45.0,
+    "end_m": [
+     43800.0,
+     43800.0
+    ],
+    "box_km": [
+     44.0,
+     44.0
+    ],
+    "water_depth_along_radial_m": {
+     "min": 31.0,
+     "median": 37.9,
+     "max": 65.8
+    },
+    "water_depth_box_m": {
+     "min": 27.4,
+     "median": 40.7,
+     "max": 72.0
+    }
+   },
+   "detection": {
+    "source_level_db": 190.0,
+    "noise_level_db": 90.0,
+    "detection_threshold_db": 10.0,
+    "pl_star_db": 90.0,
+    "rule": "detected iff SNR = SL - NL - PL > DT, i.e. PL < PL*",
+    "frequency_hz": 15.0
+   },
+   "propagation": {
+    "model": "pyram",
+    "mode": "full",
+    "backend": "PyRAMModel",
+    "slice_resolution_m": 10.0,
+    "dr_m": 100.0,
+    "dz_m": 6.25,
+    "field_dr_m": 25.0,
+    "field_dz_m": 1.5625,
+    "np": 8,
+    "lyrw": null,
+    "c0_m_s": 1500.0,
+    "frequency_hz": 15.0
+   },
+   "platform_line": {
+    "depth_rule": "min(platform.random_depth_m = 100 m, 0.25 x local water depth)",
+    "depth_m": {
+     "min": 7.75,
+     "median": 9.47,
+     "max": 16.44
+    },
+    "how": "one env solve (MarlinEnv._run_propagation) per platform position, every 200 m along the radial; value = pl_at_receiver",
+    "within_0_44km": {
+     "range_extent_km": [
+      0.2,
+      44.0
+     ],
+     "n_positions": 220,
+     "first_range_pl_at_or_above_pl_star_km": 2.6,
+     "last_detectable_range_km": 2.4,
+     "pl_stays_at_or_above_pl_star_beyond_km": 2.4,
+     "detectable_fraction": 0.05454545454545454,
+     "detectable_segments_km": [
+      [
+       0.2,
+       2.4
+      ]
+     ]
+    },
+    "whole_radial": {
+     "range_extent_km": [
+      0.2,
+      58.8
+     ],
+     "n_positions": 294,
+     "first_range_pl_at_or_above_pl_star_km": 2.6,
+     "last_detectable_range_km": 2.4,
+     "pl_stays_at_or_above_pl_star_beyond_km": 2.4,
+     "detectable_fraction": 0.04081632653061224,
+     "detectable_segments_km": [
+      [
+       0.2,
+       2.4
+      ]
+     ]
+    },
+    "pl_db_at_range_km": {
+     "1": 57.6,
+     "2": 67.9,
+     "3": 99.3,
+     "5": 127.6,
+     "10": 179.4,
+     "20": 242.0,
+     "30": 313.8,
+     "35": 359.0,
+     "40": 408.0,
+     "44": 430.1,
+     "50": 446.5,
+     "55": 447.4,
+     "58.8": 447.7
+    },
+    "line_extremes": {
+     "max_pl_beyond_first_exceed": {
+      "range_km": 58.8,
+      "pl_db": 447.7
+     },
+     "min_pl_after_that_max": {
+      "range_km": 58.8,
+      "pl_db": 447.7,
+      "at_end_of_radial": true
+     }
+    },
+    "reduced_loss_zones_beyond_5km": [],
+    "reduced_loss_zone_test": "local minima of the 2 km running intensity mean of the line PL beyond 5 km with >= 3 dB prominence on both sides; a loss that keeps falling to the end of the radial is not a bracketed minimum and is not listed here (see line_extremes and detectable_segments_km)"
+   },
+   "field": {
+    "grid": {
+     "dr_m": 25.0,
+     "dz_m": 1.5625,
+     "n_ranges": 2353,
+     "n_depths": 42,
+     "depth_extent_m": [
+      1.5625,
+      65.625
+     ]
+    },
+    "detectable_fraction_of_water_cells_0_44km": 0.07832668784213016,
+    "detectable_fraction_of_water_cells_whole_radial": 0.05975356166973139,
+    "first_range_no_detectable_cell_in_column_km": 3.125,
+    "ranges_with_any_detectable_cell_km": [
+     [
+      0.03,
+      3.1
+     ]
+    ],
+    "ranges_with_a_detectable_cell_above_depth_m_km": {
+     "200": [
+      [
+       0.03,
+       3.1
+      ]
+     ],
+     "500": [
+      [
+       0.03,
+       3.1
+      ]
+     ],
+     "1000": [
+      [
+       0.03,
+       3.1
+      ]
+     ]
+    },
+    "column_mean_pl_db_at_range_km": {
+     "1": 52.5,
+     "2": 61.7,
+     "5": 121.2,
+     "10": 172.5,
+     "20": 235.9,
+     "30": 307.0,
+     "40": 395.3,
+     "50": 445.9
+    },
+    "reduced_loss_zones_column_mean_beyond_5km": [],
+    "upper_500m_mean_pl_db_at_range_km": {
+     "1": 52.5,
+     "2": 61.7,
+     "5": 121.2,
+     "10": 172.5,
+     "20": 235.9,
+     "30": 307.0,
+     "40": 395.3,
+     "50": 445.9,
+     "55": 447.4
+    },
+    "reduced_loss_zones_upper_500m_mean_beyond_5km": [],
+    "means_note": "intensity means over the water cells of the column (or of its upper 500 m) per range; zones as for the line",
+    "line_vs_field_abs_diff_db": {
+     "median": 0.873,
+     "p95": 4.72,
+     "max": 13.307,
+     "note": "per-step env value against the radial field interpolated in depth at the platform depth"
+    }
+   },
+   "sound_speed": {
+    "c_min_m_s": 1501.97,
+    "c_min_depth_m": 60.0,
+    "c_surface_m_s": 1512.92,
+    "c_at_deepest_seabed_on_radial_m_s": 1501.97,
+    "depth_excess_sign": "c(deepest seabed) - c(surface) = -10.95 m/s",
+    "c_min_depth_over_block_m": {
+     "min": 0.0,
+     "median": 50.0,
+     "max": 60.0
+    },
+    "c_water_at_seabed_mean_m_s": 1505.1,
+    "c_at_shallowest_seabed_on_radial_m_s": 1508.63,
+    "depth_below_c_min_where_c_regains_c_surface_m": null,
+    "note": "minimum over the water column down to the deepest seabed on the radial; pool depth grid 10 m"
+   },
+   "seabed": {
+    "ssr": [
+     1.1782,
+     1.1782
+    ],
+    "density_g_cm3": [
+     1.845,
+     1.845
+    ],
+    "attenuation_db_per_wavelength": [
+     0.886,
+     0.886
+    ],
+    "c_sediment_top_m_s": [
+     1769.6,
+     1777.5
+    ],
+    "note": "along the radial slice; sediment speed at the seabed = ssr x water speed at the local seabed (OceanSlice._seabed_profiles)"
+   }
+  }
+ }
+}

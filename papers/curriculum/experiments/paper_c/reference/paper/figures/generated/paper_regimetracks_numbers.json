@@ -1,0 +1,162 @@
+{
+ "policy": "cur5_s3_seed45_final",
+ "step_s": 500.0,
+ "step_of_96h": 692,
+ "matched": {
+  "start_xy_m": [
+   40476.63414284629,
+   20360.255770995976
+  ],
+  "source_xy_m": [
+   31663.620734410004,
+   36406.359993673344
+  ],
+  "positions_from": "north_sea",
+  "positions_from_episode": 71,
+  "domain_m": 44000.0,
+  "start_range_km": 18.307011390784194,
+  "north_sea_rule": {
+   "captured_of_100": 49,
+   "median_steps": 865.0,
+   "median_hours": 120.1388888888889,
+   "episodes_with_detection_of_100": 25,
+   "captured_after_96h": 7,
+   "episode": 71,
+   "episodes_without_capture": 51,
+   "median_new_area_56_96h_pct": 0.7231404958677743,
+   "median_new_area_after_96h_pct": 7.993285123966942,
+   "rule": "no capture (the median outcome); new area in the two windows nearest the medians of the episodes without capture"
+  },
+  "atl3_record": {
+   "captured_of_100": 100,
+   "median_steps": 89.0,
+   "median_hours": 12.361111111111112,
+   "episodes_with_detection_of_100": 100,
+   "captured_after_96h": 2
+  }
+ },
+ "sites": {
+  "atl3": {
+   "panels": [
+    "a",
+    "b"
+   ],
+   "episode": 57,
+   "seed": 20250057,
+   "water_date": "2025-07-20",
+   "start_m": [
+    40476.63414284629,
+    20360.255770995976,
+    100.0
+   ],
+   "source_m": [
+    31663.620734410004,
+    36406.359993673344,
+    500.0
+   ],
+   "policy": {
+    "captured": true,
+    "steps": 59,
+    "hours": 8.194444444444445,
+    "steps_with_detection_pct": 81.35593220338984,
+    "steps_without_detection_pct": 18.64406779661017,
+    "depth_m_min_median_max": [
+     73.61645486686649,
+     700.1429908391997,
+     1222.4271756117794
+    ],
+    "area_within_3km_pct": {
+     "at_56h": 9.891528925619834,
+     "at_96h": 9.891528925619834,
+     "at_end": 9.891528925619834
+    },
+    "new_area_56_to_96h_pct": null,
+    "new_area_after_96h_pct": null,
+    "positions_56_to_96h_within_1km_of_earlier_track_pct": null,
+    "track_km": 29.35288713234593,
+    "track_km_56_to_96h": null
+   },
+   "vertical": {
+    "start_depth_m": 100.0,
+    "source_depth_m": 500.0,
+    "max_depth_m": 1222.4271756117794,
+    "min_depth_m": 73.61645486686649,
+    "hours_at_max_depth": 2.5,
+    "end_depth_m": 178.00166550834942,
+    "seabed_under_track_m_min_max": [
+     4922.354560089042,
+     5207.744707296711
+    ],
+    "seabed_at_start_m": 5169.802187902204,
+    "altitude_m_min": 3971.530216466497,
+    "altitude_m_median_steps": 4468.114025147198,
+    "min_altitude_of_vehicle_m": 5.0,
+    "steps_near_seabed_pct": 0.0,
+    "hours_at_first_position_within_1m_of_min_altitude": null,
+    "depth_at_first_detection_m": 752.0490909078094,
+    "hours_at_first_detection": 1.25
+   }
+  },
+  "north_sea": {
+   "panels": [
+    "c",
+    "d"
+   ],
+   "episode": 71,
+   "seed": 20256071,
+   "water_date": "2025-11-20",
+   "start_m": [
+    40476.63414284629,
+    20360.255770995976,
+    9.281088532460565
+   ],
+   "source_m": [
+    31663.620734410004,
+    36406.359993673344,
+    19.461499779918203
+   ],
+   "policy": {
+    "captured": false,
+    "steps": 865,
+    "hours": null,
+    "steps_with_detection_pct": 0.0,
+    "steps_without_detection_pct": 100.0,
+    "depth_m_min_median_max": [
+     5.0,
+     30.16709710097929,
+     58.67091684558216
+    ],
+    "area_within_3km_pct": {
+     "at_56h": 32.94163223140496,
+     "at_96h": 33.41942148760331,
+     "at_end": 41.78719008264463
+    },
+    "new_area_56_to_96h_pct": 0.4777892561983492,
+    "new_area_after_96h_pct": 8.36776859504132,
+    "positions_56_to_96h_within_1km_of_earlier_track_pct": 100.0,
+    "track_km": 423.91849773598256,
+    "track_km_56_to_96h": 144.17632017863895
+   },
+   "vertical": {
+    "start_depth_m": 9.281088532460565,
+    "source_depth_m": 19.461499779918203,
+    "max_depth_m": 58.67091684558216,
+    "min_depth_m": 5.0,
+    "hours_at_max_depth": 47.083333333333336,
+    "end_depth_m": 33.469738017563664,
+    "seabed_under_track_m_min_max": [
+     28.425061066601955,
+     63.67091684558216
+    ],
+    "seabed_at_start_m": 37.12435412984226,
+    "altitude_m_min": 4.674023158096283,
+    "altitude_m_median_steps": 5.0,
+    "min_altitude_of_vehicle_m": 5.0,
+    "steps_near_seabed_pct": 80.8092485549133,
+    "hours_at_first_position_within_1m_of_min_altitude": 1.6666666666666667,
+    "depth_at_first_detection_m": null,
+    "hours_at_first_detection": null
+   }
+  }
+ }
+}

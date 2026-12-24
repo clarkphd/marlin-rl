@@ -1,0 +1,227 @@
+{
+  "_description": "Paper C programme (26 Oct 2026): direct baseline, full mode with mismatch across the four training sites from scratch.",
+  "algorithm": "PPO",
+  "policy": "MlpPolicy",
+  "total_timesteps": 28000000,
+  "n_envs": 8,
+  "seed": 42,
+  "device": "auto",
+  "hyperparams": {
+    "learning_rate": 0.000329,
+    "ppo_n_steps": 4096,
+    "batch_size": 256,
+    "ppo_n_epochs": 5,
+    "gamma": 0.95,
+    "gae_lambda": 0.95,
+    "clip_range": 0.2,
+    "ent_coef": 0.00184,
+    "vf_coef": 0.5,
+    "max_grad_norm": 0.5,
+    "net_arch": [
+      256,
+      256
+    ]
+  },
+  "eval": {
+    "eval_freq": 1000000,
+    "n_eval_episodes": 100,
+    "deterministic": true,
+    "gif_freq": 0
+  },
+  "checkpoint": {
+    "save_freq": 1000000,
+    "save_dir": "checkpoints/paper_b/"
+  },
+  "wandb": {
+    "enabled": true,
+    "project": "marlin-paper-b-v32",
+    "entity": null,
+    "run_name": null,
+    "tags": [
+      "paper-b",
+      "v32",
+      "atl3",
+      "constant-depth",
+      "paper-c",
+      "ladder",
+      "lagged-estimate",
+      "multisite",
+      "range-dependent"
+    ]
+  },
+  "curriculum": {
+    "enabled": true,
+    "stop_on_failure": false,
+    "target_stage": "D_multisite_full_lag90",
+    "consolidate_to_total": null,
+    "stages": [
+      {
+        "name": "D_multisite_full_lag90",
+        "_description": "Direct (26 Oct 2026): from scratch, full mode with mismatch across the four training sites; gate recorded; 30M cap.",
+        "env_overrides": {
+          "propagation": {
+            "model": "pyram",
+            "mode": "full"
+          },
+          "source": {
+            "frequency_hz": 15.0,
+            "position_m": "random",
+            "source_level_db": 190.0
+          },
+          "platform": {
+            "position_m": "random"
+          },
+          "ocean": {
+            "type": "multisite",
+            "sites": [
+              {
+                "type": "mismatch",
+                "region": {
+                  "lat_min": -0.2,
+                  "lat_max": 0.2,
+                  "lon_min": -10.2,
+                  "lon_max": -9.8
+                },
+                "time": {
+                  "year": 2025,
+                  "month": 6,
+                  "day": 15
+                },
+                "gebco_path": "experiments/paper_b/cache/gebco_atl3_subset.nc",
+                "bathymetry": {
+                  "type": "gebco"
+                },
+                "ssp_mismatch": {
+                  "enabled": true,
+                  "sigma_target": null,
+                  "n_profiles": 250,
+                  "profile_cache": "experiments/paper_b/cache/atl3_train_tb.npz",
+                  "mismatch_scale": 1.0,
+                  "observed_profile": "lagged",
+                  "lag_days_min": 1.0,
+                  "lag_days_max": 90.0
+                },
+                "resolution": {
+                  "horizontal_m": 1000.0
+                }
+              },
+              {
+                "type": "mismatch",
+                "region": {
+                  "lat_min": 29.8,
+                  "lat_max": 30.2,
+                  "lon_min": -140.23094010767585,
+                  "lon_max": -139.76905989232415
+                },
+                "time": {
+                  "year": 2025,
+                  "month": 6,
+                  "day": 15
+                },
+                "gebco_path": "experiments/paper_c/cache/gebco_ne_pacific_subset.nc",
+                "bathymetry": {
+                  "type": "gebco"
+                },
+                "ssp_mismatch": {
+                  "enabled": true,
+                  "sigma_target": null,
+                  "n_profiles": 250,
+                  "profile_cache": "experiments/paper_c/cache/ne_pacific_train_tb.npz",
+                  "mismatch_scale": 1.0,
+                  "observed_profile": "lagged",
+                  "lag_days_min": 1.0,
+                  "lag_days_max": 90.0
+                },
+                "resolution": {
+                  "horizontal_m": 1000.0
+                }
+              },
+              {
+                "type": "mismatch",
+                "region": {
+                  "lat_min": 49.3,
+                  "lat_max": 49.7,
+                  "lon_min": -7.8079538086444735,
+                  "lon_max": -7.1920461913555265
+                },
+                "time": {
+                  "year": 2025,
+                  "month": 6,
+                  "day": 15
+                },
+                "gebco_path": "experiments/paper_c/cache/gebco_celtic_sea_subset.nc",
+                "bathymetry": {
+                  "type": "gebco"
+                },
+                "max_depth_m": 600.0,
+                "ssp_mismatch": {
+                  "enabled": true,
+                  "sigma_target": null,
+                  "n_profiles": 250,
+                  "profile_cache": "experiments/paper_c/cache/celtic_sea_train_tb.npz",
+                  "mismatch_scale": 1.0,
+                  "observed_profile": "lagged",
+                  "lag_days_min": 1.0,
+                  "lag_days_max": 90.0
+                },
+                "resolution": {
+                  "horizontal_m": 1000.0
+                }
+              },
+              {
+                "type": "mismatch",
+                "region": {
+                  "lat_min": -19.7,
+                  "lat_max": -19.3,
+                  "lon_min": 116.787830260083,
+                  "lon_max": 117.212169739917
+                },
+                "time": {
+                  "year": 2025,
+                  "month": 6,
+                  "day": 15
+                },
+                "gebco_path": "experiments/paper_c/cache/gebco_nw_australia_subset.nc",
+                "bathymetry": {
+                  "type": "gebco"
+                },
+                "max_depth_m": 600.0,
+                "ssp_mismatch": {
+                  "enabled": true,
+                  "sigma_target": null,
+                  "n_profiles": 250,
+                  "profile_cache": "experiments/paper_c/cache/nw_australia_train_tb.npz",
+                  "mismatch_scale": 1.0,
+                  "observed_profile": "lagged",
+                  "lag_days_min": 1.0,
+                  "lag_days_max": 90.0
+                },
+                "resolution": {
+                  "horizontal_m": 1000.0
+                }
+              }
+            ],
+            "site_seed_mode": "independent",
+            "site_selection": "stratified"
+          }
+        },
+        "timesteps": 28000000,
+        "success_threshold": 0.6,
+        "min_reward": 100,
+        "min_timesteps": 2000000,
+        "eval_freq": 1000000,
+        "n_eval_episodes": 50,
+        "promotion_rule": "lcb95",
+        "optuna_trials": 0,
+        "early_stop": false
+      }
+    ]
+  },
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ]
+}

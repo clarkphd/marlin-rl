@@ -1,0 +1,256 @@
+{
+ "selected_trial": 61,
+ "rule": "highest IQM objective over five fresh seeds; ties broken by the lower IQM steps to the promotion threshold",
+ "tied_on_objective": [
+  61,
+  33
+ ],
+ "rows": [
+  {
+   "trial": 61,
+   "n_seeds": 5,
+   "iqm_objective": 0.997,
+   "iqm_threshold_steps": 9333333.333333334,
+   "mean_objective": 0.996,
+   "per_seed": [
+    {
+     "seed": 20001,
+     "node": "shine",
+     "done": true,
+     "last_step": 20000000,
+     "objective": 0.995,
+     "threshold_step": 10000000
+    },
+    {
+     "seed": 20002,
+     "node": "death",
+     "done": true,
+     "last_step": 20000000,
+     "objective": 1.0,
+     "threshold_step": 8000000
+    },
+    {
+     "seed": 20003,
+     "node": "death",
+     "done": true,
+     "last_step": 20000000,
+     "objective": 0.99,
+     "threshold_step": 14000000
+    },
+    {
+     "seed": 20004,
+     "node": "dibbler",
+     "done": true,
+     "last_step": 20000000,
+     "objective": 1.0,
+     "threshold_step": 10000000
+    },
+    {
+     "seed": 20005,
+     "node": "dibbler",
+     "done": true,
+     "last_step": 20000000,
+     "objective": 0.995,
+     "threshold_step": 8000000
+    }
+   ]
+  },
+  {
+   "trial": 33,
+   "n_seeds": 5,
+   "iqm_objective": 0.997,
+   "iqm_threshold_steps": 14000000.0,
+   "mean_objective": 0.862,
+   "per_seed": [
+    {
+     "seed": 20001,
+     "node": "shine",
+     "done": true,
+     "last_step": 20000000,
+     "objective": 0.995,
+     "threshold_step": 18000000
+    },
+    {
+     "seed": 20002,
+     "node": "shine",
+     "done": true,
+     "last_step": 20000000,
+     "objective": 1.0,
+     "threshold_step": 12000000
+    },
+    {
+     "seed": 20003,
+     "node": "death",
+     "done": true,
+     "last_step": 20000000,
+     "objective": 0.32,
+     "threshold_step": null
+    },
+    {
+     "seed": 20004,
+     "node": "death",
+     "done": true,
+     "last_step": 20000000,
+     "objective": 1.0,
+     "threshold_step": 10000000
+    },
+    {
+     "seed": 20005,
+     "node": "dibbler",
+     "done": true,
+     "last_step": 20000000,
+     "objective": 0.995,
+     "threshold_step": 12000000
+    }
+   ]
+  },
+  {
+   "trial": 83,
+   "n_seeds": 5,
+   "iqm_objective": 0.982,
+   "iqm_threshold_steps": 8666666.666666666,
+   "mean_objective": 0.978,
+   "per_seed": [
+    {
+     "seed": 20001,
+     "node": "shine",
+     "done": true,
+     "last_step": 20000000,
+     "objective": 0.98,
+     "threshold_step": 6000000
+    },
+    {
+     "seed": 20002,
+     "node": "death",
+     "done": true,
+     "last_step": 20000000,
+     "objective": 0.945,
+     "threshold_step": 18000000
+    },
+    {
+     "seed": 20003,
+     "node": "death",
+     "done": true,
+     "last_step": 20000000,
+     "objective": 1.0,
+     "threshold_step": 6000000
+    },
+    {
+     "seed": 20004,
+     "node": "dibbler",
+     "done": true,
+     "last_step": 20000000,
+     "objective": 1.0,
+     "threshold_step": 6000000
+    },
+    {
+     "seed": 20005,
+     "node": "dibbler",
+     "done": true,
+     "last_step": 20000000,
+     "objective": 0.965,
+     "threshold_step": 14000000
+    }
+   ]
+  },
+  {
+   "trial": 54,
+   "n_seeds": 5,
+   "iqm_objective": 0.913,
+   "iqm_threshold_steps": 10000000.0,
+   "mean_objective": 0.889,
+   "per_seed": [
+    {
+     "seed": 20001,
+     "node": "shine",
+     "done": true,
+     "last_step": 20000000,
+     "objective": 0.965,
+     "threshold_step": 4000000
+    },
+    {
+     "seed": 20002,
+     "node": "shine",
+     "done": true,
+     "last_step": 20000000,
+     "objective": 0.725,
+     "threshold_step": 16000000
+    },
+    {
+     "seed": 20003,
+     "node": "death",
+     "done": true,
+     "last_step": 20000000,
+     "objective": 0.98,
+     "threshold_step": 8000000
+    },
+    {
+     "seed": 20004,
+     "node": "dibbler",
+     "done": true,
+     "last_step": 20000000,
+     "objective": 0.81,
+     "threshold_step": null
+    },
+    {
+     "seed": 20005,
+     "node": "dibbler",
+     "done": true,
+     "last_step": 20000000,
+     "objective": 0.965,
+     "threshold_step": 6000000
+    }
+   ]
+  },
+  {
+   "trial": 67,
+   "n_seeds": 5,
+   "iqm_objective": 0.912,
+   "iqm_threshold_steps": 14666666.666666666,
+   "mean_objective": 0.885,
+   "per_seed": [
+    {
+     "seed": 20001,
+     "node": "shine",
+     "done": true,
+     "last_step": 20000000,
+     "objective": 0.71,
+     "threshold_step": null
+    },
+    {
+     "seed": 20002,
+     "node": "death",
+     "done": true,
+     "last_step": 20000000,
+     "objective": 0.98,
+     "threshold_step": 14000000
+    },
+    {
+     "seed": 20003,
+     "node": "death",
+     "done": true,
+     "last_step": 20000000,
+     "objective": 0.975,
+     "threshold_step": 14000000
+    },
+    {
+     "seed": 20004,
+     "node": "dibbler",
+     "done": true,
+     "last_step": 20000000,
+     "objective": 0.85,
+     "threshold_step": 14000000
+    },
+    {
+     "seed": 20005,
+     "node": "dibbler",
+     "done": true,
+     "last_step": 20000000,
+     "objective": 0.91,
+     "threshold_step": 16000000
+    }
+   ]
+  }
+ ],
+ "incomplete": []
+}

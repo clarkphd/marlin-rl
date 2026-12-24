@@ -1,0 +1,21 @@
+{
+ "site": "atl3",
+ "date": "2025-08-24",
+ "members": 200,
+ "years": [
+  1993,
+  2025
+ ],
+ "years_used": 29,
+ "age_years_median": 18.958247775496233,
+ "age_years_max": 32.18069815195072,
+ "after_true_date": 4,
+ "calendar_days_from_true_median": 24.0,
+ "within_60_calendar_days": 183,
+ "dx_km_max": 0.0,
+ "candidates_before_filter": 11003,
+ "candidates_after_filter": 3000,
+ "rms_u": 0.9999316067975785,
+ "sigma_target_m_s": 1.4010591219950719,
+ "rms_dev_over_sigma_upper_1000m": 1.1127755431763817
+}

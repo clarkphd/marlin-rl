@@ -1,0 +1,34 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
+site/
+runs/
+outputs/
+.cache/
+.DS_Store
+wandb/
+
+# papers/: pulled data, environments and drawn figures
+papers/data/
+papers/.venvs/
+papers/output/
+papers/*/output/
+papers/curriculum/experiments/paper_b/results/
+
+# what `pull curriculum` unpacks beside the code
+papers/curriculum/MANIFEST_*.sha256
+papers/curriculum/experiments/paper_a/output/
+papers/curriculum/experiments/paper_b/cache/
+papers/curriculum/experiments/paper_c/cache/*
+!papers/curriculum/experiments/paper_c/cache/*_site_report.json
+papers/curriculum/experiments/paper_c/output/
+papers/curriculum/experiments/paper_c/data/
+papers/curriculum/experiments/paper_c/build/

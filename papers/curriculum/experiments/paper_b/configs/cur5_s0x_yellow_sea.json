@@ -1,0 +1,236 @@
+{
+  "_description": "Paper C multi-stage curriculum (configuration of search trial 61), arm s0x_yellow_sea: Stage 0 in the water of yellow_sea, then Stage 1 at yellow_sea (does Stage 0 in the deep domain slow Stage 1?).",
+  "algorithm": "PPO",
+  "policy": "MlpPolicy",
+  "total_timesteps": 300000000,
+  "n_envs": 8,
+  "seed": 42,
+  "device": "cpu",
+  "hyperparams": {
+    "learning_rate": 0.0003405170924181802,
+    "ppo_n_steps": 4096,
+    "batch_size": 1024,
+    "ppo_n_epochs": 10,
+    "gamma": 0.9966884695180438,
+    "gae_lambda": 0.9040361024938992,
+    "clip_range": 0.2,
+    "ent_coef": 0.00011731846340496978,
+    "vf_coef": 0.4879694261881524,
+    "max_grad_norm": 0.5,
+    "net_arch": [
+      256,
+      256
+    ]
+  },
+  "eval": {
+    "eval_freq": 1000000,
+    "n_eval_episodes": 100,
+    "deterministic": true,
+    "gif_freq": 0
+  },
+  "checkpoint": {
+    "save_freq": 5000000,
+    "save_dir": "checkpoints/paper_b/"
+  },
+  "wandb": {
+    "enabled": true,
+    "project": "marlin-paper-b-v32",
+    "entity": null,
+    "run_name": null,
+    "tags": [
+      "paper-b",
+      "v32",
+      "atl3",
+      "constant-depth",
+      "paper-c",
+      "cur5"
+    ]
+  },
+  "curriculum": {
+    "enabled": true,
+    "stop_on_failure": true,
+    "target_stage": "S1_yellow_sea_ri_median",
+    "consolidate_to_total": null,
+    "stages": [
+      {
+        "name": "S0_yellow_sea_spherical_sl185",
+        "_description": "Stage 0 at yellow_sea: spherical spreading in the water of the single-site stage (flat seabed at the site depth), random source and start, 100 Hz, 185 dB; to the promotion threshold.",
+        "env_overrides": {
+          "propagation": {
+            "model": "spherical"
+          },
+          "source": {
+            "frequency_hz": 100.0,
+            "position_m": "random",
+            "source_level_db": 185.0
+          },
+          "platform": {
+            "position_m": "random",
+            "min_depth_m": 5.0,
+            "min_altitude_m": 5.0,
+            "movement": {
+              "dive_reference_depth_m": 600.0
+            }
+          },
+          "reward": {
+            "type": "detect_with_terminal_bonus",
+            "detection_reward": 0.005,
+            "step_penalty": -0.01,
+            "terminal_bonus": 9.556985722028879,
+            "out_of_bounds_penalty": -0.1,
+            "coverage_reward": 0.0025,
+            "coverage_cell_m": 3000.0
+          },
+          "ocean": {
+            "type": "mismatch",
+            "region": {
+              "lat_min": 34.8,
+              "lat_max": 35.2,
+              "lon_min": 122.7558450822477,
+              "lon_max": 123.2441549177523
+            },
+            "time": {
+              "year": 2025,
+              "month": 6,
+              "day": 15
+            },
+            "gebco_path": null,
+            "bathymetry": {
+              "type": "flat",
+              "depth_m": 72.0
+            },
+            "max_depth_m": 200.0,
+            "ssp_mismatch": {
+              "enabled": true,
+              "sigma_target": null,
+              "n_profiles": 250,
+              "profile_cache": "experiments/paper_c/cache/yellow_sea_train_tb.npz",
+              "mismatch_scale": 0.0,
+              "observed_profile": "median",
+              "seed_mode": "independent"
+            },
+            "resolution": {
+              "horizontal_m": 1000.0
+            }
+          },
+          "observation": {
+            "components": {
+              "action_sizes": true
+            }
+          }
+        },
+        "timesteps": 200000000,
+        "success_threshold": 0.7,
+        "min_reward": -1000000000000.0,
+        "min_timesteps": 1000000,
+        "eval_freq": 500000,
+        "n_eval_episodes": 100,
+        "promotion_rule": "lcb95",
+        "optuna_trials": 0,
+        "required_consecutive": 2,
+        "early_stop": true,
+        "gate_alternate_sets": true,
+        "gate_set_b_offset": 500,
+        "eval_seed_offset": 23000,
+        "save_gate_model": true
+      },
+      {
+        "name": "S1_yellow_sea_ri_median",
+        "_description": "Stage 1 at yellow_sea (single site, median profile observed, flat seabed), from Stage 0; debugging probe",
+        "env_overrides": {
+          "propagation": {
+            "model": "pyram",
+            "mode": "median",
+            "pyram": {
+              "shallow_water_depth_m": 600.0,
+              "shallow_dz_coeff": 0.0625,
+              "shallow_dr_coeff": 1.0
+            },
+            "reuse_range_independent_field": true
+          },
+          "source": {
+            "frequency_hz": 15.0,
+            "position_m": "random",
+            "source_level_db": 190.0
+          },
+          "platform": {
+            "position_m": "random",
+            "min_depth_m": 5.0,
+            "min_altitude_m": 5.0,
+            "movement": {
+              "dive_reference_depth_m": 600.0
+            }
+          },
+          "ocean": {
+            "type": "mismatch",
+            "region": {
+              "lat_min": 34.8,
+              "lat_max": 35.2,
+              "lon_min": 122.7558450822477,
+              "lon_max": 123.2441549177523
+            },
+            "time": {
+              "year": 2025,
+              "month": 6,
+              "day": 15
+            },
+            "gebco_path": null,
+            "bathymetry": {
+              "type": "flat",
+              "depth_m": 72.0
+            },
+            "max_depth_m": 200.0,
+            "ssp_mismatch": {
+              "enabled": true,
+              "sigma_target": null,
+              "n_profiles": 250,
+              "profile_cache": "experiments/paper_c/cache/yellow_sea_train_tb.npz",
+              "mismatch_scale": 0.0,
+              "observed_profile": "median",
+              "seed_mode": "independent"
+            },
+            "resolution": {
+              "horizontal_m": 1000.0
+            }
+          },
+          "reward": {
+            "type": "detect_with_terminal_bonus",
+            "detection_reward": 0.005,
+            "step_penalty": -0.01,
+            "terminal_bonus": 9.556985722028879,
+            "out_of_bounds_penalty": -0.1,
+            "coverage_reward": 0.0025,
+            "coverage_cell_m": 3000.0
+          },
+          "observation": {
+            "components": {
+              "action_sizes": true
+            }
+          }
+        },
+        "timesteps": 100000000,
+        "success_threshold": 0.7,
+        "min_reward": -1000000000000.0,
+        "min_timesteps": 2000000,
+        "eval_freq": 1000000,
+        "n_eval_episodes": 100,
+        "promotion_rule": "lcb95",
+        "optuna_trials": 0,
+        "early_stop": true,
+        "required_consecutive": 2,
+        "gate_alternate_sets": true,
+        "gate_set_b_offset": 500,
+        "eval_seed_offset": 20000,
+        "save_gate_model": true,
+        "zero_untrained_env_inputs": true
+      }
+    ]
+  },
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ]
+}

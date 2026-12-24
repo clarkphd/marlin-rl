@@ -1,0 +1,250 @@
+% Written by experiments/paper_c/paper_sitecurves.py from the frozen training record; do not edit.
+% Single-site training curves, Test A (Stage 0 at the site depth against the homogeneous domain) and Test B
+% (nine-site training from Stage 1 at another site). Prefix psc.
+\newcommand{\pscAAtlRatio}{0.91\xspace}
+\newcommand{\pscAAtlRatioCI}{0.60 to 1.37\xspace}
+\newcommand{\pscABanksRatio}{0.84\xspace}
+\newcommand{\pscABanksRatioCI}{0.58 to 1.23\xspace}
+\newcommand{\pscACapSites}{three\xspace}
+\newcommand{\pscACelticRatio}{0.65\xspace}
+\newcommand{\pscACelticRatioCI}{0.28 to 1.53\xspace}
+\newcommand{\pscAChainRatio}{1.09\xspace}
+\newcommand{\pscAChainRatioCI}{0.83 to 1.44\xspace}
+\newcommand{\pscADiff}{$-$2.5\xspace}
+\newcommand{\pscADiffCI}{$-$11.8 to 6.8\xspace}
+\newcommand{\pscAIndianRatio}{1.12\xspace}
+\newcommand{\pscAIndianRatioCI}{0.20 to 6.15\xspace}
+\newcommand{\pscANePacificRatio}{1.02\xspace}
+\newcommand{\pscANePacificRatioCI}{0.26 to 3.98\xspace}
+\newcommand{\pscANorthSeaDiff}{$-$6.8\xspace}
+\newcommand{\pscANorthSeaDiffCI}{$-$29.3 to 15.7\xspace}
+\newcommand{\pscANwAustraliaBoth}{one\xspace}
+\newcommand{\pscANwAustraliaOne}{two\xspace}
+\newcommand{\pscAPersianGulfDiff}{$-$0.9\xspace}
+\newcommand{\pscAPersianGulfDiffCI}{$-$10.4 to 8.5\xspace}
+\newcommand{\pscARatio}{0.89\xspace}
+\newcommand{\pscARatioCI}{0.69 to 1.15\xspace}
+\newcommand{\pscASites}{five\xspace}
+\newcommand{\pscASitesResolved}{zero\xspace}
+\newcommand{\pscAYellowSeaDiff}{0.2\xspace}
+\newcommand{\pscAYellowSeaDiffCI}{$-$29.7 to 30.0\xspace}
+\newcommand{\pscBRdAtBudget}{14\xspace}
+\newcommand{\pscBRdBanks}{68\xspace}
+\newcommand{\pscBRdBanksMinusDeep}{3.4\xspace}
+\newcommand{\pscBRdBanksMinusDeepCI}{$-$20.9 to 27.7\xspace}
+\newcommand{\pscBRdCapStart}{52\xspace}
+\newcommand{\pscBRdCapStartRuns}{10\xspace}
+\newcommand{\pscBRdCommonM}{26\xspace}
+\newcommand{\pscBRdDeep}{64\xspace}
+\newcommand{\pscBRdGravel}{56\xspace}
+\newcommand{\pscBRdGravelMinusDeep}{$-$8.9\xspace}
+\newcommand{\pscBRdGravelMinusDeepCI}{$-$34.7 to 16.8\xspace}
+\newcommand{\pscBRdHighLoss}{52\xspace}
+\newcommand{\pscBRdHighlossMinusDeep}{$-$12.3\xspace}
+\newcommand{\pscBRdHighlossMinusDeepAndBanks}{$-$14.0\xspace}
+\newcommand{\pscBRdHighlossMinusDeepAndBanksCI}{$-$29.9 to 1.8\xspace}
+\newcommand{\pscBRdHighlossMinusDeepCI}{$-$37.8 to 13.1\xspace}
+\newcommand{\pscBRdPromotedStart}{62\xspace}
+\newcommand{\pscBRdRefStageThree}{71\xspace}
+\newcommand{\pscBRdRefStageThreeD}{19\xspace}
+\newcommand{\pscBRdRefStageThreeDDiff}{38.7\xspace}
+\newcommand{\pscBRdRefStageThreeDDiffCI}{35.2 to 42.3\xspace}
+\newcommand{\pscBRdRefStageThreeDSitesAbove}{eight\xspace}
+\newcommand{\pscBRdRefStageThreeDSitesBelow}{zero\xspace}
+\newcommand{\pscBRdRefStageThreeDiff}{$-$12.6\xspace}
+\newcommand{\pscBRdRefStageThreeDiffCI}{$-$16.7 to $-$8.5\xspace}
+\newcommand{\pscBRdRefStageThreeFromTwoD}{32\xspace}
+\newcommand{\pscBRdRefStageThreeFromTwoDDiff}{26.1\xspace}
+\newcommand{\pscBRdRefStageThreeFromTwoDDiffCI}{18.3 to 33.8\xspace}
+\newcommand{\pscBRdRefStageThreeFromTwoDSitesAbove}{six\xspace}
+\newcommand{\pscBRdRefStageThreeFromTwoDSitesBelow}{zero\xspace}
+\newcommand{\pscBRdRefStageThreeNoStageZero}{71\xspace}
+\newcommand{\pscBRdRefStageThreeNoStageZeroDiff}{$-$12.9\xspace}
+\newcommand{\pscBRdRefStageThreeNoStageZeroDiffCI}{$-$20.8 to $-$5.1\xspace}
+\newcommand{\pscBRdRefStageThreeNoStageZeroSitesAbove}{zero\xspace}
+\newcommand{\pscBRdRefStageThreeNoStageZeroSitesBelow}{three\xspace}
+\newcommand{\pscBRdRefStageThreeSitesAbove}{zero\xspace}
+\newcommand{\pscBRdRefStageThreeSitesBelow}{one\xspace}
+\newcommand{\pscBRdRunRange}{41 to 76\xspace}
+\newcommand{\pscBRdRuns}{24\xspace}
+\newcommand{\pscBRdSiteRange}{49 to 68\xspace}
+\newcommand{\pscBRiAtBudget}{24\xspace}
+\newcommand{\pscBRiBanks}{73\xspace}
+\newcommand{\pscBRiBanksMinusDeep}{2.4\xspace}
+\newcommand{\pscBRiBanksMinusDeepCI}{$-$8.5 to 13.3\xspace}
+\newcommand{\pscBRiCapStart}{53\xspace}
+\newcommand{\pscBRiCapStartRuns}{10\xspace}
+\newcommand{\pscBRiCommonM}{200\xspace}
+\newcommand{\pscBRiDeep}{71\xspace}
+\newcommand{\pscBRiGravel}{77\xspace}
+\newcommand{\pscBRiGravelMinusDeep}{6.4\xspace}
+\newcommand{\pscBRiGravelMinusDeepCI}{$-$5.1 to 17.9\xspace}
+\newcommand{\pscBRiHighLoss}{52\xspace}
+\newcommand{\pscBRiHighlossMinusDeep}{$-$18.8\xspace}
+\newcommand{\pscBRiHighlossMinusDeepAndBanks}{$-$20.0\xspace}
+\newcommand{\pscBRiHighlossMinusDeepAndBanksCI}{$-$23.9 to $-$16.1\xspace}
+\newcommand{\pscBRiHighlossMinusDeepCI}{$-$28.1 to $-$9.5\xspace}
+\newcommand{\pscBRiPromotedStart}{75\xspace}
+\newcommand{\pscBRiRefStageFourB}{72\xspace}
+\newcommand{\pscBRiRefStageFourBDiff}{$-$6.9\xspace}
+\newcommand{\pscBRiRefStageFourBDiffCI}{$-$10.9 to $-$2.8\xspace}
+\newcommand{\pscBRiRefStageFourBSitesAbove}{one\xspace}
+\newcommand{\pscBRiRefStageFourBSitesBelow}{four\xspace}
+\newcommand{\pscBRiRefStageTwo}{67\xspace}
+\newcommand{\pscBRiRefStageTwoD}{23\xspace}
+\newcommand{\pscBRiRefStageTwoDDiff}{42.3\xspace}
+\newcommand{\pscBRiRefStageTwoDDiffCI}{30.1 to 54.5\xspace}
+\newcommand{\pscBRiRefStageTwoDSitesAbove}{seven\xspace}
+\newcommand{\pscBRiRefStageTwoDSitesBelow}{zero\xspace}
+\newcommand{\pscBRiRefStageTwoDiff}{$-$1.1\xspace}
+\newcommand{\pscBRiRefStageTwoDiffCI}{$-$21.5 to 19.3\xspace}
+\newcommand{\pscBRiRefStageTwoSitesAbove}{zero\xspace}
+\newcommand{\pscBRiRefStageTwoSitesBelow}{one\xspace}
+\newcommand{\pscBRiRunRange}{40 to 82\xspace}
+\newcommand{\pscBRiRuns}{24\xspace}
+\newcommand{\pscBRiSiteRange}{46 to 80\xspace}
+\newcommand{\pscBStartSites}{eight\xspace}
+\newcommand{\pscDirDeepCommonM}{30\xspace}
+\newcommand{\pscDirDeepDiff}{$-$4.4\xspace}
+\newcommand{\pscDirDeepDiffCI}{$-$17.5 to 8.6\xspace}
+\newcommand{\pscDirDeepDiffSeedRange}{$-$9.5 to 1.0\xspace}
+\newcommand{\pscDirDeepDiffStepRange}{$-$17.9 to $-$4.4\xspace}
+\newcommand{\pscDirDeepIndianOceanDiff}{$-$2.8\xspace}
+\newcommand{\pscDirDeepIndianOceanDiffCI}{$-$11.6 to 6.1\xspace}
+\newcommand{\pscDirDeepLevel}{66\xspace}
+\newcommand{\pscDirDeepLevelRange}{53 to 73\xspace}
+\newcommand{\pscDirDeepNePacificDiff}{$-$6.1\xspace}
+\newcommand{\pscDirDeepNePacificDiffCI}{$-$26.2 to 14.0\xspace}
+\newcommand{\pscDirDeepRefLevel}{70\xspace}
+\newcommand{\pscDirDeepRefLevelRange}{68 to 72\xspace}
+\newcommand{\pscDirDeepRuns}{six\xspace}
+\newcommand{\pscDirDeepStageTwoHours}{64 to 67\xspace}
+\newcommand{\pscDirDeepStageTwoHoursMean}{65\xspace}
+\newcommand{\pscDirDeepStageTwoStepsM}{250\xspace}
+\newcommand{\pscDirDeepStepsBelow}{six\xspace}
+\newcommand{\pscDirDeepStepsResolved}{four\xspace}
+\newcommand{\pscDirDeepStepsTested}{six\xspace}
+\newcommand{\pscDirDeepStepsTestedM}{5 to 30\xspace}
+\newcommand{\pscOneAllAtThresholdHomogeneous}{17\xspace}
+\newcommand{\pscOneAllAtThresholdSiteDepth}{17\xspace}
+\newcommand{\pscOneAllRunsPerStart}{27\xspace}
+\newcommand{\pscOneAtlHomogeneousAtThreshold}{3\xspace}
+\newcommand{\pscOneAtlHomogeneousHours}{2.4 to 3.1\xspace}
+\newcommand{\pscOneAtlHomogeneousRuns}{3\xspace}
+\newcommand{\pscOneAtlSiteDepthAtThreshold}{3\xspace}
+\newcommand{\pscOneAtlSiteDepthHours}{3.3 to 4.0\xspace}
+\newcommand{\pscOneAtlSiteDepthRuns}{3\xspace}
+\newcommand{\pscOneBanksHomogeneousAtThreshold}{3\xspace}
+\newcommand{\pscOneBanksHomogeneousHours}{1.8 to 2.3\xspace}
+\newcommand{\pscOneBanksHomogeneousRuns}{3\xspace}
+\newcommand{\pscOneBanksHours}{1.8 to 2.8\xspace}
+\newcommand{\pscOneBanksSiteDepthAtThreshold}{3\xspace}
+\newcommand{\pscOneBanksSiteDepthHours}{2.4 to 2.8\xspace}
+\newcommand{\pscOneBanksSiteDepthRuns}{3\xspace}
+\newcommand{\pscOneCelticHomogeneousAtThreshold}{3\xspace}
+\newcommand{\pscOneCelticHomogeneousHours}{9.8 to 11.2\xspace}
+\newcommand{\pscOneCelticHomogeneousRuns}{3\xspace}
+\newcommand{\pscOneCelticSiteDepthAtThreshold}{3\xspace}
+\newcommand{\pscOneCelticSiteDepthHours}{7.3 to 12.4\xspace}
+\newcommand{\pscOneCelticSiteDepthRuns}{3\xspace}
+\newcommand{\pscOneDeepHours}{1.6 to 4.4\xspace}
+\newcommand{\pscOneGravelCapHours}{17 to 20\xspace}
+\newcommand{\pscOneGravelHours}{6.2 to 15.1\xspace}
+\newcommand{\pscOneHighLossCapHours}{17 to 20\xspace}
+\newcommand{\pscOneIndianHomogeneousAtThreshold}{3\xspace}
+\newcommand{\pscOneIndianHomogeneousHours}{1.6 to 2.5\xspace}
+\newcommand{\pscOneIndianHomogeneousRuns}{3\xspace}
+\newcommand{\pscOneIndianSiteDepthAtThreshold}{3\xspace}
+\newcommand{\pscOneIndianSiteDepthHours}{2.3 to 3.2\xspace}
+\newcommand{\pscOneIndianSiteDepthRuns}{3\xspace}
+\newcommand{\pscOneNePacificHomogeneousAtThreshold}{3\xspace}
+\newcommand{\pscOneNePacificHomogeneousHours}{2.0 to 3.3\xspace}
+\newcommand{\pscOneNePacificHomogeneousRuns}{3\xspace}
+\newcommand{\pscOneNePacificSiteDepthAtThreshold}{3\xspace}
+\newcommand{\pscOneNePacificSiteDepthHours}{3.8 to 4.4\xspace}
+\newcommand{\pscOneNePacificSiteDepthRuns}{3\xspace}
+\newcommand{\pscOneNorthSeaHomogeneousAtThreshold}{0\xspace}
+\newcommand{\pscOneNorthSeaHomogeneousCapSuccess}{65 to 70\xspace}
+\newcommand{\pscOneNorthSeaHomogeneousRuns}{3\xspace}
+\newcommand{\pscOneNorthSeaSiteDepthAtThreshold}{0\xspace}
+\newcommand{\pscOneNorthSeaSiteDepthCapSuccess}{56 to 68\xspace}
+\newcommand{\pscOneNorthSeaSiteDepthRuns}{3\xspace}
+\newcommand{\pscOneNwAustraliaHomogeneousAtThreshold}{2\xspace}
+\newcommand{\pscOneNwAustraliaHomogeneousCapSuccess}{51\xspace}
+\newcommand{\pscOneNwAustraliaHomogeneousHours}{6.6 to 15.1\xspace}
+\newcommand{\pscOneNwAustraliaHomogeneousRuns}{3\xspace}
+\newcommand{\pscOneNwAustraliaSiteDepthAtThreshold}{2\xspace}
+\newcommand{\pscOneNwAustraliaSiteDepthCapSuccess}{53\xspace}
+\newcommand{\pscOneNwAustraliaSiteDepthHours}{6.2 to 13.0\xspace}
+\newcommand{\pscOneNwAustraliaSiteDepthRuns}{3\xspace}
+\newcommand{\pscOnePersianGulfHomogeneousAtThreshold}{0\xspace}
+\newcommand{\pscOnePersianGulfHomogeneousCapSuccess}{62 to 64\xspace}
+\newcommand{\pscOnePersianGulfHomogeneousRuns}{3\xspace}
+\newcommand{\pscOnePersianGulfSiteDepthAtThreshold}{0\xspace}
+\newcommand{\pscOnePersianGulfSiteDepthCapSuccess}{57 to 66\xspace}
+\newcommand{\pscOnePersianGulfSiteDepthRuns}{3\xspace}
+\newcommand{\pscOneYellowSeaHomogeneousAtThreshold}{0\xspace}
+\newcommand{\pscOneYellowSeaHomogeneousCapSuccess}{44 to 61\xspace}
+\newcommand{\pscOneYellowSeaHomogeneousRuns}{3\xspace}
+\newcommand{\pscOneYellowSeaSiteDepthAtThreshold}{0\xspace}
+\newcommand{\pscOneYellowSeaSiteDepthCapSuccess}{44 to 60\xspace}
+\newcommand{\pscOneYellowSeaSiteDepthRuns}{3\xspace}
+\newcommand{\pscThreeAtBudget}{17\xspace}
+\newcommand{\pscThreeAtThreshold}{17\xspace}
+\newcommand{\pscThreeAtlAtBudget}{1\xspace}
+\newcommand{\pscThreeAtlAtThreshold}{3\xspace}
+\newcommand{\pscThreeAtlStepsM}{20 to 30\xspace}
+\newcommand{\pscThreeBanksAtBudget}{0\xspace}
+\newcommand{\pscThreeBanksAtThreshold}{3\xspace}
+\newcommand{\pscThreeBanksRuns}{3\xspace}
+\newcommand{\pscThreeBanksStepsM}{20 to 24\xspace}
+\newcommand{\pscThreeCelticAtBudget}{3\xspace}
+\newcommand{\pscThreeCelticAtThreshold}{3\xspace}
+\newcommand{\pscThreeCelticStepsM}{30\xspace}
+\newcommand{\pscThreeDeepAtThreshold}{9\xspace}
+\newcommand{\pscThreeDeepRuns}{9\xspace}
+\newcommand{\pscThreeGravelAtThreshold}{5\xspace}
+\newcommand{\pscThreeGravelRuns}{6\xspace}
+\newcommand{\pscThreeHighLossAtThreshold}{0\xspace}
+\newcommand{\pscThreeHighLossRuns}{9\xspace}
+\newcommand{\pscThreeIndianAtBudget}{0\xspace}
+\newcommand{\pscThreeIndianAtThreshold}{3\xspace}
+\newcommand{\pscThreeIndianStepsM}{20 to 28\xspace}
+\newcommand{\pscThreeNePacificAtBudget}{1\xspace}
+\newcommand{\pscThreeNePacificAtThreshold}{3\xspace}
+\newcommand{\pscThreeNePacificStepsM}{20 to 30\xspace}
+\newcommand{\pscThreeNorthSeaAtBudget}{3\xspace}
+\newcommand{\pscThreeNorthSeaAtThreshold}{0\xspace}
+\newcommand{\pscThreeNorthSeaStepsM}{30\xspace}
+\newcommand{\pscThreeNwAustraliaAtBudget}{3\xspace}
+\newcommand{\pscThreeNwAustraliaAtThreshold}{2\xspace}
+\newcommand{\pscThreeNwAustraliaStepsM}{30\xspace}
+\newcommand{\pscThreePersianGulfAtBudget}{3\xspace}
+\newcommand{\pscThreePersianGulfAtThreshold}{0\xspace}
+\newcommand{\pscThreePersianGulfStepsM}{30\xspace}
+\newcommand{\pscThreeRuns}{27\xspace}
+\newcommand{\pscThreeYellowSeaAtBudget}{3\xspace}
+\newcommand{\pscThreeYellowSeaAtThreshold}{0\xspace}
+\newcommand{\pscThreeYellowSeaStepsM}{30\xspace}
+\newif\ifpscAAnySiteResolved\pscAAnySiteResolvedfalse
+\newif\ifpscAStepsResolved\pscAStepsResolvedfalse
+\newif\ifpscASuccessResolved\pscASuccessResolvedfalse
+\newif\ifpscBRdBanksMinusDeepResolved\pscBRdBanksMinusDeepResolvedfalse
+\newif\ifpscBRdGravelMinusDeepResolved\pscBRdGravelMinusDeepResolvedfalse
+\newif\ifpscBRdHighlossMinusDeepAndBanksResolved\pscBRdHighlossMinusDeepAndBanksResolvedfalse
+\newif\ifpscBRdHighlossMinusDeepResolved\pscBRdHighlossMinusDeepResolvedfalse
+\newif\ifpscBRdRefStageThreeDResolved\pscBRdRefStageThreeDResolvedtrue
+\newif\ifpscBRdRefStageThreeFromTwoDResolved\pscBRdRefStageThreeFromTwoDResolvedtrue
+\newif\ifpscBRdRefStageThreeNoStageZeroResolved\pscBRdRefStageThreeNoStageZeroResolvedtrue
+\newif\ifpscBRdRefStageThreeResolved\pscBRdRefStageThreeResolvedtrue
+\newif\ifpscBRiBanksMinusDeepResolved\pscBRiBanksMinusDeepResolvedfalse
+\newif\ifpscBRiGravelMinusDeepResolved\pscBRiGravelMinusDeepResolvedfalse
+\newif\ifpscBRiHighlossMinusDeepAndBanksResolved\pscBRiHighlossMinusDeepAndBanksResolvedtrue
+\newif\ifpscBRiHighlossMinusDeepResolved\pscBRiHighlossMinusDeepResolvedtrue
+\newif\ifpscBRiRefStageFourBResolved\pscBRiRefStageFourBResolvedtrue
+\newif\ifpscBRiRefStageTwoDResolved\pscBRiRefStageTwoDResolvedtrue
+\newif\ifpscBRiRefStageTwoResolved\pscBRiRefStageTwoResolvedfalse
+\newif\ifpscDirDeepAvailable\pscDirDeepAvailabletrue
+\newif\ifpscDirDeepIndianOceanResolved\pscDirDeepIndianOceanResolvedfalse
+\newif\ifpscDirDeepNePacificResolved\pscDirDeepNePacificResolvedfalse
+\newif\ifpscDirDeepResolved\pscDirDeepResolvedfalse

@@ -1,0 +1,112 @@
+{
+    "_description": "ARM E4 - full-budget PER-STEP PE training IN THE REAL ATL3 ENVIRONMENT (E. Clark, 2026-07-25: 'train in an actual environment ... the ATL3 region of the Atlantic using full PE'). Replaces the idealised-Munk per-step arm (E3, cancelled at ~8k steps) as Paper A's highest-fidelity demonstration: real GEBCO bathymetry and real per-episode CMEMS profiles at full natural variability (mismatch_scale 1.0, the S7b-endpoint wiring smoke-tested 2026-07-06 at 0.9 steps/s single-env), with the parabolic equation re-solved every environment step. Eval protocol thinned for per-step cost (25 episodes every 2M steps, ~10 evals total); the dashboard rollout curve carries the fine-grained signal.",
+    "algorithm": "PPO",
+    "policy": "MlpPolicy",
+    "total_timesteps": 10000000,
+    "n_envs": 8,
+    "seed": 42,
+    "device": "auto",
+    "hyperparams": {
+        "learning_rate": 0.000329,
+        "ppo_n_steps": 4096,
+        "batch_size": 256,
+        "ppo_n_epochs": 5,
+        "gamma": 0.95,
+        "gae_lambda": 0.95,
+        "clip_range": 0.2,
+        "ent_coef": 0.00184,
+        "vf_coef": 0.5,
+        "max_grad_norm": 0.5,
+        "net_arch": [
+            256,
+            256
+        ]
+    },
+    "eval": {
+        "eval_freq": 2000000,
+        "n_eval_episodes": 25,
+        "deterministic": true,
+        "gif_freq": 0
+    },
+    "checkpoint": {
+        "save_freq": 250000,
+        "save_dir": "checkpoints/paper_b/"
+    },
+    "wandb": {
+        "enabled": true,
+        "project": "marlin-paper-b-v31",
+        "entity": null,
+        "run_name": null,
+        "tags": [
+            "paper-b",
+            "paper-a",
+            "v31",
+            "mintime",
+            "atl3-perstep-full"
+        ]
+    },
+    "curriculum": {
+        "enabled": true,
+        "stop_on_failure": false,
+        "target_stage": null,
+        "consolidate_to_total": null,
+        "stages": [
+            {
+                "name": "atl3_perstep_full",
+                "_description": "Direct per-step-PE training on the real ATL3 patch to the full 10M budget; promotion recorded (lcb95 at 25 episodes) but never stops training.",
+                "env_overrides": {
+                    "propagation": {
+                        "model": "pyram",
+                        "mode": "full"
+                    },
+                    "source": {
+                        "frequency_hz": 15.0,
+                        "position_m": "random"
+                    },
+                    "platform": {
+                        "position_m": "random"
+                    },
+                    "ocean": {
+                        "type": "mismatch",
+                        "region": {
+                            "lat_min": -0.2,
+                            "lat_max": 0.2,
+                            "lon_min": -10.2,
+                            "lon_max": -9.8
+                        },
+                        "time": {
+                            "year": 2025,
+                            "month": 6,
+                            "day": 15
+                        },
+                        "gebco_path": "experiments/paper_b/cache/gebco_atl3_subset.nc",
+                        "ssp_mismatch": {
+                            "enabled": true,
+                            "sigma_target": null,
+                            "n_profiles": 250,
+                            "profile_cache": "experiments/paper_b/cache/atl3_train_tb.npz",
+                            "mismatch_scale": 1.0
+                        },
+                        "resolution": {
+                            "horizontal_m": 1000.0
+                        }
+                    }
+                },
+                "timesteps": 10000000,
+                "success_threshold": 0.6,
+                "min_reward": 200,
+                "min_timesteps": 1000000,
+                "eval_freq": 2000000,
+                "n_eval_episodes": 25,
+                "promotion_rule": "lcb95",
+                "early_stop": false,
+                "optuna_trials": 0
+            }
+        ]
+    },
+    "seeds": [
+        42
+    ],
+    "_checkpoint_note": "save_freq 250k (~8 h at the measured 8.8 steps/s) replaces the 5M cadence inherited from the cached-PE arm, which at per-step speed meant six days between checkpoints - one crash would have lost everything. 2026-07-24.",
+    "_budget_note": "Budget cut 50M -> 10M (E. Clark, 2026-07-24): measured per-step throughput is 8.8 steps/s on the 3900 m mintime domain (not the ~42 estimated from the shallow smoke test), so 50M was ~66 days. 10M is ~13 days and still demonstrates learnability at reference physics."
+}

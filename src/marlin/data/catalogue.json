@@ -1,0 +1,3064 @@
+[
+  {
+    "id": "gebco_2026",
+    "name": "GEBCO_2026 Grid",
+    "provider": "GEBCO (IHO/IOC), hosted by BODC and CEDA",
+    "category": "bathymetry",
+    "variables": [
+      "elevation",
+      "type identifier (source of each cell)"
+    ],
+    "coverage": "global",
+    "resolution": "15 arc-second",
+    "time_span": "2026 release (static)",
+    "access": [
+      {
+        "protocol": "http_download",
+        "url": "https://dap.ceda.ac.uk/bodc/gebco/global/gebco_2026/"
+      },
+      {
+        "protocol": "http_download",
+        "url": "https://download.gebco.net/"
+      },
+      {
+        "protocol": "opendap",
+        "url": "https://data.ceda.ac.uk/bodc/gebco/global/gebco_2026"
+      },
+      {
+        "protocol": "wms_wcs",
+        "url": "https://wms.gebco.net/mapserv?request=GetCapabilities&service=WMS"
+      }
+    ],
+    "python_client": null,
+    "formats": [
+      "NetCDF",
+      "GeoTIFF",
+      "Esri ASCII raster"
+    ],
+    "licence": "Public domain (GEBCO terms of use and disclaimer apply)",
+    "licence_url": "https://www.gebco.net/data-products/gridded-bathymetry/terms-of-use",
+    "requires_account": false,
+    "citation": "GEBCO Bathymetric Compilation Group 2026, The GEBCO_2026 Grid, doi:10.5285/4f68d5c7-45eb-f999-e063-7086abc036fa",
+    "homepage": "https://www.gebco.net/data-products/gridded-bathymetry-data",
+    "notes": "Default global seabed depth for propagation and navigation. Most deep-ocean cells are predicted from satellite gravity, not measured; check the type identifier grid.",
+    "verified": "2026-12-11"
+  },
+  {
+    "id": "srtm15_plus",
+    "name": "SRTM15+ global bathymetry and topography",
+    "provider": "Scripps Institution of Oceanography (UCSD)",
+    "category": "bathymetry",
+    "variables": [
+      "elevation",
+      "source identifier"
+    ],
+    "coverage": "global",
+    "resolution": "15 arc-second",
+    "time_span": "V2.x (static; version on the page is not stated clearly)",
+    "access": [
+      {
+        "protocol": "http_download",
+        "url": "https://topex.ucsd.edu/pub/srtm15_plus/"
+      }
+    ],
+    "python_client": null,
+    "formats": [
+      "ASCII XYZ",
+      "KMZ"
+    ],
+    "licence": null,
+    "licence_url": null,
+    "requires_account": false,
+    "citation": "Tozer et al. 2019, Global bathymetry and topography at 15 arc seconds: SRTM15+, Earth and Space Science",
+    "homepage": "https://topex.ucsd.edu/WWW_html/srtm15_plus.html",
+    "notes": "Basis of the GEBCO grid; useful as an independent copy. The page states no licence, so the licence is null; grid file formats in the download directory were not confirmed.",
+    "verified": "2026-12-11"
+  },
+  {
+    "id": "etopo_2022",
+    "name": "ETOPO 2022 Global Relief Model",
+    "provider": "NOAA NCEI",
+    "category": "bathymetry",
+    "variables": [
+      "bedrock elevation",
+      "ice surface elevation",
+      "geoid height",
+      "source identifier"
+    ],
+    "coverage": "global",
+    "resolution": "15, 30 and 60 arc-second",
+    "time_span": "2022 release (static)",
+    "access": [
+      {
+        "protocol": "http_download",
+        "url": "https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/15s/"
+      },
+      {
+        "protocol": "opendap",
+        "url": "https://www.ngdc.noaa.gov/thredds/catalog/global/ETOPO2022/catalog.html"
+      },
+      {
+        "protocol": "http_download",
+        "url": "https://www.ncei.noaa.gov/maps/grid-extract/"
+      }
+    ],
+    "python_client": null,
+    "formats": [
+      "GeoTIFF",
+      "NetCDF"
+    ],
+    "licence": null,
+    "licence_url": null,
+    "requires_account": false,
+    "citation": "NOAA NCEI 2022, ETOPO 2022 15 Arc-Second Global Relief Model, doi:10.25921/fd45-gt74",
+    "homepage": "https://www.ncei.noaa.gov/products/etopo-global-relief-model",
+    "notes": "Global depth with a matching geoid grid. No licence is stated on the product page (US Government work). NCEI is moving to the cloud and some links fail at times.",
+    "verified": "2026-12-11"
+  },
+  {
+    "id": "emodnet_bathymetry_dtm_2024",
+    "name": "EMODnet Digital Bathymetry (DTM 2024)",
+    "provider": "EMODnet Bathymetry Consortium",
+    "category": "bathymetry",
+    "variables": [
+      "depth (LAT and MSL references)",
+      "source reference"
+    ],
+    "coverage": "European seas (36W,15N to 43E,90N) and Caribbean",
+    "resolution": "1/16 arc-minute (about 115 m)",
+    "time_span": "2024 release (static)",
+    "access": [
+      {
+        "protocol": "wms_wcs",
+        "url": "https://ows.emodnet-bathymetry.eu/wms?service=WMS&request=GetCapabilities"
+      },
+      {
+        "protocol": "wms_wcs",
+        "url": "https://ows.emodnet-bathymetry.eu/wcs?service=WCS&request=GetCapabilities"
+      },
+      {
+        "protocol": "http_download",
+        "url": "https://emodnet.ec.europa.eu/geonetwork/srv/eng/catalog.search#/search"
+      }
+    ],
+    "python_client": null,
+    "formats": [
+      "NetCDF",
+      "GeoTIFF",
+      "Esri ASCII",
+      "XYZ",
+      "CSV"
+    ],
+    "licence": "CC BY 4.0 for EMODnet-created products unless the record says otherwise",
+    "licence_url": "https://emodnet.ec.europa.eu/en/terms-use-emodnet-online-services-data-and-data-products",
+    "requires_account": false,
+    "citation": "EMODnet Digital Bathymetry (DTM 2024), EMODnet Bathymetry Consortium, doi:10.12770/cf51df64-56f9-4a99-b1aa-36b8d7b743a1",
+    "homepage": "https://emodnet.ec.europa.eu/en/bathymetry",
+    "notes": "Best open shelf bathymetry for European waters, about four times finer than GEBCO. Underlying survey data sets can carry their own restrictions.",
+    "verified": "2026-12-11"
+  },
+  {
+    "id": "ncei_bathymetry_multibeam",
+    "name": "NCEI multibeam bathymetry and IHO Data Centre for Digital Bathymetry",
+    "provider": "NOAA NCEI / IHO DCDB",
+    "category": "bathymetry",
+    "variables": [
+      "multibeam soundings",
+      "single-beam tracklines",
+      "survey grids"
+    ],
+    "coverage": "global, ship tracks only",
+    "resolution": "survey dependent (tens of metres)",
+    "time_span": "1939 to present",
+    "access": [
+      {
+        "protocol": "http_download",
+        "url": "https://www.ncei.noaa.gov/maps/bathymetry/"
+      },
+      {
+        "protocol": "http_download",
+        "url": "https://www.ncei.noaa.gov/maps/iho_dcdb/"
+      },
+      {
+        "protocol": "http_download",
+        "url": "https://www.ncei.noaa.gov/maps/autogrid/"
+      },
+      {
+        "protocol": "s3",
+        "url": "https://registry.opendata.aws/noaa-dcdb-bathymetry-pds/"
+      }
+    ],
+    "python_client": null,
+    "formats": null,
+    "licence": "No licence named; NOAA states the data are free to the public with no restrictions",
+    "licence_url": null,
+    "requires_account": false,
+    "citation": null,
+    "homepage": "https://www.ncei.noaa.gov/products/seafloor-mapping",
+    "notes": "Measured depth where a ship has surveyed; use it to build high-resolution local grids. Coverage is sparse and files need processing; the page gives no citation format. The AWS registry entry exists but its contents were not inspected.",
+    "verified": "2026-12-11"
+  },
+  {
+    "id": "ncei_cudem",
+    "name": "Continuously Updated Digital Elevation Model (CUDEM) and coastal DEMs",
+    "provider": "NOAA NCEI",
+    "category": "bathymetry",
+    "variables": [
+      "bathymetry and topography"
+    ],
+    "coverage": "US coasts, Hawaii and US territories",
+    "resolution": "1/9 and 1/3 arc-second",
+    "time_span": "updated continuously",
+    "access": [
+      {
+        "protocol": "opendap",
+        "url": "https://www.ngdc.noaa.gov/thredds/demCatalog.html"
+      },
+      {
+        "protocol": "http_download",
+        "url": "https://www.ncei.noaa.gov/maps/bathymetry/"
+      }
+    ],
+    "python_client": null,
+    "formats": null,
+    "licence": null,
+    "licence_url": null,
+    "requires_account": false,
+    "citation": "Amante et al. 2023, Continuously Updated Digital Elevation Models (CUDEMs), doi:10.3390/rs15061702",
+    "homepage": "https://www.ncei.noaa.gov/products/coastal-elevation-models",
+    "notes": "Very fine coastal depth for harbour and littoral scenarios in US waters. No licence is stated on the page; some NCEI portals were unavailable during the cloud migration.",
+    "verified": "2026-12-11"
+  },
+  {
+    "id": "gmrt",
+    "name": "Global Multi-Resolution Topography (GMRT) Synthesis",
+    "provider": "Lamont-Doherty Earth Observatory / IEDA",
+    "category": "bathymetry",
+    "variables": [
+      "elevation"
+    ],
+    "coverage": "global, high resolution along ship tracks",
+    "resolution": null,
+    "time_span": "updated in releases",
+    "access": [
+      {
+        "protocol": "api",
+        "url": "https://www.gmrt.org/services/index.php"
+      },
+      {
+        "protocol": "http_download",
+        "url": "https://www.gmrt.org/GMRTMapTool"
+      }
+    ],
+    "python_client": null,
+    "formats": null,
+    "licence": "CC BY 4.0",
+    "licence_url": "https://www.gmrt.org/about/terms_of_use.php",
+    "requires_account": false,
+    "citation": "Ryan et al. 2009, doi:10.1029/2008GC002332; data doi:10.1594/IEDA.100001",
+    "homepage": "https://www.gmrt.org/",
+    "notes": "Grid server that returns a cut-out at the best available resolution for a box. Resolution varies inside one request; grid spacing and output formats were not on the page read.",
+    "verified": "2026-12-11"
+  },
+  {
+    "id": "ibcao_v5_2",
+    "name": "International Bathymetric Chart of the Arctic Ocean (IBCAO) V5.2",
+    "provider": "GEBCO regional mapping project",
+    "category": "bathymetry",
+    "variables": [
+      "depth"
+    ],
+    "coverage": "Arctic Ocean",
+    "resolution": "100 m, 200 m and 400 m (polar stereographic, EPSG:3996)",
+    "time_span": "June 2026 release (static)",
+    "access": [
+      {
+        "protocol": "http_download",
+        "url": "https://dap.ceda.ac.uk/bodc/gebco/ibcao/ibcao_v5.2/"
+      }
+    ],
+    "python_client": null,
+    "formats": [
+      "GeoTIFF"
+    ],
+    "licence": null,
+    "licence_url": null,
+    "requires_account": false,
+    "citation": "Jakobsson et al. 2024, IBCAO Version 5.0, Sci Data 11, 1420, doi:10.1038/s41597-024-04278-w",
+    "homepage": "https://www.gebco.net/data-products/gridded-bathymetry-data/arctic-ocean",
+    "notes": "Arctic depth for under-ice scenarios. The page names no licence, only a not-for-navigation disclaimer; the cited paper is for V5.0.",
+    "verified": "2026-12-11"
+  },
+  {
+    "id": "cmems_glorys12",
+    "name": "Global Ocean Physics Reanalysis (GLORYS12V1)",
+    "provider": "Copernicus Marine Service (Mercator Ocean)",
+    "category": "sound_speed_hydrography",
+    "variables": [
+      "potential temperature",
+      "salinity",
+      "eastward and northward velocity",
+      "sea surface height",
+      "mixed layer depth",
+      "sea ice concentration and thickness"
+    ],
+    "coverage": "global",
+    "resolution": "1/12 degree, 50 levels; daily and monthly",
+    "time_span": "1993-01-01 to 2026-10-27",
+    "access": [
+      {
+        "protocol": "python_client",
+        "url": "https://pypi.org/project/copernicusmarine/"
+      },
+      {
+        "protocol": "stac",
+        "url": "https://stac.marine.copernicus.eu/metadata/catalog.stac.json"
+      },
+      {
+        "protocol": "http_download",
+        "url": "https://data.marine.copernicus.eu/product/GLOBAL_MULTIYEAR_PHY_001_030/description"
+      }
+    ],
+    "python_client": "copernicusmarine",
+    "formats": [
+      "NetCDF-4",
+      "Zarr"
+    ],
+    "licence": "Copernicus Marine Service licence (free of charge, any purpose, attribution required)",
+    "licence_url": "https://marine.copernicus.eu/user-corner/service-commitments-and-licence",
+    "requires_account": true,
+    "citation": "\"Generated using E.U. Copernicus Marine Service Information\" plus the product DOI doi:10.48670/moi-00021",
+    "homepage": "https://data.marine.copernicus.eu/product/GLOBAL_MULTIYEAR_PHY_001_030/description",
+    "notes": "Main source of temperature and salinity fields for sound speed, with 30 years of days to sample from. Free account needed; credit line is mandatory when redistributing.",
+    "verified": "2026-12-11"
+  },
+  {
+    "id": "hycom_gofs31",
+    "name": "HYCOM GOFS 3.1 global analysis and reanalysis",
+    "provider": "HYCOM Consortium / US Naval Research Laboratory / COAPS",
+    "category": "sound_speed_hydrography",
+    "variables": [
+      "temperature",
+      "salinity",
+      "eastward and northward velocity",
+      "surface elevation",
+      "sea ice"
+    ],
+    "coverage": "global (80S to 90N)",
+    "resolution": "0.08 degree longitude by 0.04 degree latitude, 41 layers; 3-hourly",
+    "time_span": "analysis 2014-07-01 to 2024-09-04; reanalysis 1994-01-01 to 2015-12-31",
+    "access": [
+      {
+        "protocol": "opendap",
+        "url": "https://tds.hycom.org/thredds/catalog.html"
+      },
+      {
+        "protocol": "http_download",
+        "url": "https://data.hycom.org/datasets/"
+      }
+    ],
+    "python_client": null,
+    "formats": [
+      "NetCDF",
+      "HYCOM native binary"
+    ],
+    "licence": "No licence named; marked DoD Distribution A, approved for public release, provided as is",
+    "licence_url": null,
+    "requires_account": false,
+    "citation": "No required wording on the page; system references are Cummings 2005 and Cummings and Smedstad 2013",
+    "homepage": "https://www.hycom.org/dataserver",
+    "notes": "Independent 1/12 degree model for sound speed and currents, with no login. The GOFS 3.1 analysis ended on 4 September 2024; use ESPC-D-V02 for later dates.",
+    "verified": "2026-12-11"
+  },
+  {
+    "id": "woa23",
+    "name": "World Ocean Atlas 2023",
+    "provider": "NOAA NCEI",
+    "category": "sound_speed_hydrography",
+    "variables": [
+      "temperature",
+      "salinity",
+      "dissolved oxygen",
+      "nutrients"
+    ],
+    "coverage": "global",
+    "resolution": "1 degree and 1/4 degree; monthly, seasonal and annual climatology",
+    "time_span": "climatology 1955 to 2017 (six decades); 1991 to 2020 normals",
+    "access": [
+      {
+        "protocol": "http_download",
+        "url": "https://www.ncei.noaa.gov/access/world-ocean-atlas-2023/"
+      },
+      {
+        "protocol": "http_download",
+        "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/"
+      }
+    ],
+    "python_client": null,
+    "formats": [
+      "NetCDF",
+      "CSV"
+    ],
+    "licence": "No licence named; NOAA states WOD and WOA are available for public use without restriction",
+    "licence_url": null,
+    "requires_account": false,
+    "citation": "Reagan et al. 2024, World Ocean Atlas 2023, NCEI Accession 0270533 (volume DOIs on the product page)",
+    "homepage": "https://www.ncei.noaa.gov/products/world-ocean-atlas",
+    "notes": "Standard climatological sound speed profiles; small files and no account. It is a smoothed mean, so it has no eddies or fronts.",
+    "verified": "2026-12-11"
+  },
+  {
+    "id": "en4",
+    "name": "EN.4.2.2 profiles and objective analyses",
+    "provider": "Met Office Hadley Centre",
+    "category": "sound_speed_hydrography",
+    "variables": [
+      "temperature profiles",
+      "salinity profiles",
+      "monthly gridded analyses with uncertainty"
+    ],
+    "coverage": "global",
+    "resolution": "monthly files (grid spacing not stated on the page)",
+    "time_span": "1900 to present",
+    "access": [
+      {
+        "protocol": "http_download",
+        "url": "https://www.metoffice.gov.uk/hadobs/en4/download-en4-2-2.html"
+      }
+    ],
+    "python_client": null,
+    "formats": [
+      "NetCDF"
+    ],
+    "licence": "Non-Commercial Government Licence (Crown copyright) - NOT open for commercial use",
+    "licence_url": "https://www.metoffice.gov.uk/hadobs/en4/terms_and_conditions.html",
+    "requires_account": false,
+    "citation": "Good, Martin and Rayner 2013, doi:10.1002/2013JC009067; quote version, bias corrections and download date",
+    "homepage": "https://www.metoffice.gov.uk/hadobs/en4/",
+    "notes": "Long quality-controlled profile record for sound speed statistics. Non-commercial only, so it must not be bundled with an MIT-licensed release.",
+    "verified": "2026-12-11"
+  },
+  {
+    "id": "ecco_v4r4",
+    "name": "ECCO Version 4 Release 4 ocean state estimate",
+    "provider": "NASA JPL / ECCO Consortium (PO.DAAC)",
+    "category": "sound_speed_hydrography",
+    "variables": [
+      "temperature",
+      "salinity",
+      "velocity",
+      "sea surface height",
+      "sea ice",
+      "surface fluxes"
+    ],
+    "coverage": "global",
+    "resolution": "1 degree (LLC90 grid); monthly, daily, hourly",
+    "time_span": "1992-01 to 2017-12",
+    "access": [
+      {
+        "protocol": "http_download",
+        "url": "https://ecco-group.org/products-ECCO-V4r4.htm"
+      },
+      {
+        "protocol": "python_client",
+        "url": "https://pypi.org/project/earthaccess/"
+      }
+    ],
+    "python_client": "ecco_v4_py",
+    "formats": [
+      "NetCDF",
+      "binary"
+    ],
+    "licence": null,
+    "licence_url": null,
+    "requires_account": true,
+    "citation": "Use the dataset, synopsis and Forget et al. 2015 citations listed on the ECCO product page",
+    "homepage": "https://ecco-group.org/products-ECCO-V4r4.htm",
+    "notes": "Dynamically consistent ocean state, useful for long coarse simulations. Too coarse for mesoscale sound speed structure; needs a NASA Earthdata login. No licence is stated on the page and podaac.jpl.nasa.gov did not answer today.",
+    "verified": "2026-12-11"
+  },
+  {
+    "id": "cmems_global_phy_anfc",
+    "name": "Global Ocean Physics Analysis and Forecast",
+    "provider": "Copernicus Marine Service (Mercator Ocean)",
+    "category": "currents",
+    "variables": [
+      "eastward, northward and upward velocity",
+      "Stokes drift",
+      "temperature",
+      "salinity",
+      "sea surface height",
+      "mixed layer depth",
+      "sea ice"
+    ],
+    "coverage": "global",
+    "resolution": "1/12 degree, 50 levels; hourly, daily, monthly",
+    "time_span": "2020-11-01 to ten days ahead",
+    "access": [
+      {
+        "protocol": "python_client",
+        "url": "https://pypi.org/project/copernicusmarine/"
+      },
+      {
+        "protocol": "stac",
+        "url": "https://stac.marine.copernicus.eu/metadata/catalog.stac.json"
+      },
+      {
+        "protocol": "http_download",
+        "url": "https://data.marine.copernicus.eu/product/GLOBAL_ANALYSISFORECAST_PHY_001_024/description"
+      }
+    ],
+    "python_client": "copernicusmarine",
+    "formats": [
+      "NetCDF",
+      "Zarr"
+    ],
+    "licence": "Copernicus Marine Service licence (free of charge, any purpose, attribution required)",
+    "licence_url": "https://marine.copernicus.eu/user-corner/service-commitments-and-licence",
+    "requires_account": true,
+    "citation": "\"Generated using E.U. Copernicus Marine Service Information\" plus the product DOI doi:10.48670/moi-00016",
+    "homepage": "https://data.marine.copernicus.eu/product/GLOBAL_ANALYSISFORECAST_PHY_001_024/description",
+    "notes": "Hourly surface and daily full-depth currents for drift, plus a forecast to test planning against. Tides are not in the global currents.",
+    "verified": "2026-12-11"
+  },
+  {
+    "id": "cmems_regional_phy",
+    "name": "Copernicus Marine regional physics analyses and forecasts",
+    "provider": "Copernicus Marine Service (regional centres)",
+    "category": "currents",
+    "variables": [
+      "velocity (some with tides)",
+      "temperature",
+      "salinity",
+      "sea surface height",
+      "mixed layer depth"
+    ],
+    "coverage": "NW European Shelf, Iberia-Biscay-Ireland, Mediterranean, Baltic, Arctic",
+    "resolution": "NW Shelf 0.013 x 0.03 degree; IBI 0.028 degree; Mediterranean 0.042 degree; Baltic about 2 km; Arctic 6.25 km; sub-hourly to monthly",
+    "time_span": "rolling archive of about two to five years plus forecast",
+    "access": [
+      {
+        "protocol": "python_client",
+        "url": "https://pypi.org/project/copernicusmarine/"
+      },
+      {
+        "protocol": "http_download",
+        "url": "https://data.marine.copernicus.eu/product/NWSHELF_ANALYSISFORECAST_PHY_004_013/description"
+      },
+      {
+        "protocol": "http_download",
+        "url": "https://data.marine.copernicus.eu/product/IBI_ANALYSISFORECAST_PHY_005_001/description"
+      },
+      {
+        "protocol": "http_download",
+        "url": "https://data.marine.copernicus.eu/product/MEDSEA_ANALYSISFORECAST_PHY_006_013/description"
+      },
+      {
+        "protocol": "http_download",
+        "url": "https://data.marine.copernicus.eu/product/BALTICSEA_ANALYSISFORECAST_PHY_003_006/description"
+      },
+      {
+        "protocol": "http_download",
+        "url": "https://data.marine.copernicus.eu/product/ARCTIC_ANALYSISFORECAST_PHY_002_001/description"
+      }
+    ],
+    "python_client": "copernicusmarine",
+    "formats": [
+      "NetCDF-4",
+      "Zarr"
+    ],
+    "licence": "Copernicus Marine Service licence (free of charge, any purpose, attribution required)",
+    "licence_url": "https://marine.copernicus.eu/user-corner/service-commitments-and-licence",
+    "requires_account": true,
+    "citation": "\"Generated using E.U. Copernicus Marine Service Information\" plus the product DOI (moi-00054, moi-00027, mds-00359, moi-00010, moi-00001)",
+    "homepage": "https://data.marine.copernicus.eu/products",
+    "notes": "Finer shelf-sea fields with tidal currents (NW Shelf, IBI, Baltic), better than the global model near coasts. Each region has its own grid, depth levels and archive length.",
+    "verified": "2026-12-11"
+  },
+  {
+    "id": "hycom_espc_d_v02",
+    "name": "ESPC-D-V02 global 1/12 degree analysis",
+    "provider": "HYCOM Consortium / US Naval Research Laboratory",
+    "category": "currents",
+    "variables": [
+      "velocity",
+      "temperature",
+      "salinity",
+      "surface elevation",
+      "sea ice"
+    ],
+    "coverage": "global",
+    "resolution": "1/12 degree",
+    "time_span": "2024-08-10 to present",
+    "access": [
+      {
+        "protocol": "opendap",
+        "url": "https://tds.hycom.org/thredds/catalog.html"
+      },
+      {
+        "protocol": "http_download",
+        "url": "https://data.hycom.org/datasets/"
+      }
+    ],
+    "python_client": null,
+    "formats": [
+      "NetCDF"
+    ],
+    "licence": "No licence named; marked DoD Distribution A, approved for public release, provided as is",
+    "licence_url": null,
+    "requires_account": false,
+    "citation": null,
+    "homepage": "https://www.hycom.org/dataserver",
+    "notes": "Current US Navy global ocean analysis, successor to GOFS 3.1, open over OPeNDAP with no login. No service guarantee; details of the product page were not read.",
+    "verified": "2026-12-11"
+  },
+  {
+    "id": "ioos_hf_radar",
+    "name": "IOOS HF radar surface currents",
+    "provider": "US IOOS",
+    "category": "currents",
+    "variables": [
+      "surface current velocity"
+    ],
+    "coverage": "US coastal waters (about 183 radars)",
+    "resolution": null,
+    "time_span": null,
+    "access": [],
+    "python_client": null,
+    "formats": null,
+    "licence": null,
+    "licence_url": null,
+    "requires_account": null,
+    "citation": null,
+    "homepage": "https://hfradar.ioos.us/",
+    "notes": "Measured surface currents for checking model drift near US coasts. The THREDDS link given on the page (dods.ndbc.noaa.gov) returned 404 today, so no endpoint is listed; resolution and licence are not stated on the page.",
+    "verified": "2026-12-11"
+  },
+  {
+    "id": "oscar_v2",
+    "name": "OSCAR surface currents V2.0",
+    "provider": "NASA PO.DAAC / Earth and Space Research",
+    "category": "currents",
+    "variables": [
+      "surface current velocity"
+    ],
+    "coverage": "global",
+    "resolution": null,
+    "time_span": null,
+    "access": [],
+    "python_client": "earthaccess",
+    "formats": null,
+    "licence": null,
+    "licence_url": null,
+    "requires_account": null,
+    "citation": null,
+    "homepage": "https://podaac.jpl.nasa.gov/dataset/OSCAR_L4_OC_FINAL_V2.0",
+    "notes": "Satellite-derived surface currents, independent of ocean models. podaac.jpl.nasa.gov did not answer today, so resolution, time span, licence and citation are unconfirmed.",
+    "verified": null
+  },
+  {
+    "id": "tpxo",
+    "name": "TPXO10 / TPXO9 global tide models",
+    "provider": "Oregon State University (Egbert and Erofeeva)",
+    "category": "tides",
+    "variables": [
+      "tidal elevation harmonics",
+      "tidal transport and current harmonics"
+    ],
+    "coverage": "global",
+    "resolution": "1/6 degree; atlas versions 1/30 degree",
+    "time_span": "harmonic constants (static)",
+    "access": [
+      {
+        "protocol": "http_download",
+        "url": "https://www.tpxo.net/tpxo-products-and-registration"
+      }
+    ],
+    "python_client": "pyTMD",
+    "formats": [
+      "binary",
+      "NetCDF"
+    ],
+    "licence": "NOT open: OSU copyright; free for academic and non-commercial use after registration by e-mail; commercial use needs a paid licence",
+    "licence_url": "https://www.tpxo.net/tpxo-products-and-registration",
+    "requires_account": true,
+    "citation": "Egbert and Erofeeva 2002, J. Atmos. Oceanic Technol. 19(2)",
+    "homepage": "https://www.tpxo.net/global",
+    "notes": "Widely used tidal heights and currents. Cannot be redistributed with MARLIN; only ModEM-geophysics may distribute it commercially. Use FES for an open alternative.",
+    "verified": "2026-12-11"
+  },
+  {
+    "id": "fes2022",
+    "name": "FES2022 global ocean tide",
+    "provider": "CNES / LEGOS / NOVELTIS / CLS, distributed by AVISO+",
+    "category": "tides",
+    "variables": [
+      "ocean tide elevation amplitude and phase (34 constituents)",
+      "load tide"
+    ],
+    "coverage": "global",
+    "resolution": "1/30 degree",
+    "time_span": "harmonic constants (static)",
+    "access": [
+      {
+        "protocol": "http_download",
+        "url": "https://www.aviso.altimetry.fr/en/data/data-access/registration-form.html"
+      },
+      {
+        "protocol": "python_client",
+        "url": "https://github.com/CNES/aviso-fes"
+      }
+    ],
+    "python_client": "pyfes",
+    "formats": [
+      "NetCDF-4 (xz compressed)"
+    ],
+    "licence": "AVISO licence agreement; heights and loading tide available for all uses",
+    "licence_url": "https://www.aviso.altimetry.fr/en/data/products/auxiliary-products/global-tide-fes.html",
+    "requires_account": true,
+    "citation": "\"The FES2022 Tide product was funded by CNES, produced by LEGOS, NOVELTIS and CLS and made freely available by AVISO\", doi:10.24400/527896/A01-2024.004",
+    "homepage": "https://www.aviso.altimetry.fr/en/data/products/auxiliary-products/global-tide-fes.html",
+    "notes": "Open tidal heights for water depth over time. No tidal currents are distributed for FES2022 (on request only); AVISO registration needed. PyFES is GPL, so call it, do not vendor it.",
+    "verified": "2026-12-11"
+  },
+  {
+    "id": "fes2014",
+    "name": "FES2014 global ocean tide (heights and currents)",
+    "provider": "CNES / LEGOS / NOVELTIS / CLS, distributed by AVISO+",
+    "category": "tides",
+    "variables": [
+      "tide elevation amplitude and phase",
+      "tidal current u and v harmonics",
+      "load tide"
+    ],
+    "coverage": "global",
+    "resolution": "1/16 degree",
+    "time_span": "harmonic constants (static)",
+    "access": [
+      {
+        "protocol": "http_download",
+        "url": "https://www.aviso.altimetry.fr/en/data/data-access/registration-form.html"
+      }
+    ],
+    "python_client": "pyfes",
+    "formats": [
+      "NetCDF-4 (xz compressed)"
+    ],
+    "licence": "AVISO licence agreement; heights and currents available for all purposes, including commercial use",
+    "licence_url": "https://www.aviso.altimetry.fr/en/data/products/auxiliary-products/global-tide-fes.html",
+    "requires_account": true,
+    "citation": "Credit CNES, LEGOS, NOVELTIS and CLS as asked on the AVISO page",
+    "homepage": "https://www.aviso.altimetry.fr/en/data/products/auxiliary-products/global-tide-fes.html",
+    "notes": "The open source of global tidal currents for platform drift. Currents are not extrapolated to the coast; AVISO registration and authenticated FTP needed.",
+    "verified": "2026-12-11"
+  },
+  {
+    "id": "osu_regional_tides",
+    "name": "OSU regional and local tidal solutions",
+    "provider": "Oregon State University",
+    "category": "tides",
+    "variables": [
+      "tidal elevation harmonics",
+      "tidal current harmonics"
+    ],
+    "coverage": "Atlantic, Pacific, Indian Oceans, Arctic, Gulf of Mexico, Arabian Sea, Amazon Shelf, Iceland, Oregon coast",
+    "resolution": "1/12 degree oceans; 1/45 to 1/60 degree regions; 1 km Oregon; 5 km Arctic",
+    "time_span": "harmonic constants (static)",
+    "access": [
+      {
+        "protocol": "http_download",
+        "url": "https://www.tpxo.net/regional"
+      }
+    ],
+    "python_client": "pyTMD",
+    "formats": [
+      "binary",
+      "NetCDF"
+    ],
+    "licence": "NOT open: OSU copyright (Egbert and Erofeeva 2010); free for academic and other non-commercial uses, no registration; commercial use by licence",
+    "licence_url": "https://www.tpxo.net/regional",
+    "requires_account": false,
+    "citation": "Egbert and Erofeeva 2002, J. Atmos. Oceanic Technol. 19(2)",
+    "homepage": "https://www.tpxo.net/regional",
+    "notes": "Finer tidal currents for the listed regions. Non-commercial only, so users must fetch it themselves.",
+    "verified": "2026-12-11"
+  },
+  {
+    "id": "cmems_global_wav_anfc",
+    "name": "Global Ocean Waves Analysis and Forecast",
+    "provider": "Copernicus Marine Service (Meteo-France)",
+    "category": "waves_sea_state",
+    "variables": [
+      "significant wave height",
+      "wave periods",
+      "wave direction",
+      "wind sea and swell partitions",
+      "Stokes drift"
+    ],
+    "coverage": "global",
+    "resolution": "1/12 degree; hourly",
+    "time_span": "2022-11-01 to ten days ahead",
+    "access": [
+      {
+        "protocol": "python_client",
+        "url": "https://pypi.org/project/copernicusmarine/"
+      },
+      {
+        "protocol": "stac",
+        "url": "https://stac.marine.copernicus.eu/metadata/catalog.stac.json"
+      },
+      {
+        "protocol": "http_download",
+        "url": "https://data.marine.copernicus.eu/product/GLOBAL_ANALYSISFORECAST_WAV_001_027/description"
+      }
+    ],
+    "python_client": "copernicusmarine",
+    "formats": [
+      "NetCDF-4",
+      "Zarr"
+    ],
+    "licence": "Copernicus Marine Service licence (free of charge, any purpose, attribution required)",
+    "licence_url": "https://marine.copernicus.eu/user-corner/service-commitments-and-licence",
+    "requires_account": true,
+    "citation": "\"Generated using E.U. Copernicus Marine Service Information\" plus the product DOI doi:10.48670/moi-00017",
+    "homepage": "https://data.marine.copernicus.eu/product/GLOBAL_ANALYSISFORECAST_WAV_001_027/description",
+    "notes": "Sea state for surface loss, wind-wave noise and surfacing risk. Archive is short; use the reanalysis for statistics.",
+    "verified": "2026-12-11"
+  },
+  {
+    "id": "cmems_waverys",
+    "name": "Global Ocean Waves Reanalysis (WAVERYS)",
+    "provider": "Copernicus Marine Service (Mercator Ocean)",
+    "category": "waves_sea_state",
+    "variables": [
+      "significant wave height",
+      "wave periods",
+      "wave direction",
+      "wind sea and swell partitions",
+      "Stokes drift"
+    ],
+    "coverage": "global",
+    "resolution": "0.2 degree; 3-hourly",
+    "time_span": "1980-01-01 to 2026-09-30",
+    "access": [
+      {
+        "protocol": "python_client",
+        "url": "https://pypi.org/project/copernicusmarine/"
+      },
+      {
+        "protocol": "stac",
+        "url": "https://stac.marine.copernicus.eu/metadata/catalog.stac.json"
+      },
+      {
+        "protocol": "http_download",
+        "url": "https://data.marine.copernicus.eu/product/GLOBAL_MULTIYEAR_WAV_001_032/description"
+      }
+    ],
+    "python_client": "copernicusmarine",
+    "formats": [
+      "NetCDF-4",
+      "Zarr"
+    ],
+    "licence": "Copernicus Marine Service licence (free of charge, any purpose, attribution required)",
+    "licence_url": "https://marine.copernicus.eu/user-corner/service-commitments-and-licence",
+    "requires_account": true,
+    "citation": "\"Generated using E.U. Copernicus Marine Service Information\" plus the product DOI doi:10.48670/moi-00022",
+    "homepage": "https://data.marine.copernicus.eu/product/GLOBAL_MULTIYEAR_WAV_001_032/description",
+    "notes": "Long wave record on the same days as GLORYS12, so sea state and sound speed stay consistent. Coarse near coasts.",
+    "verified": "2026-12-11"
+  },
+  {
+    "id": "noaa_gfs_wave",
+    "name": "GFS-Wave (WAVEWATCH III) operational forecasts",
+    "provider": "NOAA NCEP",
+    "category": "waves_sea_state",
+    "variables": [
+      "significant wave height",
+      "peak period",
+      "wave direction",
+      "wind sea and swell"
+    ],
+    "coverage": "global and regional grids",
+    "resolution": null,
+    "time_span": "rolling forecast, four cycles a day",
+    "access": [
+      {
+        "protocol": "http_download",
+        "url": "https://nomads.ncep.noaa.gov/"
+      }
+    ],
+    "python_client": "herbie-data",
+    "formats": [
+      "GRIB2"
+    ],
+    "licence": "No licence named; NOAA data are open to the public, attribution requested",
+    "licence_url": null,
+    "requires_account": false,
+    "citation": null,
+    "homepage": "https://nomads.ncep.noaa.gov/",
+    "notes": "Open wave forecast with no login. NOMADS lists only grib filter and https access; polar.ncep.noaa.gov did not answer today, so grid resolution and the hindcast archive are unconfirmed.",
+    "verified": "2026-12-11"
+  },
+  {
+    "id": "era5_single_levels",
+    "name": "ERA5 hourly data on single levels",
+    "provider": "ECMWF / Copernicus Climate Change Service",
+    "category": "wind_atmosphere",
+    "variables": [
+      "10 m wind",
+      "mean sea level pressure",
+      "precipitation",
+      "air temperature",
+      "ocean wave parameters"
+    ],
+    "coverage": "global",
+    "resolution": "0.25 degree atmosphere, 0.5 degree waves; hourly",
+    "time_span": "1940 to present (about five days behind)",
+    "access": [
+      {
+        "protocol": "api",
+        "url": "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels"
+      },
+      {
+        "protocol": "s3",
+        "url": "https://registry.opendata.aws/ecmwf-era5/"
+      }
+    ],
+    "python_client": "cdsapi",
+    "formats": [
+      "GRIB",
+      "NetCDF"
+    ],
+    "licence": "CC BY 4.0",
+    "licence_url": "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels",
+    "requires_account": true,
+    "citation": "doi:10.24381/cds.adbb2d47 (full citation text is on the dataset page)",
+    "homepage": "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels",
+    "notes": "One consistent source of wind, rain and waves for noise models over 80 years. Needs a free Climate Data Store account; the variable list was not shown on the overview page and the AWS mirror was not inspected.",
+    "verified": "2026-12-11"
+  },
+  {
+    "id": "noaa_gfs",
+    "name": "Global Forecast System (GFS)",
+    "provider": "NOAA NCEP",
+    "category": "wind_atmosphere",
+    "variables": [
+      "10 m wind",
+      "pressure",
+      "precipitation",
+      "air temperature"
+    ],
+    "coverage": "global",
+    "resolution": "0.25 degree (about 28 km); 6-hourly cycles, forecasts to 16 days",
+    "time_span": "rolling forecast and cloud archive",
+    "access": [
+      {
+        "protocol": "s3",
+        "url": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/index.html"
+      },
+      {
+        "protocol": "http_download",
+        "url": "https://nomads.ncep.noaa.gov/pub/data/nccf/com/gfs/prod/"
+      }
+    ],
+    "python_client": "herbie-data",
+    "formats": [
+      "GRIB2"
+    ],
+    "licence": "No licence named; NOAA data are open to the public and can be used as desired, attribution requested",
+    "licence_url": "https://registry.opendata.aws/noaa-gfs-bdp-pds/",
+    "requires_account": false,
+    "citation": "Credit NOAA; do not imply endorsement",
+    "homepage": "https://registry.opendata.aws/noaa-gfs-bdp-pds/",
+    "notes": "Wind forecast with no login, good for forecast-against-truth experiments. Forecasts are overwritten on NOMADS; use the S3 bucket for past cycles.",
+    "verified": "2026-12-11"
+  },
+  {
+    "id": "dwd_icon",
+    "name": "ICON global and regional weather model output",
+    "provider": "Deutscher Wetterdienst (DWD)",
+    "category": "wind_atmosphere",
+    "variables": [
+      "10 m wind",
+      "pressure",
+      "precipitation"
+    ],
+    "coverage": "global (ICON), Europe (ICON-EU), Germany (ICON-D2)",
+    "resolution": null,
+    "time_span": "rolling forecast only",
+    "access": [
+      {
+        "protocol": "http_download",
+        "url": "https://opendata.dwd.de/weather/nwp/v1/m/icon/"
+      }
+    ],
+    "python_client": null,
+    "formats": [
+      "GRIB2"
+    ],
+    "licence": "CC BY 4.0 (DWD must be credited as source)",
+    "licence_url": "https://www.dwd.de/EN/service/legal_notice/legal_notice.html",
+    "requires_account": false,
+    "citation": "Source: Deutscher Wetterdienst (use the DWD acknowledgement templates)",
+    "homepage": "https://www.dwd.de/EN/ourservices/opendata/opendata.html",
+    "notes": "Open high-resolution wind over European seas. The server path changed to /weather/nwp/v1/m/; the old /weather/nwp/icon/ path returns 404. Grid spacing was not confirmed today and no archive is kept.",
+    "verified": "2026-12-11"
+  },
+  {
+    "id": "ccmp_v3_1",
+    "name": "CCMP V3.1 ocean vector wind analysis",
+    "provider": "Remote Sensing Systems",
+    "category": "wind_atmosphere",
+    "variables": [
+      "10 m eastward and northward wind"
+    ],
+    "coverage": "global ocean, 80S to 80N",
+    "resolution": "0.25 degree; 6-hourly and monthly",
+    "time_span": "1993-01 onward (page gives two end dates: 2019-12 and 2023-07)",
+    "access": [
+      {
+        "protocol": "http_download",
+        "url": "https://data.remss.com/ccmp/"
+      }
+    ],
+    "python_client": null,
+    "formats": [
+      "NetCDF-4"
+    ],
+    "licence": "CC BY 4.0",
+    "licence_url": "https://www.remss.com/measurements/ccmp/",
+    "requires_account": false,
+    "citation": "\"CCMP Version-3.1 vector wind analyses are produced by Remote Sensing Systems\", doi:10.56236/RSS-uv6h30",
+    "homepage": "https://www.remss.com/measurements/ccmp/",
+    "notes": "Satellite-based ocean winds for wind noise, independent of ERA5 forecasts. Not valid over land.",
+    "verified": "2026-12-11"
+  },
+  {
+    "id": "osi_saf_ascat",
+    "name": "ASCAT scatterometer winds",
+    "provider": "EUMETSAT OSI SAF / KNMI",
+    "category": "wind_atmosphere",
+    "variables": [
+      "10 m wind vectors along the satellite swath"
+    ],
+    "coverage": "global ocean (swath)",
+    "resolution": "25 km, 12.5 km coastal, 6 km demonstration",
+    "time_span": "2007 to present (Metop-A record 2007 to 2014; Metop-B from 2012; Metop-C from 2019)",
+    "access": [
+      {
+        "protocol": "http_download",
+        "url": "https://osi-saf.eumetsat.int/products/wind-products"
+      }
+    ],
+    "python_client": null,
+    "formats": [
+      "NetCDF",
+      "BUFR"
+    ],
+    "licence": "CC BY 4.0",
+    "licence_url": "https://osi-saf.eumetsat.int/products/wind-products",
+    "requires_account": null,
+    "citation": "Attribute EUMETSAT OSI SAF and cite the product DOI when one exists",
+    "homepage": "https://scatterometer.knmi.nl/home/",
+    "notes": "Measured winds to check model wind fields. Swath data, not a regular grid; download method and account need were not shown on the pages read.",
+    "verified": "2026-12-11"
+  },
+  {
+    "id": "osi_saf_sea_ice",
+    "name": "OSI SAF sea ice concentration, edge, type and drift",
+    "provider": "EUMETSAT OSI SAF (MET Norway, DMI)",
+    "category": "sea_ice",
+    "variables": [
+      "sea ice concentration",
+      "ice edge",
+      "ice type",
+      "ice drift"
+    ],
+    "coverage": "Arctic and Antarctic",
+    "resolution": "10 km near real time (OSI-401-d); 25 km climate record (OSI-450-a1); 62.5 km drift (OSI-405-d); daily",
+    "time_span": "climate record 1978 to 2020; near real time 2005 onward",
+    "access": [
+      {
+        "protocol": "http_download",
+        "url": "https://osi-saf.eumetsat.int/products/sea-ice-products"
+      }
+    ],
+    "python_client": null,
+    "formats": [
+      "NetCDF"
+    ],
+    "licence": "CC BY 4.0",
+    "licence_url": "https://osi-saf.eumetsat.int/products/sea-ice-products",
+    "requires_account": null,
+    "citation": "Attribute EUMETSAT OSI SAF and cite the product DOI",
+    "homepage": "https://osi-saf.eumetsat.int/products/sea-ice-products",
+    "notes": "Ice cover for under-ice propagation, ice noise and surfacing limits. THREDDS paths tried at thredds.met.no returned 404 today, so no machine endpoint is listed.",
+    "verified": "2026-12-11"
+  },
+  {
+    "id": "nsidc_cdr_v6",
+    "name": "NOAA/NSIDC Climate Data Record of Passive Microwave Sea Ice Concentration, Version 6",
+    "provider": "NSIDC / NOAA",
+    "category": "sea_ice",
+    "variables": [
+      "sea ice concentration"
+    ],
+    "coverage": "Arctic and Antarctic",
+    "resolution": "25 km; daily and monthly",
+    "time_span": "1978-10-25 to present",
+    "access": [
+      {
+        "protocol": "http_download",
+        "url": "https://noaadata.apps.nsidc.org/NOAA/G02202_V6/"
+      }
+    ],
+    "python_client": null,
+    "formats": [
+      "NetCDF"
+    ],
+    "licence": "No licence named; citation is a condition of use",
+    "licence_url": "https://nsidc.org/about/data-use-and-copyright",
+    "requires_account": null,
+    "citation": "Cite data set G02202 Version 6, doi:10.7265/b18j-z797",
+    "homepage": "https://nsidc.org/data/g02202/versions/6",
+    "notes": "Long consistent ice concentration record. Version 5 is retired and no longer downloadable; login need is not stated.",
+    "verified": "2026-12-11"
+  },
+  {
+    "id": "nsidc_sea_ice_index",
+    "name": "Sea Ice Index, Version 4",
+    "provider": "NSIDC / NOAA",
+    "category": "sea_ice",
+    "variables": [
+      "sea ice extent",
+      "sea ice concentration images"
+    ],
+    "coverage": "Arctic and Antarctic",
+    "resolution": "25 km; daily and monthly",
+    "time_span": "1978-10-26 to present",
+    "access": [
+      {
+        "protocol": "http_download",
+        "url": "https://noaadata.apps.nsidc.org/NOAA/G02135/"
+      }
+    ],
+    "python_client": null,
+    "formats": [
+      "GeoTIFF",
+      "CSV",
+      "Shapefile",
+      "PNG"
+    ],
+    "licence": "No licence named; citation is a condition of use",
+    "licence_url": "https://nsidc.org/about/data-use-and-copyright",
+    "requires_account": null,
+    "citation": "Fetterer et al. 2025, Sea Ice Index (G02135, Version 4), doi:10.7265/a98x-0f50",
+    "homepage": "https://nsidc.org/data/g02135/versions/4",
+    "notes": "Quick ice edge polygons and extent series. Downgraded to a basic level of service by NSIDC.",
+    "verified": "2026-12-11"
+  },
+  {
+    "id": "cmems_seaice_l4_nrt",
+    "name": "Global Ocean Arctic and Antarctic sea ice concentration, edge, type and drift (OSI SAF)",
+    "provider": "Copernicus Marine Service",
+    "category": "sea_ice",
+    "variables": [
+      "sea ice area fraction",
+      "ice classification",
+      "ice displacement"
+    ],
+    "coverage": "Arctic and Antarctic",
+    "resolution": "10 km (concentration, edge, type); 62.5 km (drift); daily",
+    "time_span": "2024-09-28 to present (rolling)",
+    "access": [
+      {
+        "protocol": "python_client",
+        "url": "https://pypi.org/project/copernicusmarine/"
+      },
+      {
+        "protocol": "stac",
+        "url": "https://stac.marine.copernicus.eu/metadata/catalog.stac.json"
+      },
+      {
+        "protocol": "http_download",
+        "url": "https://data.marine.copernicus.eu/product/SEAICE_GLO_SEAICE_L4_NRT_OBSERVATIONS_011_001/description"
+      }
+    ],
+    "python_client": "copernicusmarine",
+    "formats": [
+      "NetCDF"
+    ],
+    "licence": "Copernicus Marine Service licence (free of charge, any purpose, attribution required)",
+    "licence_url": "https://marine.copernicus.eu/user-corner/service-commitments-and-licence",
+    "requires_account": true,
+    "citation": "\"Generated using E.U. Copernicus Marine Service Information\" plus the product DOI doi:10.48670/moi-00134",
+    "homepage": "https://data.marine.copernicus.eu/product/SEAICE_GLO_SEAICE_L4_NRT_OBSERVATIONS_011_001/description",
+    "notes": "Same OSI SAF ice fields through the Copernicus client, handy if the toolbox is already in use. Only about two years are kept; model ice thickness is in the physics products.",
+    "verified": "2026-12-11"
+  },
+  {
+    "id": "globsed",
+    "name": "GlobSed: total sediment thickness of the world's oceans and marginal seas, version 3",
+    "provider": "Straume et al. (formerly NOAA NCEI), archived at PANGAEA",
+    "category": "seabed_sediment",
+    "variables": [
+      "sediment thickness"
+    ],
+    "coverage": "global oceans",
+    "resolution": "5 arc-minute",
+    "time_span": "2019 (static)",
+    "access": [
+      {
+        "protocol": "http_download",
+        "url": "https://doi.pangaea.de/10.1594/PANGAEA.982339"
+      }
+    ],
+    "python_client": null,
+    "formats": [
+      "tab-delimited text"
+    ],
+    "licence": "CC BY 4.0",
+    "licence_url": "https://doi.pangaea.de/10.1594/PANGAEA.982339",
+    "requires_account": false,
+    "citation": "Straume et al. 2025, doi:10.1594/PANGAEA.982339; paper Straume et al. 2019, doi:10.1029/2018GC008115",
+    "homepage": "https://doi.pangaea.de/10.1594/PANGAEA.982339",
+    "notes": "Thickness of the sediment layer for geoacoustic bottom models. The NCEI page was decommissioned on 12 May 2025; PANGAEA is now the source.",
+    "verified": "2026-12-11"
+  },
+  {
+    "id": "dutkiewicz_seafloor_lithology",
+    "name": "Seafloor lithology of the ocean basins (Dutkiewicz et al. 2015)",
+    "provider": "EarthByte Group, University of Sydney",
+    "category": "seabed_sediment",
+    "variables": [
+      "dominant seafloor sediment type"
+    ],
+    "coverage": "global deep ocean",
+    "resolution": null,
+    "time_span": "2015 (static)",
+    "access": [
+      {
+        "protocol": "http_download",
+        "url": "https://www.earthbyte.org/webdav/ftp/papers/Dutkiewicz_etal_seafloor_lithology/"
+      },
+      {
+        "protocol": "http_download",
+        "url": "https://github.com/EarthByte/Seafloor_lithology"
+      }
+    ],
+    "python_client": null,
+    "formats": null,
+    "licence": "CC BY 3.0 Unported (grid); supplementary material CC BY-NC; input samples CC BY-SA 4.0",
+    "licence_url": "https://www.earthbyte.org/seafloor-lithology-of-the-ocean-basins/",
+    "requires_account": false,
+    "citation": "Dutkiewicz, Mueller, O'Callaghan and Jonasson 2015, Census of seafloor sediments in the world's ocean, Geology, doi:10.1130/G36883.1",
+    "homepage": "https://www.earthbyte.org/seafloor-lithology-of-the-ocean-basins/",
+    "notes": "Open global map of sediment type to assign grain size and bottom loss. Deep ocean only and interpolated from sparse samples; licences differ between the grid and the supplement. Grid resolution is not stated on the page.",
+    "verified": "2026-12-11"
+  },
+  {
+    "id": "shom_world_sediment",
+    "name": "Worldwide seabed sediment map",
+    "provider": "Shom (French hydrographic office)",
+    "category": "seabed_sediment",
+    "variables": [
+      "seabed sediment type polygons"
+    ],
+    "coverage": "global, 72S to 72N",
+    "resolution": "1:500 000 scale",
+    "time_span": "1992, revised 2026",
+    "access": [
+      {
+        "protocol": "http_download",
+        "url": "https://services.data.shom.fr/INSPIRE/telechargement/prepackageGroup/SEDIM_MONDIALE_PACK_DIFF_DL/prepackage/SEDIM_MONDIALE/file/SEDIM_MONDIALE.7z"
+      },
+      {
+        "protocol": "wms_wcs",
+        "url": "https://services.data.shom.fr/INSPIRE/wms/v?service=WMS&request=GetCapabilities&version=1.3.0"
+      }
+    ],
+    "python_client": null,
+    "formats": [
+      "7z package"
+    ],
+    "licence": "Licence Ouverte / Open Licence 2.0",
+    "licence_url": "https://services.data.shom.fr/geonetwork/srv/api/records/HOM_GEOL_SEDIM_MONDIALE.xml",
+    "requires_account": false,
+    "citation": "Shom, 2026. Worldwide seabed sediment map, doi:10.17183/HOM_GEOL_SEDIM_MONDIALE",
+    "homepage": "https://services.data.shom.fr/geonetwork/srv/api/records/HOM_GEOL_SEDIM_MONDIALE.xml",
+    "notes": "Open global sediment-type map that includes the continental shelves, the closest open substitute for the US Navy sediment databases. Not on the requested list; the download link is from the catalogue record and was not fetched.",
+    "verified": "2026-12-11"
+  },
+  {
+    "id": "emodnet_geology_substrate",
+    "name": "EMODnet Geology seabed substrate, sedimentation rates and erosion",
+    "provider": "EMODnet Geology",
+    "category": "seabed_sediment",
+    "variables": [
+      "seabed substrate class (Folk)",
+      "sedimentation rate",
+      "seabed erosion index"
+    ],
+    "coverage": "European seas",
+    "resolution": "map scales 1:1 000 000 to 1:100 000 or finer",
+    "time_span": "compiled in phases (static maps)",
+    "access": [
+      {
+        "protocol": "wms_wcs",
+        "url": "https://drive.emodnet-geology.eu/geoserver/wms?service=WMS&request=GetCapabilities"
+      },
+      {
+        "protocol": "http_download",
+        "url": "https://emodnet.ec.europa.eu/geonetwork/srv/eng/catalog.search#/search"
+      }
+    ],
+    "python_client": null,
+    "formats": null,
+    "licence": "CC BY 4.0 for EMODnet-created products unless the record says otherwise",
+    "licence_url": "https://emodnet.ec.europa.eu/en/terms-use-emodnet-online-services-data-and-data-products",
+    "requires_account": false,
+    "citation": "\"This data product was created by EMODnet\" plus the originators named in the metadata",
+    "homepage": "https://emodnet.ec.europa.eu/en/geology",
+    "notes": "Sediment classes for shallow-water bottom loss around Europe. Polygons at mixed scales; rasterise before use.",
+    "verified": "2026-12-11"
+  },
+  {
+    "id": "ncei_deck41",
+    "name": "Deck41 surficial seafloor sediment descriptions",
+    "provider": "NOAA NCEI",
+    "category": "seabed_sediment",
+    "variables": [
+      "surficial sediment description at sample points"
+    ],
+    "coverage": "global (36 401 samples, per data.gov)",
+    "resolution": "point samples",
+    "time_span": "samples collected before 1975",
+    "access": [],
+    "python_client": null,
+    "formats": null,
+    "licence": null,
+    "licence_url": null,
+    "requires_account": null,
+    "citation": "doi:10.7289/V5VD6WCZ (from the data.gov record, not confirmed at NCEI)",
+    "homepage": "https://www.ncei.noaa.gov/products/seafloor-mapping",
+    "notes": "Point descriptions of bottom type. Both NCEI Deck41 pages returned 404 today, so access, licence and status are unconfirmed; NCEI retired several marine geology pages in May 2025.",
+    "verified": null
+  },
+  {
+    "id": "imlgs",
+    "name": "Index to Marine and Lacustrine Geological Samples (IMLGS)",
+    "provider": "NOAA NCEI (moving to another host)",
+    "category": "seabed_sediment",
+    "variables": [
+      "sample locations",
+      "lithology and texture descriptions"
+    ],
+    "coverage": "global",
+    "resolution": "point samples",
+    "time_span": null,
+    "access": [],
+    "python_client": null,
+    "formats": null,
+    "licence": null,
+    "licence_url": null,
+    "requires_account": null,
+    "citation": null,
+    "homepage": "https://www.geosamples.org/",
+    "notes": "Index of cores and grabs held by sample repositories. The NCEI page now redirects to a notice on geosamples.org that returned 404 today, so current access is unconfirmed.",
+    "verified": null
+  },
+  {
+    "id": "dbseabed",
+    "name": "dbSEABED",
+    "provider": "INSTAAR, University of Colorado (C. Jenkins)",
+    "category": "seabed_sediment",
+    "variables": [
+      "grain size",
+      "sediment class",
+      "carbonate",
+      "rock and mud fractions"
+    ],
+    "coverage": "global, densest on continental margins",
+    "resolution": "point data; grids on request",
+    "time_span": null,
+    "access": [
+      {
+        "protocol": "python_client",
+        "url": "https://pypi.org/project/bmi-dbseabed/"
+      }
+    ],
+    "python_client": "bmi-dbseabed",
+    "formats": null,
+    "licence": "NOT openly downloadable: no general licence found; detailed gridded data are available on request from INSTAAR",
+    "licence_url": null,
+    "requires_account": null,
+    "citation": null,
+    "homepage": "https://instaar.colorado.edu/~jenkinsc/dbseabed/",
+    "notes": "The richest compilation of seabed grain-size data. The INSTAAR page failed to load today (certificate error, then 404); terms come from search results only. The MIT-licensed CSDMS client exists on PyPI but what it can fetch was not tested.",
+    "verified": null
+  },
+  {
+    "id": "usseabed",
+    "name": "usSEABED",
+    "provider": "US Geological Survey",
+    "category": "seabed_sediment",
+    "variables": [
+      "grain size",
+      "sediment texture",
+      "composition"
+    ],
+    "coverage": "US exclusive economic zone",
+    "resolution": "point samples",
+    "time_span": null,
+    "access": [],
+    "python_client": null,
+    "formats": null,
+    "licence": null,
+    "licence_url": null,
+    "requires_account": null,
+    "citation": null,
+    "homepage": "https://www.usgs.gov/programs/cmhrp/science/usseabed",
+    "notes": "US part of dbSEABED published by USGS, likely public domain as a US Government work. The USGS pages refused automated access today (403), so nothing was confirmed.",
+    "verified": null
+  },
+  {
+    "id": "navo_bst_hfeva",
+    "name": "US Navy Bottom Sediment Type (BST) and HFEVA databases",
+    "provider": "US Naval Oceanographic Office (OAML)",
+    "category": "seabed_sediment",
+    "variables": [
+      "sediment type category (HFEVA: 23 classes)"
+    ],
+    "coverage": "global",
+    "resolution": null,
+    "time_span": null,
+    "access": [],
+    "python_client": null,
+    "formats": null,
+    "licence": "NOT openly downloadable: no public download or licence page found",
+    "licence_url": null,
+    "requires_account": null,
+    "citation": null,
+    "homepage": null,
+    "notes": "Standard US Navy input for high-frequency bottom loss. Theses describe it as unclassified, but no public download exists; it is released by the Navy on request. Do not plan to ship it; use Shom, Dutkiewicz or EMODnet maps instead.",
+    "verified": null
+  },
+  {
+    "id": "global_fishing_watch",
+    "name": "Global Fishing Watch APIs (vessel presence, fishing effort, radar detections)",
+    "provider": "Global Fishing Watch",
+    "category": "ambient_noise_shipping",
+    "variables": [
+      "AIS vessel presence",
+      "apparent fishing effort",
+      "vessel identity",
+      "radar vessel detections"
+    ],
+    "coverage": "global",
+    "resolution": null,
+    "time_span": null,
+    "access": [
+      {
+        "protocol": "api",
+        "url": "https://globalfishingwatch.org/our-apis/documentation"
+      }
+    ],
+    "python_client": "gfw-api-python-client",
+    "formats": [
+      "JSON",
+      "CSV"
+    ],
+    "licence": "CC BY-NC 4.0 - NOT open for commercial use",
+    "licence_url": "https://globalfishingwatch.org/our-apis/documentation/docs/license-rate-limits",
+    "requires_account": true,
+    "citation": "\"Powered by Global Fishing Watch\" with link, or a citation with dataset name, version and access date",
+    "homepage": "https://globalfishingwatch.org/our-apis/",
+    "notes": "Global vessel activity for shipping-noise source maps and clutter. Non-commercial only, token needed, 50 000 requests a day; grid resolution and time span were not on the pages read.",
+    "verified": "2026-12-11"
+  },
+  {
+    "id": "emodnet_vessel_density",
+    "name": "EMODnet Human Activities vessel density and route density",
+    "provider": "EMODnet Human Activities",
+    "category": "ambient_noise_shipping",
+    "variables": [
+      "vessel density by ship type",
+      "route density (routes per square km per month)"
+    ],
+    "coverage": "European seas",
+    "resolution": null,
+    "time_span": null,
+    "access": [
+      {
+        "protocol": "wms_wcs",
+        "url": "https://ows.emodnet-humanactivities.eu/wms?service=WMS&request=GetCapabilities"
+      },
+      {
+        "protocol": "http_download",
+        "url": "https://emodnet.ec.europa.eu/geonetwork/srv/eng/catalog.search#/search"
+      }
+    ],
+    "python_client": null,
+    "formats": null,
+    "licence": "No licence named on the theme page (\"Data are free and free of any restrictions\"); EMODnet terms give CC BY 4.0 for EMODnet products",
+    "licence_url": "https://emodnet.ec.europa.eu/en/terms-use-emodnet-online-services-data-and-data-products",
+    "requires_account": false,
+    "citation": "\"This data product was created by EMODnet\"",
+    "homepage": "https://emodnet.ec.europa.eu/en/human-activities",
+    "notes": "Monthly ship density rasters by ship type, the direct input to a shipping-noise layer in European waters. Resolution and years are in the catalogue records and were not confirmed.",
+    "verified": "2026-12-11"
+  },
+  {
+    "id": "marinecadastre_ais",
+    "name": "MarineCadastre.gov AIS vessel traffic data",
+    "provider": "NOAA Office for Coastal Management / BOEM / US Coast Guard",
+    "category": "ambient_noise_shipping",
+    "variables": [
+      "AIS position reports",
+      "vessel type and size",
+      "vessel tracks",
+      "transit counts"
+    ],
+    "coverage": "US coastal waters, Alaska, Hawaii and territories",
+    "resolution": "individual AIS messages (thinned)",
+    "time_span": "2009 to 2025",
+    "access": [
+      {
+        "protocol": "http_download",
+        "url": "https://hub.marinecadastre.gov/pages/vesseltraffic"
+      },
+      {
+        "protocol": "http_download",
+        "url": "https://coast.noaa.gov/htdata/CMSP/AISDataHandler/2024/index.html"
+      },
+      {
+        "protocol": "http_download",
+        "url": "https://noaaocm.blob.core.windows.net/ais/csv2/csv2025/index.html"
+      },
+      {
+        "protocol": "http_download",
+        "url": "https://coast.noaa.gov/accessais/"
+      }
+    ],
+    "python_client": null,
+    "formats": [
+      "CSV",
+      "file geodatabase (older years)"
+    ],
+    "licence": null,
+    "licence_url": null,
+    "requires_account": false,
+    "citation": null,
+    "homepage": "https://hub.marinecadastre.gov/pages/vesseltraffic",
+    "notes": "Free ship tracks to place moving noise sources and traffic in US waters. The hub page renders by script, so years and formats come from NOAA InPort records; no licence is stated (US Government data).",
+    "verified": "2026-12-11"
+  },
+  {
+    "id": "dma_ais",
+    "name": "Danish historical AIS data",
+    "provider": "Danish Maritime Authority / Danish Emergency Management Agency",
+    "category": "ambient_noise_shipping",
+    "variables": [
+      "AIS position reports",
+      "vessel static data"
+    ],
+    "coverage": "Danish waters (Baltic approaches, Kattegat, Skagerrak, part of the North Sea)",
+    "resolution": "individual AIS messages",
+    "time_span": null,
+    "access": [
+      {
+        "protocol": "http_download",
+        "url": "http://aisdata.ais.dk/"
+      }
+    ],
+    "python_client": null,
+    "formats": [
+      "CSV in zip"
+    ],
+    "licence": null,
+    "licence_url": "https://www.dma.dk/safety-at-sea/navigational-information/ais-data",
+    "requires_account": false,
+    "citation": null,
+    "homepage": "https://www.dma.dk/safety-at-sea/navigational-information/ais-data",
+    "notes": "Free, full-rate AIS for one of the busiest straits in Europe. No licence is stated on the page (a separate AIS data management policy exists); the server answered over http but not https today.",
+    "verified": "2026-12-11"
+  },
+  {
+    "id": "sanctsound",
+    "name": "SanctSound: Sanctuary Soundscape Monitoring Project",
+    "provider": "NOAA Office of National Marine Sanctuaries / US Navy / IOOS",
+    "category": "ambient_noise_shipping",
+    "variables": [
+      "broadband sound pressure level",
+      "octave and one-third octave band levels",
+      "spectrograms",
+      "species and vessel detections",
+      "sound propagation models"
+    ],
+    "coverage": "seven US national marine sanctuaries and one marine national monument",
+    "resolution": "hourly band levels; raw audio",
+    "time_span": null,
+    "access": [
+      {
+        "protocol": "http_download",
+        "url": "https://sanctsound.portal.axds.co/"
+      },
+      {
+        "protocol": "http_download",
+        "url": "https://storage.googleapis.com/noaa-passive-bioacoustic/"
+      }
+    ],
+    "python_client": null,
+    "formats": null,
+    "licence": null,
+    "licence_url": null,
+    "requires_account": false,
+    "citation": "Each project has a ReadMe with its citation in the cloud bucket",
+    "homepage": "https://sanctsound.ioos.us/",
+    "notes": "Calibrated measured noise levels to validate ambient noise models at shallow US sites. Years and licence are not stated on the project page.",
+    "verified": "2026-12-11"
+  },
+  {
+    "id": "ncei_passive_acoustic",
+    "name": "NCEI Passive Acoustic Data Archive",
+    "provider": "NOAA NCEI",
+    "category": "ambient_noise_shipping",
+    "variables": [
+      "raw hydrophone audio",
+      "sound level metrics",
+      "detection logs"
+    ],
+    "coverage": "US waters and selected global sites (SanctSound, Noise Reference Stations, ADEON and others)",
+    "resolution": "recorder dependent",
+    "time_span": "2014 onward for the Noise Reference Stations; other projects vary",
+    "access": [
+      {
+        "protocol": "http_download",
+        "url": "https://www.ncei.noaa.gov/maps/passive-acoustic-data/"
+      },
+      {
+        "protocol": "http_download",
+        "url": "https://storage.googleapis.com/noaa-passive-bioacoustic/"
+      }
+    ],
+    "python_client": null,
+    "formats": null,
+    "licence": "No licence named; described as free and globally accessible",
+    "licence_url": null,
+    "requires_account": false,
+    "citation": "NOAA NCEI 2017, Passive Acoustic Data Collection, doi:10.25921/PF0H-SQ72",
+    "homepage": "https://www.ncei.noaa.gov/products/passive-acoustic-data",
+    "notes": "Largest open archive of calibrated ocean recordings, on Google Cloud. Very large files; start from the derived band-level products.",
+    "verified": "2026-12-11"
+  },
+  {
+    "id": "noaa_noise_reference_stations",
+    "name": "NOAA/NPS Ocean Noise Reference Station Network",
+    "provider": "NOAA PMEL / National Park Service",
+    "category": "ambient_noise_shipping",
+    "variables": [
+      "calibrated ambient sound levels, 10 Hz to 2 kHz",
+      "raw audio"
+    ],
+    "coverage": "13 stations in US waters (Alaska, Pacific, Atlantic, Hawaii, American Samoa, Gulf, Virgin Islands)",
+    "resolution": "station time series",
+    "time_span": "2014 to present",
+    "access": [
+      {
+        "protocol": "http_download",
+        "url": "https://www.ncei.noaa.gov/maps/passive-acoustic-data/"
+      },
+      {
+        "protocol": "http_download",
+        "url": "https://soundscapemonitoring.us/"
+      }
+    ],
+    "python_client": null,
+    "formats": null,
+    "licence": null,
+    "licence_url": null,
+    "requires_account": false,
+    "citation": null,
+    "homepage": "https://www.pmel.noaa.gov/acoustics/noaanps-ocean-noise-reference-station-network",
+    "notes": "Identical calibrated recorders at 13 sites: a clean benchmark for low-frequency ambient noise. Data are served through the NCEI archive.",
+    "verified": "2026-12-11"
+  },
+  {
+    "id": "iqoe_acoustic_data_portal",
+    "name": "IQOE Acoustic Data Portal",
+    "provider": "International Quiet Ocean Experiment (SCOR / POGO)",
+    "category": "ambient_noise_shipping",
+    "variables": [
+      "links to passive acoustic data holdings"
+    ],
+    "coverage": "global (list of portals)",
+    "resolution": null,
+    "time_span": null,
+    "access": [
+      {
+        "protocol": "http_download",
+        "url": "https://scor-int.org/project/iqoe/acoustic-data-portal/"
+      }
+    ],
+    "python_client": null,
+    "formats": null,
+    "licence": "No licence; each linked source has its own terms",
+    "licence_url": null,
+    "requires_account": null,
+    "citation": null,
+    "homepage": "https://scor-int.org/project/iqoe/",
+    "notes": "A directory of acoustic data portals (ONC, IMOS, MBARI, NOAA, OOI and others), not a data set. IQOE ended as a project on 31 December 2025.",
+    "verified": "2026-12-11"
+  },
+  {
+    "id": "manta",
+    "name": "MANTA ocean sound processing software",
+    "provider": "Cornell / UNH / JASCO / IQOE",
+    "category": "ambient_noise_shipping",
+    "variables": [
+      "hybrid millidecade spectra from raw audio"
+    ],
+    "coverage": "software",
+    "resolution": null,
+    "time_span": null,
+    "access": [],
+    "python_client": null,
+    "formats": null,
+    "licence": null,
+    "licence_url": null,
+    "requires_account": null,
+    "citation": null,
+    "homepage": "https://scor-int.org/project/iqoe/",
+    "notes": "Standard processing to make sound level products comparable between recorders. The wiki link given by IQOE (bitbucket.org/CLO-BRP/manta-wiki) returned 404 today, so licence and download are unconfirmed.",
+    "verified": null
+  },
+  {
+    "id": "ices_continuous_noise",
+    "name": "ICES Continuous Underwater Noise portal (JOMOPANS, HELCOM, OSPAR)",
+    "provider": "ICES",
+    "category": "ambient_noise_shipping",
+    "variables": [
+      "continuous low-frequency sound levels at monitoring stations"
+    ],
+    "coverage": "Greater North Sea and Baltic Sea",
+    "resolution": "station time series",
+    "time_span": null,
+    "access": [
+      {
+        "protocol": "api",
+        "url": "https://underwaternoise.ices.dk/continuous"
+      }
+    ],
+    "python_client": null,
+    "formats": null,
+    "licence": "ICES Data Policy; open access data under CC BY 4.0",
+    "licence_url": "https://www.ices.dk/data/data-portals/Pages/Continuous-Noise.aspx",
+    "requires_account": false,
+    "citation": null,
+    "homepage": "https://www.ices.dk/data/data-portals/Pages/Continuous-Noise.aspx",
+    "notes": "Measured North Sea and Baltic noise levels in the format built on JOMOPANS and BIAS. Good for validating a shipping-noise model.",
+    "verified": "2026-12-11"
+  },
+  {
+    "id": "jomopans",
+    "name": "JOMOPANS North Sea soundscape maps",
+    "provider": "Interreg North Sea Region project (Rijkswaterstaat lead)",
+    "category": "ambient_noise_shipping",
+    "variables": [
+      "modelled monthly sound level maps (2019)",
+      "measurements at 19 stations"
+    ],
+    "coverage": "North Sea",
+    "resolution": null,
+    "time_span": "2019 to 2020",
+    "access": [],
+    "python_client": null,
+    "formats": null,
+    "licence": null,
+    "licence_url": null,
+    "requires_account": null,
+    "citation": null,
+    "homepage": "https://northsearegion.eu/jomopans/",
+    "notes": "Modelled ship and wind noise maps, a direct benchmark for a MARLIN noise layer. The map tool (jomopansgestool.au.dk) did not answer today and no data licence was found; measured levels are in the ICES portal.",
+    "verified": null
+  },
+  {
+    "id": "imos_acoustic_observatories",
+    "name": "IMOS Acoustic Observatories",
+    "provider": "IMOS / Curtin University (via AODN)",
+    "category": "ambient_noise_shipping",
+    "variables": [
+      "raw sea noise recordings",
+      "spectrograms"
+    ],
+    "coverage": "Australian waters",
+    "resolution": "station recordings",
+    "time_span": "ended December 2017",
+    "access": [
+      {
+        "protocol": "http_download",
+        "url": "https://portal.aodn.org.au/search?uuid=e850651b-d65d-495b-8182-5dde35919616"
+      }
+    ],
+    "python_client": null,
+    "formats": null,
+    "licence": "CC BY 4.0 (IMOS data in general; not stated on the facility page)",
+    "licence_url": "https://imos.org.au/data",
+    "requires_account": false,
+    "citation": "IMOS [year of download], [title], [data access URL], accessed [date]; acknowledge IMOS and NCRIS",
+    "homepage": "https://imos.org.au/facility/national-mooring-network/acoustic-observatories",
+    "notes": "Southern hemisphere noise records with whales, ice and shipping. The facility stopped in December 2017; the licence comes from IMOS terms found by search, not from the facility page.",
+    "verified": "2026-12-11"
+  },
+  {
+    "id": "mbari_pacific_sound",
+    "name": "Pacific Ocean Sound Recordings (MARS hydrophone)",
+    "provider": "MBARI",
+    "category": "ambient_noise_shipping",
+    "variables": [
+      "raw hydrophone audio",
+      "machine learning models"
+    ],
+    "coverage": "one deep site off central California",
+    "resolution": "256 kHz original; 16 kHz and 2 kHz decimated",
+    "time_span": "2015-07 to present",
+    "access": [
+      {
+        "protocol": "s3",
+        "url": "https://registry.opendata.aws/pacific-sound/"
+      }
+    ],
+    "python_client": null,
+    "formats": [
+      "audio (format not stated on the registry page)"
+    ],
+    "licence": "CC BY 4.0",
+    "licence_url": "https://registry.opendata.aws/pacific-sound/",
+    "requires_account": false,
+    "citation": "Pacific Ocean Sound Recordings, accessed [date] from https://registry.opendata.aws/pacific-sound",
+    "homepage": "https://docs.mbari.org/pacific-sound/",
+    "notes": "Ten years of continuous open audio with ships, whales and weather; ideal for testing detectors and noise statistics. One site only.",
+    "verified": "2026-12-11"
+  },
+  {
+    "id": "onc_hydrophones",
+    "name": "Ocean Networks Canada hydrophone and sensor data (Oceans 3.0)",
+    "provider": "Ocean Networks Canada",
+    "category": "ambient_noise_shipping",
+    "variables": [
+      "raw hydrophone audio",
+      "spectral data",
+      "CTD, current and other sensor series"
+    ],
+    "coverage": "NE Pacific, Salish Sea, Arctic and Atlantic Canada",
+    "resolution": "instrument dependent",
+    "time_span": null,
+    "access": [
+      {
+        "protocol": "api",
+        "url": "https://data.oceannetworks.ca/OpenAPI"
+      },
+      {
+        "protocol": "http_download",
+        "url": "https://data.oceannetworks.ca/"
+      }
+    ],
+    "python_client": "onc",
+    "formats": null,
+    "licence": "CC BY 4.0 for ONC-owned data; partner data may be CC BY-NC or restricted",
+    "licence_url": "https://www.oceannetworks.ca/data/data-policy/",
+    "requires_account": true,
+    "citation": "See ONC's How to Cite page; attribution required",
+    "homepage": "https://www.oceannetworks.ca/data/",
+    "notes": "Cabled hydrophones with co-located oceanography. Some partner data are restricted and need the owner's approval; the API token requirement is assumed, not stated on the policy page.",
+    "verified": "2026-12-11"
+  },
+  {
+    "id": "orcasound",
+    "name": "Orcasound hydrophone archive",
+    "provider": "Orcasound",
+    "category": "ambient_noise_shipping",
+    "variables": [
+      "hydrophone audio",
+      "labelled killer whale calls"
+    ],
+    "coverage": "Salish Sea (Washington State)",
+    "resolution": "audio streams",
+    "time_span": "about 2018 to present",
+    "access": [
+      {
+        "protocol": "s3",
+        "url": "https://registry.opendata.aws/orcasound/"
+      }
+    ],
+    "python_client": null,
+    "formats": [
+      "FLAC",
+      "HLS"
+    ],
+    "licence": "CC BY-NC-SA 4.0 - NOT open for commercial use; share-alike",
+    "licence_url": "https://registry.opendata.aws/orcasound/",
+    "requires_account": false,
+    "citation": null,
+    "homepage": "https://registry.opendata.aws/orcasound/",
+    "notes": "Shallow-water audio with heavy vessel noise and labelled orca calls. Non-commercial and share-alike, so keep it out of the package. Not on the requested list.",
+    "verified": "2026-12-11"
+  },
+  {
+    "id": "ooi_hydrophones",
+    "name": "Ocean Observatories Initiative hydrophones and sensors",
+    "provider": "US NSF Ocean Observatories Initiative",
+    "category": "ambient_noise_shipping",
+    "variables": [
+      "broadband and low-frequency hydrophone audio",
+      "CTD, current and other sensor series"
+    ],
+    "coverage": "NE Pacific cabled array and US coastal and global arrays",
+    "resolution": "instrument dependent",
+    "time_span": null,
+    "access": [
+      {
+        "protocol": "erddap",
+        "url": "https://oceanobservatories.org/data-access/"
+      },
+      {
+        "protocol": "api",
+        "url": "https://oceanobservatories.org/data-access/"
+      }
+    ],
+    "python_client": null,
+    "formats": [
+      "NetCDF",
+      "CSV",
+      "JSON",
+      "miniSEED (via IRIS)"
+    ],
+    "licence": null,
+    "licence_url": null,
+    "requires_account": null,
+    "citation": null,
+    "homepage": "https://oceanobservatories.org/data-access/",
+    "notes": "Cabled hydrophones off Oregon with full water-column sensors beside them. Low-frequency hydrophone data sit at IRIS under network code OO; the licence page was not read and the M2M API needs a login.",
+    "verified": "2026-12-11"
+  },
+  {
+    "id": "obis",
+    "name": "Ocean Biodiversity Information System (OBIS)",
+    "provider": "IOC-UNESCO",
+    "category": "biology",
+    "variables": [
+      "species occurrence records",
+      "abundance where given"
+    ],
+    "coverage": "global",
+    "resolution": "point records",
+    "time_span": "historical to present",
+    "access": [
+      {
+        "protocol": "api",
+        "url": "https://api.obis.org"
+      },
+      {
+        "protocol": "s3",
+        "url": "https://obis-open-data.s3.amazonaws.com/index.html"
+      }
+    ],
+    "python_client": "pyobis",
+    "formats": [
+      "JSON",
+      "GeoParquet",
+      "Darwin Core Archive"
+    ],
+    "licence": "Mixed: full export CC BY-NC; source data sets CC0, CC BY or CC BY-NC (some BY-NC-ND, BY-SA)",
+    "licence_url": "https://obis.org/data/datapolicy/",
+    "requires_account": false,
+    "citation": "Cite OBIS and each source data set (DOIs provided)",
+    "homepage": "https://obis.org/data/access/",
+    "notes": "Sightings of marine mammals and other animals as point layers. Filter by licence (licenses.tsv in the bucket) before redistributing; sightings reflect survey effort, not density.",
+    "verified": "2026-12-11"
+  },
+  {
+    "id": "gbif",
+    "name": "Global Biodiversity Information Facility (GBIF)",
+    "provider": "GBIF Secretariat",
+    "category": "biology",
+    "variables": [
+      "species occurrence records"
+    ],
+    "coverage": "global",
+    "resolution": "point records",
+    "time_span": "historical to present",
+    "access": [
+      {
+        "protocol": "api",
+        "url": "https://api.gbif.org/v1/occurrence/search?limit=0"
+      }
+    ],
+    "python_client": "pygbif",
+    "formats": [
+      "JSON",
+      "Darwin Core Archive",
+      "CSV"
+    ],
+    "licence": "Mixed per data set: CC0, CC BY or CC BY-NC",
+    "licence_url": "https://www.gbif.org/terms/data-user",
+    "requires_account": true,
+    "citation": "Cite the DOI that GBIF issues for each download",
+    "homepage": "https://www.gbif.org/",
+    "notes": "Broad occurrence records, including coastal species missing from OBIS. gbif.org refused automated fetches today (403); licence facts come from GBIF search snippets and the API answered. Bulk downloads need a free account.",
+    "verified": null
+  },
+  {
+    "id": "obis_seamap",
+    "name": "OBIS-SEAMAP",
+    "provider": "Duke University Marine Geospatial Ecology Lab",
+    "category": "biology",
+    "variables": [
+      "marine mammal, seabird, sea turtle, shark and ray sightings and tracks"
+    ],
+    "coverage": "global",
+    "resolution": "point records and survey effort",
+    "time_span": null,
+    "access": [
+      {
+        "protocol": "http_download",
+        "url": "https://ipt.env.duke.edu/"
+      },
+      {
+        "protocol": "api",
+        "url": "https://api.obis.org"
+      }
+    ],
+    "python_client": "pyobis",
+    "formats": [
+      "Darwin Core Archive"
+    ],
+    "licence": null,
+    "licence_url": null,
+    "requires_account": null,
+    "citation": null,
+    "homepage": "https://seamap.env.duke.edu/",
+    "notes": "Megafauna sightings with survey effort, the base of most density models. The mapping and data explorer tools were offline for security work today; data are served through OBIS and the Duke IPT, and terms are per data set (not confirmed).",
+    "verified": "2026-12-11"
+  },
+  {
+    "id": "duke_mammal_density_east_coast",
+    "name": "Habitat-based marine mammal density models for the US Atlantic",
+    "provider": "Duke University Marine Geospatial Ecology Lab",
+    "category": "biology",
+    "variables": [
+      "predicted density (animals per 100 square km) by species and month"
+    ],
+    "coverage": "US East Coast",
+    "resolution": "5 km (Albers equal area)",
+    "time_span": "current model set, 31 taxa",
+    "access": [
+      {
+        "protocol": "http_download",
+        "url": "https://seamap.env.duke.edu/models/Duke/EC/"
+      }
+    ],
+    "python_client": null,
+    "formats": [
+      "GIS rasters in zip"
+    ],
+    "licence": "CC BY 4.0",
+    "licence_url": "https://seamap.env.duke.edu/models/Duke/EC/",
+    "requires_account": false,
+    "citation": "Roberts et al. 2016, doi:10.1038/srep22615, the 2023 report, and the report for each taxon",
+    "homepage": "https://seamap.env.duke.edu/models/Duke/EC/",
+    "notes": "Gridded animal density, ready to load as a layer for protected-species constraints and biological clutter. US East Coast only; other Duke regions were not checked.",
+    "verified": "2026-12-11"
+  },
+  {
+    "id": "emodnet_biology",
+    "name": "EMODnet Biology",
+    "provider": "EMODnet Biology (VLIZ)",
+    "category": "biology",
+    "variables": [
+      "species occurrences",
+      "gridded abundance products"
+    ],
+    "coverage": "European seas",
+    "resolution": "point records and product grids",
+    "time_span": null,
+    "access": [
+      {
+        "protocol": "wms_wcs",
+        "url": "https://geo.vliz.be/geoserver/Emodnetbio/wms?service=WMS&request=GetCapabilities"
+      },
+      {
+        "protocol": "http_download",
+        "url": "https://www.eurobis.org/toolbox/en/download/occurrence/explore"
+      },
+      {
+        "protocol": "erddap",
+        "url": "https://erddap.emodnet.eu/erddap/index.html"
+      }
+    ],
+    "python_client": null,
+    "formats": null,
+    "licence": "CC BY 4.0 for EMODnet-created products unless the record says otherwise",
+    "licence_url": "https://emodnet.ec.europa.eu/en/terms-use-emodnet-online-services-data-and-data-products",
+    "requires_account": false,
+    "citation": "\"This data product was created by EMODnet\" plus data originators",
+    "homepage": "https://emodnet.ec.europa.eu/en/biology",
+    "notes": "European species distributions, including mammal abundance grids. Licences of the source data sets vary; the ERDDAP server answered but its biology holdings were not inspected.",
+    "verified": "2026-12-11"
+  },
+  {
+    "id": "cmems_ocean_colour_l4",
+    "name": "Global Ocean Colour (Copernicus-GlobColour), L4 multi-year",
+    "provider": "Copernicus Marine Service (ACRI-ST)",
+    "category": "biology",
+    "variables": [
+      "chlorophyll-a",
+      "phytoplankton groups",
+      "primary production",
+      "diffuse attenuation",
+      "suspended matter"
+    ],
+    "coverage": "global",
+    "resolution": "4 km; daily and monthly",
+    "time_span": "1997-09-01 to 2026-12-03",
+    "access": [
+      {
+        "protocol": "python_client",
+        "url": "https://pypi.org/project/copernicusmarine/"
+      },
+      {
+        "protocol": "stac",
+        "url": "https://stac.marine.copernicus.eu/metadata/catalog.stac.json"
+      },
+      {
+        "protocol": "http_download",
+        "url": "https://data.marine.copernicus.eu/product/OCEANCOLOUR_GLO_BGC_L4_MY_009_104/description"
+      }
+    ],
+    "python_client": "copernicusmarine",
+    "formats": [
+      "NetCDF-4",
+      "Zarr"
+    ],
+    "licence": "Copernicus Marine Service licence (free of charge, any purpose, attribution required)",
+    "licence_url": "https://marine.copernicus.eu/user-corner/service-commitments-and-licence",
+    "requires_account": true,
+    "citation": "\"Generated using E.U. Copernicus Marine Service Information\" plus the product DOI doi:10.48670/moi-00281",
+    "homepage": "https://data.marine.copernicus.eu/product/OCEANCOLOUR_GLO_BGC_L4_MY_009_104/description",
+    "notes": "Gap-free surface chlorophyll as a proxy for biological activity and scattering layers. Surface only.",
+    "verified": "2026-12-11"
+  },
+  {
+    "id": "cmems_global_bgc_my",
+    "name": "Global Ocean Biogeochemistry Hindcast",
+    "provider": "Copernicus Marine Service (Mercator Ocean)",
+    "category": "biology",
+    "variables": [
+      "chlorophyll",
+      "phytoplankton carbon",
+      "primary production",
+      "oxygen",
+      "nutrients",
+      "pH"
+    ],
+    "coverage": "global",
+    "resolution": "1/4 degree, 75 levels; daily and monthly",
+    "time_span": "1993-01-01 to 2026-09-30",
+    "access": [
+      {
+        "protocol": "python_client",
+        "url": "https://pypi.org/project/copernicusmarine/"
+      },
+      {
+        "protocol": "stac",
+        "url": "https://stac.marine.copernicus.eu/metadata/catalog.stac.json"
+      },
+      {
+        "protocol": "http_download",
+        "url": "https://data.marine.copernicus.eu/product/GLOBAL_MULTIYEAR_BGC_001_029/description"
+      }
+    ],
+    "python_client": "copernicusmarine",
+    "formats": [
+      "NetCDF-4",
+      "Zarr"
+    ],
+    "licence": "Copernicus Marine Service licence (free of charge, any purpose, attribution required)",
+    "licence_url": "https://marine.copernicus.eu/user-corner/service-commitments-and-licence",
+    "requires_account": true,
+    "citation": "\"Generated using E.U. Copernicus Marine Service Information\" plus the product DOI doi:10.48670/moi-00019",
+    "homepage": "https://data.marine.copernicus.eu/product/GLOBAL_MULTIYEAR_BGC_001_029/description",
+    "notes": "Chlorophyll and oxygen with depth, and pH for low-frequency absorption. Coarse model output, not observations.",
+    "verified": "2026-12-11"
+  },
+  {
+    "id": "nasa_ocean_color",
+    "name": "NASA Ocean Color (OB.DAAC): MODIS, VIIRS, PACE chlorophyll",
+    "provider": "NASA Ocean Biology DAAC",
+    "category": "biology",
+    "variables": [
+      "chlorophyll-a",
+      "diffuse attenuation",
+      "remote sensing reflectance"
+    ],
+    "coverage": "global",
+    "resolution": null,
+    "time_span": null,
+    "access": [
+      {
+        "protocol": "http_download",
+        "url": "https://oceandata.sci.gsfc.nasa.gov/"
+      }
+    ],
+    "python_client": "earthaccess",
+    "formats": null,
+    "licence": null,
+    "licence_url": null,
+    "requires_account": null,
+    "citation": null,
+    "homepage": "https://www.earthdata.nasa.gov/centers/ob-daac",
+    "notes": "Original satellite chlorophyll, including hyperspectral PACE. NASA pages refused automated fetches today (403), so resolution, licence and citation are unconfirmed; downloads normally need an Earthdata login.",
+    "verified": null
+  },
+  {
+    "id": "aquamaps",
+    "name": "AquaMaps predicted species ranges",
+    "provider": "AquaMaps (GEOMAR / FishBase / SeaLifeBase)",
+    "category": "biology",
+    "variables": [
+      "probability of occurrence per species (over 33 500 species)"
+    ],
+    "coverage": "global",
+    "resolution": "0.5 degree cells",
+    "time_span": "version 10/2019",
+    "access": [
+      {
+        "protocol": "http_download",
+        "url": "https://www.aquamaps.org/"
+      }
+    ],
+    "python_client": null,
+    "formats": [
+      "CSV",
+      "map images"
+    ],
+    "licence": "CC BY-NC 3.0 Unported - NOT open for commercial use",
+    "licence_url": "https://aquamaps.org/main/TermsConditions.php",
+    "requires_account": null,
+    "citation": "Kaschner et al. 2019, AquaMaps: Predicted range maps for aquatic species, www.aquamaps.org",
+    "homepage": "https://www.aquamaps.org/",
+    "notes": "Only global source with a map for nearly every marine mammal and fish species. Non-commercial; modelled ranges, not sightings; bulk data need a request to the AquaMaps team.",
+    "verified": "2026-12-11"
+  },
+  {
+    "id": "movebank",
+    "name": "Movebank animal tracking data",
+    "provider": "Max Planck Institute of Animal Behavior",
+    "category": "biology",
+    "variables": [
+      "animal tracks (GPS, Argos, tags)"
+    ],
+    "coverage": "global",
+    "resolution": "individual tracks",
+    "time_span": null,
+    "access": [
+      {
+        "protocol": "api",
+        "url": "https://github.com/movebank/movebank-api-doc"
+      },
+      {
+        "protocol": "http_download",
+        "url": "https://www.movebank.org/cms/webapp?gwt_fragment=page=search_map"
+      }
+    ],
+    "python_client": null,
+    "formats": [
+      "CSV",
+      "JSON"
+    ],
+    "licence": "Per study: CC0, CC BY, CC BY-NC, or owner permission required",
+    "licence_url": "https://www.movebank.org/cms/movebank-content/general-movebank-terms-of-use",
+    "requires_account": true,
+    "citation": "Cite each study as its licence terms require",
+    "homepage": "https://www.movebank.org/",
+    "notes": "Real tracks of seals, whales and turtles to drive moving biological agents. Most studies need the owner's permission; only studies marked CC0 or CC BY are open.",
+    "verified": "2026-12-11"
+  },
+  {
+    "id": "watkins_sound_database",
+    "name": "Watkins Marine Mammal Sound Database",
+    "provider": "Woods Hole Oceanographic Institution / New Bedford Whaling Museum",
+    "category": "biology",
+    "variables": [
+      "marine mammal call recordings"
+    ],
+    "coverage": "global (historic recordings)",
+    "resolution": "audio clips",
+    "time_span": null,
+    "access": [],
+    "python_client": null,
+    "formats": null,
+    "licence": "NOT open: free for personal or academic use only; commercial use and reposting prohibited",
+    "licence_url": null,
+    "requires_account": false,
+    "citation": "Credit WHOI and the New Bedford Whaling Museum as the site asks",
+    "homepage": "https://cis.whoi.edu/science/B/whalesounds/index.cfm",
+    "notes": "Reference calls for biological sound sources and classifier tests. The WHOI site was in maintenance today; terms are from WHOI search snippets. Files may not be redistributed.",
+    "verified": null
+  },
+  {
+    "id": "dclde_2015",
+    "name": "DCLDE 2015 workshop data sets",
+    "provider": "Scripps Institution of Oceanography (DCLDE workshop)",
+    "category": "biology",
+    "variables": [
+      "annotated recordings of baleen whale calls (low frequency)",
+      "annotated odontocete clicks (high frequency)"
+    ],
+    "coverage": "Southern California Bight",
+    "resolution": "1 to 1.6 kHz and 100 to 160 kHz audio",
+    "time_span": "2015 workshop release",
+    "access": [
+      {
+        "protocol": "http_download",
+        "url": "https://www.cetus.ucsd.edu/dclde/dataset.html"
+      }
+    ],
+    "python_client": null,
+    "formats": null,
+    "licence": null,
+    "licence_url": null,
+    "requires_account": false,
+    "citation": null,
+    "homepage": "https://www.cetus.ucsd.edu/dclde/datasetDocumentation.html",
+    "notes": "Labelled calls for testing detection and classification. No data licence is stated; the high-frequency set ships only on a hard drive by request. Other DCLDE years were not verified (the 2013 set is at St Andrews with a DOI).",
+    "verified": "2026-12-11"
+  },
+  {
+    "id": "igrf14",
+    "name": "International Geomagnetic Reference Field, 14th generation (IGRF-14)",
+    "provider": "IAGA Working Group V-MOD (hosted by NOAA NCEI)",
+    "category": "magnetics",
+    "variables": [
+      "main field spherical harmonic coefficients",
+      "secular variation"
+    ],
+    "coverage": "global",
+    "resolution": null,
+    "time_span": null,
+    "access": [
+      {
+        "protocol": "http_download",
+        "url": "https://www.ngdc.noaa.gov/IAGA/vmod/coeffs/igrf14coeffs.txt"
+      },
+      {
+        "protocol": "http_download",
+        "url": "https://github.com/IAGA-VMOD"
+      }
+    ],
+    "python_client": "ppigrf",
+    "formats": [
+      "text coefficients"
+    ],
+    "licence": "Public domain (as stated for the NCEI-hosted software and information)",
+    "licence_url": "https://www.ncei.noaa.gov/products/international-geomagnetic-reference-field",
+    "requires_account": false,
+    "citation": "Beggan et al. 2026, International Geomagnetic Reference Field: the fourteenth generation, doi:10.1186/s40623-025-02360-0",
+    "homepage": "https://www.ncei.noaa.gov/products/international-geomagnetic-reference-field",
+    "notes": "Core field that sets the background magnitude and direction for magnetic anomaly detection. Model degree and validity years are not stated on the page; ppigrf on PyPI was not checked for IGRF-14 support.",
+    "verified": "2026-12-11"
+  },
+  {
+    "id": "wmm2025",
+    "name": "World Magnetic Model 2025 (WMM2025)",
+    "provider": "NOAA NCEI / British Geological Survey",
+    "category": "magnetics",
+    "variables": [
+      "main field coefficients",
+      "secular variation"
+    ],
+    "coverage": "global",
+    "resolution": "spherical harmonic degree 12 (about 3330 km)",
+    "time_span": "2025.0 to 2030.0",
+    "access": [
+      {
+        "protocol": "http_download",
+        "url": "https://www.ncei.noaa.gov/products/world-magnetic-model"
+      }
+    ],
+    "python_client": null,
+    "formats": [
+      "text coefficients",
+      "C software"
+    ],
+    "licence": "Public domain",
+    "licence_url": "https://www.ncei.noaa.gov/products/world-magnetic-model",
+    "requires_account": false,
+    "citation": "NOAA NCEI Geomagnetic Modeling Team and British Geological Survey 2024, World Magnetic Model 2025, doi:10.25921/aqfd-sd83",
+    "homepage": "https://www.ncei.noaa.gov/products/world-magnetic-model",
+    "notes": "The navigation-standard field model, for compass heading error. Download links pass through a voluntary survey page.",
+    "verified": "2026-12-11"
+  },
+  {
+    "id": "wmmhr2025",
+    "name": "World Magnetic Model High Resolution 2025 (WMMHR2025)",
+    "provider": "NOAA NCEI / British Geological Survey",
+    "category": "magnetics",
+    "variables": [
+      "core field to degree 15",
+      "crustal field degrees 16 to 133"
+    ],
+    "coverage": "global",
+    "resolution": "spherical harmonic degree 133 (about 300 km)",
+    "time_span": "2025.0 to 2030.0",
+    "access": [
+      {
+        "protocol": "http_download",
+        "url": "https://www.ncei.noaa.gov/products/world-magnetic-model-high-resolution"
+      }
+    ],
+    "python_client": null,
+    "formats": [
+      "text coefficients",
+      "C software"
+    ],
+    "licence": null,
+    "licence_url": null,
+    "requires_account": false,
+    "citation": "NOAA NCEI Geomagnetic Modeling Team and British Geological Survey 2024, doi:10.25921/qb1c-vn52",
+    "homepage": "https://www.ncei.noaa.gov/products/world-magnetic-model-high-resolution",
+    "notes": "Adds long-wavelength crustal field to the WMM. No licence is stated on its own page (the WMM page says public domain).",
+    "verified": "2026-12-11"
+  },
+  {
+    "id": "emm2017",
+    "name": "Enhanced Magnetic Model (EMM2017)",
+    "provider": "NOAA NCEI",
+    "category": "magnetics",
+    "variables": [
+      "core and crustal field coefficients"
+    ],
+    "coverage": "global",
+    "resolution": "spherical harmonic degree 790 (about 51 km wavelength)",
+    "time_span": "2000 to 2022",
+    "access": [
+      {
+        "protocol": "http_download",
+        "url": "https://www.ngdc.noaa.gov/geomag/EMM/EMMSurveySPH_2017.shtml"
+      }
+    ],
+    "python_client": null,
+    "formats": [
+      "text coefficients",
+      "software"
+    ],
+    "licence": null,
+    "licence_url": null,
+    "requires_account": false,
+    "citation": null,
+    "homepage": "https://www.ncei.noaa.gov/products/enhanced-magnetic-model",
+    "notes": "Crustal anomaly field down to about 51 km, evaluable at any altitude or depth. Its validity ended in 2022 and no licence or citation is stated.",
+    "verified": "2026-12-11"
+  },
+  {
+    "id": "emag2v3",
+    "name": "EMAG2v3 Earth Magnetic Anomaly Grid",
+    "provider": "NOAA NCEI",
+    "category": "magnetics",
+    "variables": [
+      "total-field magnetic anomaly"
+    ],
+    "coverage": "global (gaps where no data)",
+    "resolution": "2 arc-minute; sea level and 4 km upward-continued versions",
+    "time_span": "2017 (static)",
+    "access": [
+      {
+        "protocol": "http_download",
+        "url": "https://www.ngdc.noaa.gov/geomag/data/EMAG2/EMAG2_V3_SeaLevel_DataTiff.tif"
+      },
+      {
+        "protocol": "http_download",
+        "url": "https://www.ngdc.noaa.gov/geomag/data/EMAG2/EMAG2_V3_UpCont_DataTiff.tif"
+      }
+    ],
+    "python_client": null,
+    "formats": [
+      "GeoTIFF",
+      "CSV"
+    ],
+    "licence": null,
+    "licence_url": null,
+    "requires_account": false,
+    "citation": "doi:10.7289/V5H70CVX (citation text is in the metadata record, not on the product page)",
+    "homepage": "https://www.ncei.noaa.gov/products/earth-magnetic-model-anomaly-grid-2",
+    "notes": "Gridded crustal anomaly: the geological clutter a magnetic anomaly detector sees. No licence is stated on the page (US Government work).",
+    "verified": "2026-12-11"
+  },
+  {
+    "id": "wdmam",
+    "name": "World Digital Magnetic Anomaly Map (WDMAM) v2.1 / v2.2",
+    "provider": "IAGA / CGMW WDMAM Task Force",
+    "category": "magnetics",
+    "variables": [
+      "total-field magnetic anomaly"
+    ],
+    "coverage": "global",
+    "resolution": "3 arc-minute (5 km); 5 km altitude over land, sea level over oceans",
+    "time_span": "v2.1 released 2023; v2.2 cited as 2025",
+    "access": [
+      {
+        "protocol": "http_download",
+        "url": "https://wdmam.org/download.php"
+      }
+    ],
+    "python_client": "pygmt",
+    "formats": [
+      "ASCII grid",
+      "JPEG map"
+    ],
+    "licence": null,
+    "licence_url": null,
+    "requires_account": false,
+    "citation": "Choi, Dyment, Lesur et al., World Digital Magnetic Anomaly Map version 2.2 (as cited by GMT)",
+    "homepage": "https://wdmam.org/",
+    "notes": "Alternative anomaly grid that fills ocean gaps with a sea-floor spreading model. The site says it distributes the grid freely but names no licence; GMT serves v2.2 as a remote data set.",
+    "verified": "2026-12-11"
+  },
+  {
+    "id": "ncei_trackline_geophysics",
+    "name": "NCEI marine trackline geophysical data",
+    "provider": "NOAA NCEI",
+    "category": "magnetics",
+    "variables": [
+      "total-field magnetics along ship tracks",
+      "gravity",
+      "single-beam bathymetry"
+    ],
+    "coverage": "global, ship tracks",
+    "resolution": "along-track samples",
+    "time_span": "1939 to present",
+    "access": [
+      {
+        "protocol": "http_download",
+        "url": "https://www.ncei.noaa.gov/maps/trackline-geophysics/"
+      }
+    ],
+    "python_client": null,
+    "formats": [
+      "MGD77T"
+    ],
+    "licence": null,
+    "licence_url": null,
+    "requires_account": false,
+    "citation": null,
+    "homepage": "https://www.ncei.noaa.gov/products/marine-trackline-geophysical-data",
+    "notes": "Measured marine magnetic and gravity profiles for validating anomaly grids at sea level. No licence or citation is stated; data need diurnal and core-field correction.",
+    "verified": "2026-12-11"
+  },
+  {
+    "id": "intermagnet",
+    "name": "INTERMAGNET magnetic observatory data",
+    "provider": "INTERMAGNET (observatory institutes; BGS and others host)",
+    "category": "magnetics",
+    "variables": [
+      "one-minute and one-second vector field at observatories"
+    ],
+    "coverage": "global, land observatories",
+    "resolution": null,
+    "time_span": "definitive data from 1991",
+    "access": [
+      {
+        "protocol": "api",
+        "url": "https://imag-data.bgs.ac.uk/GIN_V1/GINServices?Request=GetCapabilities"
+      },
+      {
+        "protocol": "http_download",
+        "url": "https://imag-data.bgs.ac.uk/GIN_V1/GINForms2"
+      }
+    ],
+    "python_client": null,
+    "formats": null,
+    "licence": "CC BY-NC 4.0 by default - NOT open for commercial use; some institutes set other terms",
+    "licence_url": "https://intermagnet.org/data_conditions.html",
+    "requires_account": false,
+    "citation": "Cite the data DOIs (definitive data from 2013) or use the INTERMAGNET acknowledgement template",
+    "homepage": "https://intermagnet.org/",
+    "notes": "Time variation of the field (diurnal cycle, storms): the temporal noise for magnetic detection. Non-commercial by default, so fetch at run time, do not bundle. Sample rates were not on the page read.",
+    "verified": "2026-12-11"
+  },
+  {
+    "id": "esa_swarm",
+    "name": "Swarm satellite magnetic field data",
+    "provider": "European Space Agency",
+    "category": "magnetics",
+    "variables": [
+      "vector and scalar field along orbits",
+      "Level 2 field models"
+    ],
+    "coverage": "global (low Earth orbit)",
+    "resolution": null,
+    "time_span": null,
+    "access": [
+      {
+        "protocol": "api",
+        "url": "https://vires.services/hapi/"
+      },
+      {
+        "protocol": "http_download",
+        "url": "https://swarm-diss.eo.esa.int/"
+      }
+    ],
+    "python_client": "viresclient",
+    "formats": null,
+    "licence": "ESA Data Policy; free after accepting the terms and conditions",
+    "licence_url": "https://earth.esa.int/eogateway/missions/swarm/data",
+    "requires_account": true,
+    "citation": null,
+    "homepage": "https://earth.esa.int/eogateway/missions/swarm/data",
+    "notes": "Source of current core, crustal and external field models. Anonymous access ended in January 2025; an EO Sign In account is needed. Satellite altitude data are not directly usable at sea level; sample rates and time span were not on the page read.",
+    "verified": "2026-12-11"
+  },
+  {
+    "id": "chaos8",
+    "name": "CHAOS-8 geomagnetic field model",
+    "provider": "DTU Space",
+    "category": "magnetics",
+    "variables": [
+      "time-dependent core field",
+      "crustal field",
+      "magnetospheric field"
+    ],
+    "coverage": "global",
+    "resolution": "spherical harmonic model",
+    "time_span": "1999 to 2025",
+    "access": [
+      {
+        "protocol": "http_download",
+        "url": "https://www.spacecenter.dk/files/magnetic-models/CHAOS-8/"
+      }
+    ],
+    "python_client": "chaosmagpy",
+    "formats": [
+      "coefficient files"
+    ],
+    "licence": null,
+    "licence_url": null,
+    "requires_account": false,
+    "citation": "Kloss et al. 2026, The CHAOS-8 geomagnetic field model, Earth Planets Space, doi:10.1186/s40623-025-02352-0",
+    "homepage": "https://www.spacecenter.dk/files/magnetic-models/CHAOS-8/",
+    "notes": "Research-grade field model with external field terms, easy to evaluate in Python. No licence is stated on the page. Not on the requested list.",
+    "verified": "2026-12-11"
+  },
+  {
+    "id": "egm2008",
+    "name": "Earth Gravitational Model 2008 (EGM2008)",
+    "provider": "US National Geospatial-Intelligence Agency",
+    "category": "gravity_geoid",
+    "variables": [
+      "geoid undulation",
+      "gravity field coefficients"
+    ],
+    "coverage": "global",
+    "resolution": "1 and 2.5 arc-minute geoid grids (from secondary sources)",
+    "time_span": "2008 (static)",
+    "access": [],
+    "python_client": "pygmt",
+    "formats": null,
+    "licence": null,
+    "licence_url": null,
+    "requires_account": false,
+    "citation": null,
+    "homepage": "https://earth-info.nga.mil/",
+    "notes": "Geoid for converting between ellipsoidal heights and depths below mean sea level. earth-info.nga.mil did not answer today, so links and release terms are unconfirmed; ETOPO 2022 ships a geoid grid and GMT serves EGM2008 remotely.",
+    "verified": null
+  },
+  {
+    "id": "sandwell_smith_gravity",
+    "name": "Sandwell and Smith global marine gravity",
+    "provider": "Scripps Institution of Oceanography (UCSD)",
+    "category": "gravity_geoid",
+    "variables": [
+      "free-air gravity anomaly",
+      "vertical gravity gradient"
+    ],
+    "coverage": "global oceans",
+    "resolution": "1 arc-minute",
+    "time_span": "page last modified 2025-11-29 (version number not stated)",
+    "access": [
+      {
+        "protocol": "http_download",
+        "url": "https://topex.ucsd.edu/pub/global_grav_1min/"
+      }
+    ],
+    "python_client": null,
+    "formats": [
+      "grid files (format not stated)",
+      "ASCII"
+    ],
+    "licence": null,
+    "licence_url": null,
+    "requires_account": false,
+    "citation": "Sandwell et al. 2014, Science 346(6205), 65-67, doi:10.1126/science.1258213",
+    "homepage": "https://topex.ucsd.edu/marine_grav/mar_grav.html",
+    "notes": "Marine gravity anomaly for gravity-aided navigation studies and for judging where bathymetry is only predicted. No licence is stated on the page.",
+    "verified": "2026-12-11"
+  },
+  {
+    "id": "gshhg",
+    "name": "GSHHG shoreline database, version 2.3.7",
+    "provider": "University of Hawaii SOEST / NOAA",
+    "category": "coastline_land",
+    "variables": [
+      "shoreline polygons",
+      "rivers",
+      "borders"
+    ],
+    "coverage": "global",
+    "resolution": "five levels from full to crude",
+    "time_span": "2017-06-15 release (static)",
+    "access": [
+      {
+        "protocol": "http_download",
+        "url": "https://www.soest.hawaii.edu/pwessel/gshhg/gshhg-shp-2.3.7.zip"
+      }
+    ],
+    "python_client": "cartopy",
+    "formats": [
+      "Shapefile",
+      "native binary",
+      "NetCDF (GMT)"
+    ],
+    "licence": "GNU LGPL",
+    "licence_url": "https://www.soest.hawaii.edu/pwessel/gshhg/",
+    "requires_account": false,
+    "citation": "Wessel and Smith 1996, J. Geophys. Res. 101, 8741-8743",
+    "homepage": "https://www.soest.hawaii.edu/pwessel/gshhg/",
+    "notes": "Land mask for propagation cut-off and collision checks. LGPL is fine to download at run time but think before bundling inside an MIT package.",
+    "verified": "2026-12-11"
+  },
+  {
+    "id": "natural_earth",
+    "name": "Natural Earth",
+    "provider": "Natural Earth (volunteers / NACIS)",
+    "category": "coastline_land",
+    "variables": [
+      "coastline",
+      "land and ocean polygons",
+      "bathymetry contours"
+    ],
+    "coverage": "global",
+    "resolution": "1:10m, 1:50m, 1:110m scales",
+    "time_span": "updated in releases",
+    "access": [
+      {
+        "protocol": "http_download",
+        "url": "https://www.naturalearthdata.com/downloads/"
+      }
+    ],
+    "python_client": "cartopy",
+    "formats": [
+      "Shapefile",
+      "GeoTIFF"
+    ],
+    "licence": "Public domain",
+    "licence_url": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "requires_account": false,
+    "citation": "None required; \"Made with Natural Earth\" suggested",
+    "homepage": "https://www.naturalearthdata.com/",
+    "notes": "Public-domain land polygons that can ship inside the package for plots and coarse land masks. Too coarse for coastal work.",
+    "verified": "2026-12-11"
+  },
+  {
+    "id": "osm_water_polygons",
+    "name": "OpenStreetMap water polygons",
+    "provider": "OpenStreetMap contributors / FOSSGIS (osmdata.openstreetmap.de)",
+    "category": "coastline_land",
+    "variables": [
+      "ocean and sea polygons from the OSM coastline"
+    ],
+    "coverage": "global",
+    "resolution": "OSM coastline detail (metres to tens of metres)",
+    "time_span": "regenerated regularly (schedule not stated)",
+    "access": [
+      {
+        "protocol": "http_download",
+        "url": "https://osmdata.openstreetmap.de/download/water-polygons-split-4326.zip"
+      }
+    ],
+    "python_client": null,
+    "formats": [
+      "Shapefile"
+    ],
+    "licence": "ODbL 1.0",
+    "licence_url": "https://osmdata.openstreetmap.de/data/water-polygons.html",
+    "requires_account": false,
+    "citation": "(c) OpenStreetMap contributors",
+    "homepage": "https://osmdata.openstreetmap.de/data/water-polygons.html",
+    "notes": "Most detailed open coastline for harbours and narrow straits. ODbL is share-alike for derived databases; updates stop when the OSM coastline is broken.",
+    "verified": "2026-12-11"
+  },
+  {
+    "id": "wod23",
+    "name": "World Ocean Database 2023",
+    "provider": "NOAA NCEI",
+    "category": "in_situ_observations",
+    "variables": [
+      "temperature",
+      "salinity",
+      "oxygen",
+      "nutrients profiles"
+    ],
+    "coverage": "global",
+    "resolution": "individual casts (18.6 million)",
+    "time_span": "1772 to present",
+    "access": [
+      {
+        "protocol": "http_download",
+        "url": "https://www.ncei.noaa.gov/access/world-ocean-database-select/dbsearch.html"
+      },
+      {
+        "protocol": "s3",
+        "url": "https://registry.opendata.aws/noaa-wod/"
+      }
+    ],
+    "python_client": null,
+    "formats": [
+      "NetCDF",
+      "CSV",
+      "WOD native ASCII"
+    ],
+    "licence": "No licence named; available for public use without restriction",
+    "licence_url": null,
+    "requires_account": false,
+    "citation": "Mishonov et al. 2024, World Ocean Database 2023, NOAA Atlas NESDIS 97, doi:10.25923/z885-h264",
+    "homepage": "https://www.ncei.noaa.gov/products/world-ocean-database",
+    "notes": "Every public temperature and salinity cast, for measured sound speed profiles and their spread. Uneven in space and time; the AWS registry entry exists but was not inspected.",
+    "verified": "2026-12-11"
+  },
+  {
+    "id": "argo",
+    "name": "Argo float profiles",
+    "provider": "International Argo Program (GDACs at Ifremer and US GODAE)",
+    "category": "in_situ_observations",
+    "variables": [
+      "temperature",
+      "salinity",
+      "pressure",
+      "biogeochemical variables on some floats"
+    ],
+    "coverage": "global ocean, 0 to 2000 m (deeper on Deep Argo)",
+    "resolution": "individual float profiles",
+    "time_span": "1999 to present",
+    "access": [
+      {
+        "protocol": "http_download",
+        "url": "https://data-argo.ifremer.fr/"
+      },
+      {
+        "protocol": "s3",
+        "url": "https://registry.opendata.aws/argo-gdac-marinedata/"
+      },
+      {
+        "protocol": "http_download",
+        "url": "https://www.seanoe.org/data/00311/42182/"
+      }
+    ],
+    "python_client": "argopy",
+    "formats": [
+      "NetCDF"
+    ],
+    "licence": "No licence named on the Argo page (\"freely available without restriction\")",
+    "licence_url": "https://argo.ucsd.edu/data/acknowledging-argo/",
+    "requires_account": false,
+    "citation": "\"These data were collected and made freely available by the International Argo Program and the national programs that contribute to it\", doi:10.17882/42182",
+    "homepage": "https://argo.ucsd.edu/data/",
+    "notes": "Recent measured sound speed profiles almost anywhere in the open ocean. Few profiles on shelves or under ice.",
+    "verified": "2026-12-11"
+  },
+  {
+    "id": "gtspp",
+    "name": "Global Temperature and Salinity Profile Programme (GTSPP)",
+    "provider": "NOAA NCEI / IODE / JCOMM",
+    "category": "in_situ_observations",
+    "variables": [
+      "temperature and salinity profiles"
+    ],
+    "coverage": "global",
+    "resolution": "individual profiles",
+    "time_span": "1990 to present",
+    "access": [
+      {
+        "protocol": "http_download",
+        "url": "https://www.ncei.noaa.gov/data/oceans/gtspp/bestcopy/"
+      },
+      {
+        "protocol": "opendap",
+        "url": "https://www.ncei.noaa.gov/thredds-ocean/catalog/gtspp/bestcopy/catalog.html"
+      }
+    ],
+    "python_client": null,
+    "formats": [
+      "NetCDF",
+      "MEDS-ASCII"
+    ],
+    "licence": null,
+    "licence_url": null,
+    "requires_account": false,
+    "citation": "Sun et al. 2010, The Data Management System for the GTSPP, doi:10.5270/OceanObs09.cwp.86",
+    "homepage": "https://www.ncei.noaa.gov/products/global-temperature-and-salinity-profile-programme",
+    "notes": "Near-real-time profiles including XBT lines along shipping routes. No licence is stated; overlaps with WOD and Argo.",
+    "verified": "2026-12-11"
+  },
+  {
+    "id": "cmems_insitu_global",
+    "name": "Global Ocean in-situ near-real-time and multi-year observations",
+    "provider": "Copernicus Marine Service In Situ TAC",
+    "category": "in_situ_observations",
+    "variables": [
+      "temperature",
+      "salinity",
+      "currents",
+      "sea level",
+      "waves",
+      "oxygen",
+      "chlorophyll"
+    ],
+    "coverage": "global",
+    "resolution": "platform dependent (floats, moorings, drifters, gliders, HF radar, tide gauges)",
+    "time_span": "1800-02-28 to present",
+    "access": [
+      {
+        "protocol": "python_client",
+        "url": "https://pypi.org/project/copernicusmarine/"
+      },
+      {
+        "protocol": "stac",
+        "url": "https://stac.marine.copernicus.eu/metadata/catalog.stac.json"
+      },
+      {
+        "protocol": "http_download",
+        "url": "https://data.marine.copernicus.eu/product/INSITU_GLO_PHYBGCWAV_DISCRETE_MYNRT_013_030/description"
+      }
+    ],
+    "python_client": "copernicusmarine",
+    "formats": [
+      "NetCDF-4",
+      "CSV",
+      "Parquet"
+    ],
+    "licence": "Copernicus Marine Service licence (free of charge, any purpose, attribution required)",
+    "licence_url": "https://marine.copernicus.eu/user-corner/service-commitments-and-licence",
+    "requires_account": true,
+    "citation": "\"Generated using E.U. Copernicus Marine Service Information\" plus the product DOI doi:10.48670/moi-00036",
+    "homepage": "https://data.marine.copernicus.eu/product/INSITU_GLO_PHYBGCWAV_DISCRETE_MYNRT_013_030/description",
+    "notes": "One door to floats, moorings, drifters, gliders and tide gauges, as point layers. Some toolbox functions do not support in-situ products.",
+    "verified": "2026-12-11"
+  },
+  {
+    "id": "ioos_erddap",
+    "name": "IOOS and NOAA CoastWatch ERDDAP servers",
+    "provider": "US IOOS / NOAA NMFS SWFSC ERD",
+    "category": "in_situ_observations",
+    "variables": [
+      "buoy, glider and station series",
+      "satellite and model grids"
+    ],
+    "coverage": "US waters and global grids",
+    "resolution": "data set dependent",
+    "time_span": "data set dependent",
+    "access": [
+      {
+        "protocol": "erddap",
+        "url": "https://erddap.ioos.us/erddap/index.html"
+      },
+      {
+        "protocol": "erddap",
+        "url": "https://coastwatch.pfeg.noaa.gov/erddap/index.html"
+      }
+    ],
+    "python_client": "erddapy",
+    "formats": [
+      "NetCDF",
+      "CSV",
+      "JSON",
+      "many others"
+    ],
+    "licence": "Per data set; no general licence stated",
+    "licence_url": null,
+    "requires_account": false,
+    "citation": "Per data set (see each data set's metadata)",
+    "homepage": "https://erddap.ioos.us/erddap/index.html",
+    "notes": "Uniform griddap and tabledap access: one small adapter covers thousands of data sets (3090 on CoastWatch, 9 on the IOOS office server). Check each data set's licence attribute.",
+    "verified": "2026-12-11"
+  },
+  {
+    "id": "bodc",
+    "name": "British Oceanographic Data Centre holdings",
+    "provider": "BODC (National Oceanography Centre, NERC)",
+    "category": "in_situ_observations",
+    "variables": [
+      "CTD profiles",
+      "current meter series",
+      "tide gauge sea level",
+      "wave data",
+      "glider data"
+    ],
+    "coverage": "global, densest around the UK",
+    "resolution": "series dependent",
+    "time_span": null,
+    "access": [
+      {
+        "protocol": "http_download",
+        "url": "https://www.bodc.ac.uk/data/bodc_database/"
+      },
+      {
+        "protocol": "erddap",
+        "url": "https://linkedsystems.uk/erddap/index.html"
+      }
+    ],
+    "python_client": "erddapy",
+    "formats": [
+      "NetCDF",
+      "ODV",
+      "BODC ASCII"
+    ],
+    "licence": "Mostly Open Government Licence for NERC open data; some series restricted (not stated on the data page)",
+    "licence_url": "https://www.bodc.ac.uk/resources/policies/",
+    "requires_account": null,
+    "citation": null,
+    "homepage": "https://www.bodc.ac.uk/data/",
+    "notes": "UK shelf CTD, current meter and tide gauge records. Licence facts come from search snippets of BODC pages; an account may be needed to request data, and the ERDDAP server answered but was not inspected.",
+    "verified": "2026-12-11"
+  },
+  {
+    "id": "onc_oceans3",
+    "name": "Ocean Networks Canada Oceans 3.0 sensor data",
+    "provider": "Ocean Networks Canada",
+    "category": "in_situ_observations",
+    "variables": [
+      "CTD",
+      "ADCP currents",
+      "oxygen",
+      "video",
+      "hydrophone audio"
+    ],
+    "coverage": "NE Pacific, Salish Sea, Arctic and Atlantic Canada",
+    "resolution": "seconds to minutes at fixed nodes",
+    "time_span": null,
+    "access": [
+      {
+        "protocol": "api",
+        "url": "https://data.oceannetworks.ca/OpenAPI"
+      }
+    ],
+    "python_client": "onc",
+    "formats": null,
+    "licence": "CC BY 4.0 for ONC-owned data; partner data may be CC BY-NC or restricted",
+    "licence_url": "https://www.oceannetworks.ca/data/data-policy/",
+    "requires_account": true,
+    "citation": "See ONC's How to Cite page",
+    "homepage": "https://www.oceannetworks.ca/data/",
+    "notes": "Continuous oceanography beside the ONC hydrophones, so measured sound speed and noise can be paired. Token requirement assumed, not stated on the policy page.",
+    "verified": "2026-12-11"
+  }
+]

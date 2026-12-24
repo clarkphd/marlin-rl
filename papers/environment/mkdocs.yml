@@ -1,0 +1,94 @@
+site_name: MARLIN3
+site_description: Marine Acoustic Reinforcement Learning INterface
+repo_url: https://github.com/clarkphd/marlin-rl
+repo_name: clarkphd/marlin-rl
+
+theme:
+  name: material
+  palette:
+    - scheme: default
+      primary: blue
+      accent: cyan
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - scheme: slate
+      primary: blue
+      accent: cyan
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.expand
+    - content.code.copy
+    - content.tabs.link
+    - toc.integrate
+
+plugins:
+  - search
+  - mkdocstrings:
+      handlers:
+        python:
+          paths: [src]
+          options:
+            show_source: true
+            show_root_heading: true
+            heading_level: 3
+  - mermaid2
+
+markdown_extensions:
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:mermaid2.fence_mermaid_custom
+  - pymdownx.tabbed:
+      alternate_style: true
+  - admonition
+  - pymdownx.details
+  - attr_list
+  - md_in_html
+  - toc:
+      permalink: true
+
+nav:
+  - Home: index.md
+  - Getting Started:
+      - Installation: installation.md
+      - Quick Start: getting-started.md
+  - Concepts:
+      - Architecture: concepts/architecture.md
+      - Ocean Models: concepts/ocean-models.md
+      - Propagation: concepts/propagation.md
+      - Observations: concepts/observations.md
+      - Rewards: concepts/rewards.md
+      - Noise & Detection: concepts/noise-detection.md
+      - SSP Mismatch: concepts/ssp-mismatch.md
+  - User Guide:
+      - Training: training.md
+      - Ocean: ocean.md
+      - Acoustics: acoustics.md
+      - Observations: observations.md
+      - Rewards: rewards.md
+  - Configuration:
+      - Overview: config.md
+      - Environment Config: config/environment.md
+      - Training Config: config/training.md
+      - Data Setup: DATA_SETUP.md
+  - Tutorials:
+      - First Environment: tutorials/first-environment.md
+      - Propagation Modelling: tutorials/propagation-modelling.md
+      - Real Ocean Setup: tutorials/real-ocean-setup.md
+      - Curriculum Training: tutorials/curriculum-training.md
+  - API Reference:
+      - Overview: api/index.md
+      - marlin.config: api/config.md
+      - marlin.ocean: api/ocean.md
+      - marlin.acoustics: api/acoustics.md
+      - marlin.env: api/env.md
+  - Reproducing Paper Figures:
+      - Paper A (JOE): papers/paper-a.md

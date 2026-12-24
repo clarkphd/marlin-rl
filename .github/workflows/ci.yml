@@ -1,0 +1,114 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: python -m pip install -e ".[pe,rl,dev]" --extra-index-url https://download.pytorch.org/whl/cpu
+      - run: ruff check src tests
+      - run: black --check src tests
+      - run: mypy
+
+  licences:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: python -m pip install -e ".[pe,data,rl,dev]" --extra-index-url https://download.pytorch.org/whl/cpu
+      - name: Refuse copyleft and unknown licences among installed dependencies
+        run: python tools/check_licences.py
+
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest]
+        python: ["3.10", "3.11", "3.12", "3.13"]
+        include:
+          - os: macos-latest
+            python: "3.12"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install
+        run: python -m pip install -e ".[pe,rl,plot,dev]" --extra-index-url https://download.pytorch.org/whl/cpu
+      - run: pytest --cov --cov-report=term --cov-report=xml
+      - name: Run every example scenario
+        run: |
+          for scenario in examples/scenarios/*.json; do
+            quick=()
+            if grep -q '"band_field"' "$scenario"; then
+              # The table of modem loss takes minutes of ten cores in deep water.
+              quick+=(--set 'network.model={"type": "spherical"}')
+            fi
+            if grep -q '"depth_tolerance_m"' "$scenario"; then
+              quick+=(--set propagation.depth_tolerance_m=300)
+            fi
+            marlin check "$scenario" --steps 25 "${quick[@]}"
+          done
+      - name: Draw a propagation loss field
+        run: marlin field examples/scenarios/search_deep_water.json --model ram --out field.npz
+      - uses: actions/upload-artifact@v4
+        if: matrix.python == '3.12' && matrix.os == 'ubuntu-latest'
+        with:
+          name: coverage
+          path: coverage.xml
+
+  papers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Draw the figures that need no downloaded data
+        run: |
+          export UV_EXTRA_INDEX_URL=https://download.pytorch.org/whl/cpu
+          python papers/reproduce.py list
+          python papers/reproduce.py setup environment
+          python papers/reproduce.py figures environment action-space acoustic-validation reward
+          python papers/reproduce.py train environment atl3_cached_direct --dry-run
+          python papers/reproduce.py try papers/environment/examples/configs/minimal.json
+      - name: Test the tools and the sound speed store
+        run: |
+          uv pip install --python papers/.venvs/environment/bin/python pytest
+          papers/.venvs/environment/bin/python -m pytest papers/tools papers/ocean_store
+
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install build && python -m build
+      - name: Install the wheel into a clean environment and import it
+        run: |
+          python -m venv /tmp/wheel-env
+          /tmp/wheel-env/bin/pip install dist/*.whl
+          /tmp/wheel-env/bin/marlin parts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/

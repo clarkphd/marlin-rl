@@ -1,0 +1,38 @@
+{
+ "abl_a0_marlin": {
+  "config": "abl_a0_marlin.json",
+  "env_config": "env_config_atl3.json",
+  "description": "speed ablation A0: MARLIN exact",
+  "est_hours_per_seed": 4
+ },
+ "abl_a1_obs143": {
+  "config": "abl_a1_obs143.json",
+  "env_config": "env_config_prog_v2.json",
+  "description": "speed ablation A1: +143-value observation",
+  "est_hours_per_seed": 4
+ },
+ "abl_a2_daily": {
+  "config": "abl_a2_daily.json",
+  "env_config": "env_config_atl3.json",
+  "description": "speed ablation A2: +daily observed profile",
+  "est_hours_per_seed": 4
+ },
+ "abl_a3_gebco": {
+  "config": "abl_a3_gebco.json",
+  "env_config": "env_config_atl3.json",
+  "description": "speed ablation A3: +GEBCO seabed",
+  "est_hours_per_seed": 4
+ },
+ "prog3_e0_sl187": {
+  "config": "prog3_e0_sl187.json",
+  "env_config": "env_config_prog_v2.json",
+  "description": "prog3 Stage 0 test at 187 dB, then Stage 1 (ATL3, median profile)",
+  "est_hours_per_seed": 20
+ },
+ "prog3_e0_sl185": {
+  "config": "prog3_e0_sl185.json",
+  "env_config": "env_config_prog_v2.json",
+  "description": "prog3 Stage 0 test at 185 dB, then Stage 1 (ATL3, median profile)",
+  "est_hours_per_seed": 20
+ }
+}

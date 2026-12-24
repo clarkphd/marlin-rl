@@ -1,0 +1,90 @@
+{
+    "_description": "Base environment of the performance benchmarks: 40 km x 40 km domain, flat seabed, constant sound speed, spherical spreading, discrete headings (2 degrees of freedom), source fixed at (30, 30) km. The benchmark modules override the water depth, seabed, positions, frequency and propagation setting (figures/performance_benchmarks.py, mode_config).",
+    "ocean": {
+        "type": "idealised",
+        "domain": {
+            "x_km": 40.0,
+            "y_km": 40.0,
+            "z_m": 500.0
+        },
+        "sound_speed": {
+            "type": "constant",
+            "value": 1500.0
+        },
+        "bathymetry": {
+            "type": "flat",
+            "depth_m": 500.0
+        },
+        "sediment": {
+            "type": "uniform",
+            "uniform": {
+                "density": 1.5,
+                "ssr": 0.98,
+                "attenuation": 0.5
+            }
+        },
+        "resolution": {
+            "horizontal_m": 200.0,
+            "vertical_m": 10.0
+        }
+    },
+    "source": {
+        "type": "stationary",
+        "position_m": [
+            30000.0,
+            30000.0,
+            250.0
+        ],
+        "frequency_hz": 100.0,
+        "source_level_db": 190.0
+    },
+    "platform": {
+        "position_m": "random",
+        "velocity_ms": 1.0,
+        "battery_hours": 24.0,
+        "movement": {
+            "type": "discrete",
+            "degrees_of_freedom": 2,
+            "n_directions": 16,
+            "angle_range_deg": 360.0
+        },
+        "sensor": {
+            "type": "threshold",
+            "threshold_db": 10.0
+        }
+    },
+    "propagation": {
+        "model": "spherical",
+        "mode": "full",
+        "slice_resolution_m": 10.0
+    },
+    "noise": {
+        "model": "constant",
+        "level_db": 90.0
+    },
+    "observation": {
+        "type": "flat",
+        "components": {
+            "platform_location": true,
+            "platform_orientation": true,
+            "platform_velocity": true,
+            "snr": true,
+            "history_steps": 2,
+            "ocean_bounds": true
+        },
+        "normalize": true
+    },
+    "reward": {
+        "type": "terminal",
+        "detection_reward": 0.0,
+        "step_penalty": 0.0,
+        "terminal_bonus": 1.0,
+        "out_of_bounds_penalty": 0.0
+    },
+    "termination": {
+        "battery": true,
+        "out_of_bounds": false,
+        "min_range_m": 3000.0
+    },
+    "time_step_s": 500.0
+}

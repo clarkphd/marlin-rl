@@ -1,0 +1,233 @@
+{
+  "_description": "prog-v2 E0c: S1 (fixed/fixed) -> S2 (fixed/random) -> S3 -> Stage 1 (RI ATL3), each to its gate; does an ill-informed stage (fixed source) degrade training?",
+  "algorithm": "PPO",
+  "policy": "MlpPolicy",
+  "total_timesteps": 430000000,
+  "n_envs": 8,
+  "seed": 42,
+  "device": "auto",
+  "hyperparams": {
+    "learning_rate": 0.000329,
+    "ppo_n_steps": 4096,
+    "batch_size": 256,
+    "ppo_n_epochs": 5,
+    "gamma": 0.95,
+    "gae_lambda": 0.95,
+    "clip_range": 0.2,
+    "ent_coef": 0.00184,
+    "vf_coef": 0.5,
+    "max_grad_norm": 0.5,
+    "net_arch": [
+      256,
+      256
+    ]
+  },
+  "eval": {
+    "eval_freq": 2000000,
+    "n_eval_episodes": 100,
+    "deterministic": true,
+    "gif_freq": 0
+  },
+  "checkpoint": {
+    "save_freq": 5000000,
+    "save_dir": "checkpoints/paper_b/"
+  },
+  "wandb": {
+    "enabled": true,
+    "project": "marlin-paper-b-v32",
+    "entity": null,
+    "run_name": null,
+    "tags": [
+      "paper-b",
+      "v32",
+      "atl3",
+      "constant-depth",
+      "paper-c",
+      "prog2"
+    ]
+  },
+  "curriculum": {
+    "enabled": true,
+    "stop_on_failure": true,
+    "target_stage": "P1_atl3_ri_true",
+    "consolidate_to_total": null,
+    "stages": [
+      {
+        "name": "S1_fixed_fixed",
+        "_description": "S1: fixed source + platform, spherical 100 Hz.",
+        "env_overrides": {
+          "propagation": {
+            "model": "spherical"
+          },
+          "source": {
+            "frequency_hz": 100.0,
+            "position_m": [
+              30000.0,
+              30000.0,
+              500.0
+            ]
+          },
+          "platform": {
+            "position_m": [
+              5000.0,
+              5000.0,
+              100.0
+            ]
+          }
+        },
+        "timesteps": 10000000,
+        "success_threshold": 0.7,
+        "min_reward": 200,
+        "min_timesteps": 1000000,
+        "eval_freq": 500000,
+        "n_eval_episodes": 100,
+        "promotion_rule": "lcb95",
+        "optuna_trials": 0,
+        "required_consecutive": 2,
+        "early_stop": true,
+        "gate_alternate_sets": true,
+        "gate_set_b_offset": 500,
+        "eval_seed_offset": 21000,
+        "save_gate_model": true
+      },
+      {
+        "name": "S2_fixed_random",
+        "_description": "S2: random platform start (x,y; depth pinned at 100 m), fixed source.",
+        "env_overrides": {
+          "propagation": {
+            "model": "spherical"
+          },
+          "source": {
+            "frequency_hz": 100.0,
+            "position_m": [
+              30000.0,
+              30000.0,
+              500.0
+            ]
+          },
+          "platform": {
+            "position_m": "random"
+          }
+        },
+        "timesteps": 20000000,
+        "success_threshold": 0.7,
+        "min_reward": 200,
+        "min_timesteps": 1000000,
+        "eval_freq": 500000,
+        "n_eval_episodes": 100,
+        "promotion_rule": "lcb95",
+        "optuna_trials": 0,
+        "required_consecutive": 2,
+        "early_stop": true,
+        "gate_alternate_sets": true,
+        "gate_set_b_offset": 500,
+        "eval_seed_offset": 22000,
+        "save_gate_model": true
+      },
+      {
+        "name": "S3_random_random",
+        "_description": "S3: both randomised in x,y at constant depth, spherical. Full spatial task.",
+        "env_overrides": {
+          "propagation": {
+            "model": "spherical"
+          },
+          "source": {
+            "frequency_hz": 100.0,
+            "position_m": "random"
+          },
+          "platform": {
+            "position_m": "random"
+          }
+        },
+        "timesteps": 200000000,
+        "success_threshold": 0.7,
+        "min_reward": 200,
+        "min_timesteps": 1000000,
+        "eval_freq": 500000,
+        "n_eval_episodes": 100,
+        "promotion_rule": "lcb95",
+        "optuna_trials": 0,
+        "required_consecutive": 2,
+        "early_stop": true,
+        "gate_alternate_sets": true,
+        "gate_set_b_offset": 500,
+        "eval_seed_offset": 23000,
+        "save_gate_model": true
+      },
+      {
+        "name": "P1_atl3_ri_true",
+        "_description": "Stage 1 (prog-v2): Range-independent (median-mode) PE at ATL3 over the training block, 15 Hz, 190 dB, the MARLIN task (random x,y at constant depth, 865-step battery, MARLIN reward); every episode draws a training-block day as the truth and observes it; the real GEBCO seabed for the platform clamp and the seabed observation, the field over the flat median depth; to the gate, 200M cap. Takes the spherical model over with the first-layer columns of the 92 seabed, profile and date-time slots zeroed (zeros in the spherical ocean).",
+        "env_overrides": {
+          "propagation": {
+            "model": "pyram",
+            "mode": "median"
+          },
+          "source": {
+            "frequency_hz": 15.0,
+            "position_m": "random",
+            "source_level_db": 190.0
+          },
+          "platform": {
+            "position_m": "random"
+          },
+          "ocean": {
+            "type": "mismatch",
+            "region": {
+              "lat_min": -0.2,
+              "lat_max": 0.2,
+              "lon_min": -10.2,
+              "lon_max": -9.8
+            },
+            "time": {
+              "year": 2025,
+              "month": 6,
+              "day": 15
+            },
+            "gebco_path": "experiments/paper_b/cache/gebco_atl3_subset.nc",
+            "bathymetry": {
+              "type": "gebco"
+            },
+            "ssp_mismatch": {
+              "enabled": true,
+              "sigma_target": null,
+              "n_profiles": 250,
+              "profile_cache": "experiments/paper_b/cache/atl3_train_tb.npz",
+              "mismatch_scale": 1.0,
+              "observed_profile": "true"
+            },
+            "resolution": {
+              "horizontal_m": 1000.0
+            }
+          }
+        },
+        "timesteps": 200000000,
+        "success_threshold": 0.7,
+        "min_reward": 200,
+        "min_timesteps": 2000000,
+        "eval_freq": 2000000,
+        "n_eval_episodes": 100,
+        "promotion_rule": "lcb95",
+        "optuna_trials": 0,
+        "early_stop": true,
+        "required_consecutive": 2,
+        "gate_alternate_sets": true,
+        "gate_set_b_offset": 500,
+        "eval_seed_offset": 20000,
+        "save_gate_model": true,
+        "zero_untrained_env_inputs": true
+      }
+    ]
+  },
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51
+  ]
+}

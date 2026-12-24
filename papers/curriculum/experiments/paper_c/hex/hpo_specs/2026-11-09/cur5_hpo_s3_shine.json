@@ -1,0 +1,79 @@
+{
+ "repo": "<node>/MARLIN3",
+ "study": "cur5_hpo_s3",
+ "journal": "<home>/optuna/cur5_hpo_s3.journal",
+ "out_dir": "<node>/hpo/cur5_hpo_s3",
+ "task": {
+  "env_config": "env_config_prog_v2.json",
+  "training_config": "cur5_s3.json",
+  "stage": "S3_ninesite_rd_true"
+ },
+ "reward_from_stage": true,
+ "n_envs": 8,
+ "n_eval_envs": 8,
+ "eval_freq": 300000,
+ "max_steps": 900000,
+ "n_eval_episodes": 100,
+ "eval_seed_a": 9030000,
+ "eval_seed_b": 9030500,
+ "n_trials": 500,
+ "n_startup_trials": 6,
+ "deadline_hours": 5.0,
+ "pruner": {
+  "min_resource": 1,
+  "max_resource": 3,
+  "reduction_factor": 3
+ },
+ "torch_threads": 1,
+ "space": {
+  "learning_rate": [
+   2e-05,
+   0.0005
+  ],
+  "ent_coef": [
+   5e-05,
+   0.0021
+  ],
+  "n_epochs": [
+   3,
+   5,
+   10
+  ],
+  "clip_range": [
+   0.1,
+   0.2,
+   0.3
+  ]
+ },
+ "fixed": {
+  "one_minus_gamma": 0.0033115304819561686,
+  "gae_lambda": 0.9040361024938992,
+  "n_steps": 4096,
+  "batch_size": 1024,
+  "vf_coef": 0.4879694261881524,
+  "net_arch": "256-256",
+  "terminal_bonus": 955.6985722028878,
+  "reward_scale": 0.01,
+  "step_penalty": -1.0,
+  "detection_reward": 0.5
+ },
+ "enqueue": [
+  {
+   "learning_rate": 6.849220681319108e-05,
+   "ent_coef": 0.0006240349637195083,
+   "n_epochs": 3,
+   "clip_range": 0.2
+  },
+  {
+   "learning_rate": 0.0001,
+   "ent_coef": 0.00011731846340496978,
+   "n_epochs": 10,
+   "clip_range": 0.2
+  }
+ ],
+ "init_model": "<home>/cur5_share/cur5/cur5_s2/seed_46/stage_2_S2_ninesite_ri_true/gate_model.zip",
+ "init_reference_stage": "S2_ninesite_ri_true",
+ "_note_ent_bound": "7 Nov 2026: entropy coefficient at most 2.1e-3, so a uniform policy's bonus (ent_coef x ln 112) never exceeds the step penalty of 0.01",
+ "fold": false,
+ "_note": "started from Stage 2 seed 46's promotion checkpoint; no fold (the environmental slots were trained in Stage 2)"
+}

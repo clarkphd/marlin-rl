@@ -1,0 +1,147 @@
+{
+ "seed": 44,
+ "stages": {
+  "S1": {
+   "name": "Spherical-Fixed",
+   "setting": "sph",
+   "gate_n": 100,
+   "gate_first": 0.0,
+   "gate_last": 1.0,
+   "train_capture_first": 0.6233333333333334,
+   "train_capture_last": 0.95,
+   "train_length_first": 461.90000000000003,
+   "train_length_last": 111.2,
+   "stage_steps": 1482752.0
+  },
+  "S2": {
+   "name": "Spherical Random-Start",
+   "setting": "sph",
+   "gate_n": 100,
+   "gate_first": 0.13,
+   "gate_last": 1.0,
+   "train_capture_first": 0.38249999999999995,
+   "train_capture_last": 0.8933333333333332,
+   "train_length_first": 558.4,
+   "train_length_last": 176.63333333333333,
+   "stage_steps": 8343552.0
+  },
+  "S3": {
+   "name": "Spherical Baseline",
+   "setting": "sph",
+   "gate_n": 100,
+   "gate_first": 0.1,
+   "gate_last": 0.79,
+   "train_capture_first": 0.1977777777777778,
+   "train_capture_last": 0.8572222222222222,
+   "train_length_first": 724.6444444444445,
+   "train_length_last": 366.0388888888889,
+   "stage_steps": 58871808.0
+  },
+  "C1": {
+   "name": "Single-Site Flat",
+   "setting": "ri",
+   "gate_n": 100,
+   "gate_first": 0.59,
+   "gate_last": 0.7,
+   "train_capture_first": 0.6475000000000001,
+   "train_capture_last": 0.6675,
+   "train_length_first": 483.17499999999995,
+   "train_length_last": 466.99999999999994,
+   "stage_steps": 8982528.0
+  },
+  "C2": {
+   "name": "Multi-Site Flat",
+   "setting": "ri",
+   "gate_n": 100,
+   "gate_first": 0.45,
+   "gate_last": 0.73,
+   "train_capture_first": 0.5725,
+   "train_capture_last": 0.645,
+   "train_length_first": 518.925,
+   "train_length_last": 480.70000000000005,
+   "stage_steps": 12857344.0
+  },
+  "C3": {
+   "name": "Multi-Site Bathymetric",
+   "setting": "rd",
+   "gate_n": 50,
+   "gate_first": 0.6,
+   "gate_last": 0.64,
+   "train_capture_first": 0.6611475409836065,
+   "train_capture_last": 0.6879310344827587,
+   "train_length_first": 475.78032786885245,
+   "train_length_last": 480.2137931034482,
+   "stage_steps": 10022912.0
+  },
+  "C4lag": {
+   "name": "Delayed-Estimate",
+   "setting": "rd",
+   "gate_n": 50,
+   "gate_first": 0.56,
+   "gate_last": 0.54,
+   "train_capture_first": 0.7001639344262295,
+   "train_capture_last": 0.682,
+   "train_length_first": 457.66065573770493,
+   "train_length_last": 456.59833333333336,
+   "stage_steps": 10027008.0
+  },
+  "C2single": {
+   "name": "Single-Site Control",
+   "setting": "ri",
+   "gate_n": 100,
+   "gate_first": 0.73,
+   "gate_last": 0.62,
+   "train_capture_first": 0.708,
+   "train_capture_last": 0.7383333333333333,
+   "train_length_first": 432.84,
+   "train_length_last": 414.3333333333333,
+   "stage_steps": 13000704.0
+  },
+  "C4true": {
+   "name": "True-Profile Control",
+   "setting": "rd",
+   "gate_n": 50,
+   "gate_first": 0.7,
+   "gate_last": 0.5,
+   "train_capture_first": 0.7129824561403509,
+   "train_capture_last": 0.6530000000000002,
+   "train_length_first": 465.88070175438605,
+   "train_length_last": 467.5366666666667,
+   "stage_steps": 10027008.0
+  },
+  "C4clim": {
+   "name": "Climatological Control",
+   "setting": "rd",
+   "gate_n": 50,
+   "gate_first": 0.42,
+   "gate_last": 0.66,
+   "train_capture_first": 0.6777049180327869,
+   "train_capture_last": 0.6735593220338983,
+   "train_length_first": 473.6,
+   "train_length_last": 467.8966101694915,
+   "stage_steps": 10027008.0
+  },
+  "Single-Stage": {
+   "name": "Single-Stage Baseline",
+   "setting": "base",
+   "gate_n": 50,
+   "gate_first": 0.1,
+   "gate_last": 0.08,
+   "train_capture_first": 0.11062893081761009,
+   "train_capture_last": 0.07647727272727273,
+   "train_length_first": 814.8911949685535,
+   "train_length_last": 813.8676136363636,
+   "stage_steps": 28016640.0
+  }
+ },
+ "range_dependent": {
+  "curriculum_capture_1M": 0.6300840336134456,
+  "baseline_capture_1M": 0.12966666666666668,
+  "curriculum_capture_10M": 0.695042735042735,
+  "baseline_capture_10M": 0.0967741935483871,
+  "curriculum_capture_20M": 0.6766153846153847,
+  "baseline_capture_20M": 0.07572580645161293,
+  "baseline_capture_max": 0.24,
+  "baseline_capture_last": 0.08346456692913387
+ }
+}

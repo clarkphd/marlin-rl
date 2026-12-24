@@ -1,0 +1,159 @@
+{
+ "date": "2025-08-24",
+ "sites": {
+  "atl3": {
+   "star_db": 90.0,
+   "dc_profile_max_abs_m_s": 4.633729644686127,
+   "dc_section_min_m_s": -6.112548828125,
+   "dc_section_max_m_s": 3.536865234375,
+   "dc_section_p99_abs_m_s": 3.1048583984375,
+   "loss_min_max_db_ri_true": [
+    27.237154006958008,
+    169.5689697265625
+   ],
+   "loss_min_max_db_ri_obs": [
+    27.237783432006836,
+    164.61231994628906
+   ],
+   "loss_min_max_db_rd_true": [
+    27.23694610595703,
+    173.368896484375
+   ],
+   "loss_min_max_db_rd_obs": [
+    27.236875534057617,
+    172.58099365234375
+   ],
+   "loss_diff_p99_abs_db_ri": 10.782265472412107,
+   "loss_diff_min_max_db_ri": [
+    -64.2163314819336,
+    53.56678771972656
+   ],
+   "loss_diff_p99_abs_db_rd": 11.453446960449213,
+   "loss_diff_min_max_db_rd": [
+    -74.0575180053711,
+    56.44697570800781
+   ],
+   "extend": {
+    "dcfield": "min",
+    "loss": "both",
+    "ri": "both",
+    "rd": "both"
+   },
+   "panels_in": {
+    "atl3_dcprofile": [
+     2.055,
+     1.769
+    ],
+    "atl3_ri_true": [
+     1.681,
+     1.769
+    ],
+    "atl3_ri_obs": [
+     1.681,
+     1.769
+    ],
+    "atl3_ri": [
+     1.681,
+     1.769
+    ],
+    "atl3_dcfield": [
+     2.055,
+     2.283
+    ],
+    "atl3_loss": [
+     1.681,
+     2.279
+    ],
+    "atl3_rd_obs": [
+     1.681,
+     2.279
+    ],
+    "atl3_rd": [
+     1.681,
+     2.279
+    ]
+   }
+  },
+  "celtic_sea": {
+   "star_db": 90.0,
+   "dc_profile_max_abs_m_s": 3.782036544514085,
+   "dc_section_min_m_s": -5.2557373046875,
+   "dc_section_max_m_s": 1.5533447265625,
+   "dc_section_p99_abs_m_s": 5.0211181640625,
+   "loss_min_max_db_ri_true": [
+    25.976154327392578,
+    129.4888153076172
+   ],
+   "loss_min_max_db_ri_obs": [
+    25.952112197875977,
+    123.12309265136719
+   ],
+   "loss_min_max_db_rd_true": [
+    27.390033721923828,
+    112.068115234375
+   ],
+   "loss_min_max_db_rd_obs": [
+    27.406740188598633,
+    112.26786041259766
+   ],
+   "loss_diff_p99_abs_db_ri": 4.215065612792966,
+   "loss_diff_min_max_db_ri": [
+    -31.003074645996094,
+    29.200363159179688
+   ],
+   "loss_diff_p99_abs_db_rd": 0.23371093749999972,
+   "loss_diff_min_max_db_rd": [
+    -2.072052001953125,
+    0.4106292724609375
+   ],
+   "extend": {
+    "dcfield": "neither",
+    "loss": "both",
+    "ri": "both",
+    "rd": "neither"
+   },
+   "panels_in": {
+    "celtic_sea_dcprofile": [
+     2.006,
+     1.769
+    ],
+    "celtic_sea_ri_true": [
+     1.681,
+     1.769
+    ],
+    "celtic_sea_ri_obs": [
+     1.681,
+     1.769
+    ],
+    "celtic_sea_ri": [
+     1.681,
+     1.769
+    ],
+    "celtic_sea_dcfield": [
+     2.006,
+     2.283
+    ],
+    "celtic_sea_loss": [
+     1.681,
+     2.279
+    ],
+    "celtic_sea_rd_obs": [
+     1.681,
+     2.279
+    ],
+    "celtic_sea_rd": [
+     1.681,
+     2.279
+    ]
+   }
+  }
+ },
+ "limits": {
+  "dc_m_s": 6.0,
+  "loss_db": [
+   60.0,
+   120.0
+  ],
+  "loss_diff_db": 3.0
+ }
+}

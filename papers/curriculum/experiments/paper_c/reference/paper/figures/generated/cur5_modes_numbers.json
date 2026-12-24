@@ -1,0 +1,113 @@
+{
+ "date": "2025-08-24",
+ "rd_loss_definition": "added",
+ "top_section": "c_obs(z) minus water",
+ "sites": {
+  "atl3": {
+   "loss_abs_p99_both_modes_db": 10.438957214355469,
+   "member": 23,
+   "source_depth_m": 500.0,
+   "speed_limit_m_s": 5.5,
+   "loss_limit_db": 10.0,
+   "dc_rms_m_s": 1.028837078734278,
+   "dc_max_abs_m_s": 7.325012947824217,
+   "ri": {
+    "loss_median_abs_db": 0.93609619140625,
+    "loss_p95_abs_db": 5.163505554199219,
+    "loss_p99_abs_db": 10.54949493408202,
+    "loss_share_gt6db": 0.03750966759672762,
+    "obs_minus_water_min_m_s": -7.3249862098411995,
+    "obs_minus_water_max_m_s": 2.061517830984485,
+    "lateral_departure_rms_m_s": 9.040725165552741e-14,
+    "lateral_departure_max_abs_m_s": 5.160316618457728e-13,
+    "seabed_min_m": 4917.491123083174,
+    "seabed_max_m": 4917.491123083174
+   },
+   "rd": {
+    "loss_median_abs_db": 0.9688568115234375,
+    "loss_p95_abs_db": 5.04571533203125,
+    "loss_p99_abs_db": 10.330419921874963,
+    "loss_share_gt6db": 0.03544314607342797,
+    "obs_minus_water_min_m_s": -8.13059196248173,
+    "obs_minus_water_max_m_s": 2.375726815359485,
+    "lateral_departure_rms_m_s": 0.1731428969986405,
+    "lateral_departure_max_abs_m_s": 2.2526586345524597,
+    "seabed_min_m": 4582.214501411991,
+    "seabed_max_m": 5216.721374433605
+   },
+   "spread_panel_limit_m_s": 3.0
+  },
+  "celtic_sea": {
+   "loss_abs_p99_both_modes_db": 3.304335174560544,
+   "member": 73,
+   "source_depth_m": 62.25018158830929,
+   "speed_limit_m_s": 5.5,
+   "loss_limit_db": 4.0,
+   "dc_rms_m_s": 3.49276201404764,
+   "dc_max_abs_m_s": 4.210945125742176,
+   "ri": {
+    "loss_median_abs_db": 0.36669921875,
+    "loss_p95_abs_db": 2.3112724304199164,
+    "loss_p99_abs_db": 4.23229293823242,
+    "loss_share_gt6db": 0.004110023831682689,
+    "obs_minus_water_min_m_s": -4.210941961961225,
+    "obs_minus_water_max_m_s": -1.5194217518742335,
+    "lateral_departure_rms_m_s": 3.2194957539807614e-13,
+    "lateral_departure_max_abs_m_s": 6.021849685566849e-13,
+    "seabed_min_m": 124.63921590239642,
+    "seabed_max_m": 124.63921590239642
+   },
+   "rd": {
+    "loss_median_abs_db": 0.059478759765625,
+    "loss_p95_abs_db": 0.17679595947265625,
+    "loss_p99_abs_db": 0.27647171020507777,
+    "loss_share_gt6db": 0.0,
+    "obs_minus_water_min_m_s": -5.3613452003703514,
+    "obs_minus_water_max_m_s": 1.239220755300039,
+    "lateral_departure_rms_m_s": 0.9452734970081015,
+    "lateral_departure_max_abs_m_s": 3.108718986174315,
+    "seabed_min_m": 114.33976998738044,
+    "seabed_max_m": 134.42492095694297
+   },
+   "spread_panel_limit_m_s": 4.0
+  }
+ },
+ "panels_in": {
+  "atl3_ri": [
+   2.961,
+   2.495
+  ],
+  "atl3_rd": [
+   2.563,
+   2.462
+  ],
+  "atl3_spread": [
+   1.474,
+   2.646
+  ],
+  "cbar_loss_atl3": [
+   2.37,
+   0.297
+  ],
+  "celtic_sea_ri": [
+   2.913,
+   2.495
+  ],
+  "celtic_sea_rd": [
+   2.563,
+   2.462
+  ],
+  "celtic_sea_spread": [
+   1.426,
+   2.646
+  ],
+  "cbar_loss_celtic_sea": [
+   2.37,
+   0.297
+  ],
+  "cbar_speed": [
+   2.806,
+   0.312
+  ]
+ }
+}

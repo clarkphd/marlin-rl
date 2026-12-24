@@ -1,0 +1,121 @@
+{
+ "date": "2025-08-24",
+ "sites": {
+  "atl3": {
+   "ri": {
+    "detectable_true_pct": 64.41180565655861,
+    "detectable_with_dc_pct": 65.83956468771788,
+    "detection_differs_pct": 5.5379343193573005,
+    "loss_limit_db": 10.0,
+    "loss_median_abs_db": 0.8767852783203125,
+    "loss_p99_abs_db": 10.782265472412107,
+    "loss_share_gt6db_pct": 4.337984178295129
+   },
+   "rd": {
+    "detectable_true_pct": 64.60140412161596,
+    "detectable_with_dc_pct": 66.02328095633878,
+    "detection_differs_pct": 5.287217688305648,
+    "loss_limit_db": 10.0,
+    "loss_median_abs_db": 0.8917083740234375,
+    "loss_p99_abs_db": 11.453446960449213,
+    "loss_share_gt6db_pct": 5.29037957657992
+   },
+   "estimate_date": "2020-07-14",
+   "member_rms_u_grid": 0.6502892538510776,
+   "error_rms_section_m_s": 0.9781269257843586,
+   "detection_limit_db": 90.0,
+   "dc_max_abs_m_s": 4.633729644686127,
+   "lateral_max_abs_m_s": 6.112548828125,
+   "error_axis_limit_m_s": 7.0
+  },
+  "celtic_sea": {
+   "ri": {
+    "detectable_true_pct": 97.72657582294619,
+    "detectable_with_dc_pct": 97.72496193924266,
+    "detection_differs_pct": 0.7956446658453792,
+    "loss_limit_db": 4.0,
+    "loss_median_abs_db": 0.3682861328125,
+    "loss_p99_abs_db": 4.215065612792966,
+    "loss_share_gt6db_pct": 0.40508480958862103
+   },
+   "rd": {
+    "detectable_true_pct": 92.47163354745751,
+    "detectable_with_dc_pct": 92.4356126553401,
+    "detection_differs_pct": 0.06440098893721996,
+    "loss_limit_db": 4.0,
+    "loss_median_abs_db": 0.02562713623046875,
+    "loss_p99_abs_db": 0.23371093749999972,
+    "loss_share_gt6db_pct": 0.0
+   },
+   "estimate_date": "2018-08-22",
+   "member_rms_u_grid": 0.9292993828770585,
+   "error_rms_section_m_s": 2.9456577316724624,
+   "detection_limit_db": 90.0,
+   "dc_max_abs_m_s": 3.782036544514085,
+   "lateral_max_abs_m_s": 5.2557373046875,
+   "error_axis_limit_m_s": 6.0
+  }
+ },
+ "panels_in": {
+  "atl3_profile": [
+   1.214,
+   2.119
+  ],
+  "atl3_error": [
+   0.844,
+   2.119
+  ],
+  "atl3_loss": [
+   1.68,
+   2.119
+  ],
+  "atl3_ri": [
+   1.68,
+   2.119
+  ],
+  "atl3_rd": [
+   1.68,
+   2.119
+  ],
+  "celtic_sea_profile": [
+   1.166,
+   2.119
+  ],
+  "celtic_sea_error": [
+   0.844,
+   2.119
+  ],
+  "celtic_sea_loss": [
+   1.68,
+   2.119
+  ],
+  "celtic_sea_ri": [
+   1.68,
+   2.119
+  ],
+  "celtic_sea_rd": [
+   1.68,
+   2.119
+  ],
+  "cbar_loss_atl3": [
+   1.571,
+   0.409
+  ],
+  "cbar_change_atl3": [
+   1.518,
+   0.396
+  ],
+  "cbar_loss_celtic_sea": [
+   1.571,
+   0.409
+  ],
+  "cbar_change_celtic_sea": [
+   1.508,
+   0.396
+  ],
+  "legend": [
+   5.29,
+   0.507
+  ]
+ }
+}

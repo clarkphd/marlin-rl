@@ -1,0 +1,93 @@
+% Written by experiments/paper_c/review8_macros.py from output/review8_grid.json (review8_grid.py). Do not edit.
+\newcommand{\rvgNSites}{5\xspace}  % sites in review8_grid.json
+\newcommand{\rvgNTransects}{25\xspace}  % transects over all sites
+\newcommand{\rvgLimitDb}{90\xspace}  % limit_db = source level - noise - threshold, read from the environment config
+\newcommand{\rvgMarginDb}{20\xspace}  % margin_db: evaluation cells below limit + margin in the reference
+\newcommand{\rvgTolDb}{0.5\xspace}  % review8_grid.TOL_DB, successive-refinement stop
+\newcommand{\rvgDeepTrainDzM}{12.5\xspace}  % training depth step (simulator rule)
+\newcommand{\rvgDeepTrainDrM}{200\xspace}  % training range step (simulator rule)
+\newcommand{\rvgDeepNTransects}{10\xspace}  % transects in the group
+\newcommand{\rvgDeepTrainRmsMin}{2.5\xspace}  % level0_vs_ref rms_db, min over transects
+\newcommand{\rvgDeepTrainRmsMax}{4.2\xspace}  % level0_vs_ref rms_db, max over transects
+\newcommand{\rvgDeepTrainMedMax}{0.7\xspace}  % level0_vs_ref median_abs_db, max
+\newcommand{\rvgDeepTrainFlipMin}{1.9\xspace}  % level0_vs_ref detect_differs_pct, min
+\newcommand{\rvgDeepTrainFlipMax}{4.2\xspace}  % level0_vs_ref detect_differs_pct, max
+\newcommand{\rvgDeepHalfRmsMax}{2.0\xspace}  % level1_vs_ref rms_db (both steps halved), max
+\newcommand{\rvgDeepHalfFlipMax}{2.2\xspace}  % level1_vs_ref detect_differs_pct, max
+\newcommand{\rvgDeepLastChangeMax}{0.15\xspace}  % last successive change, max
+\newcommand{\rvgDeepRefDzFineM}{0.39\xspace}  % finest reference depth step in the group
+\newcommand{\rvgDeepRefDrFineM}{6.25\xspace}  % finest reference range step in the group
+\newcommand{\rvgDeepRefDzCoarseM}{0.78\xspace}  % coarsest reference depth step in the group
+\newcommand{\rvgDeepRefDrCoarseM}{12.5\xspace}  % coarsest reference range step in the group
+\newcommand{\rvgDeepNConverged}{10\xspace}  % transects whose last change < 0.5 dB
+\newcommand{\rvgDeepPadeFourMax}{13.29\xspace}  % np4 vs np8 on the training grid, rms max
+\newcommand{\rvgDeepPadeSixMax}{3.61\xspace}  % np6 vs np8 on the training grid, rms max
+\newcommand{\rvgDeepPadeTenMax}{0.52\xspace}  % np10 vs np8 on the training grid, rms max
+\newcommand{\rvgDeepPadeTenRefMax}{0.02\xspace}  % np10 vs np8 on the reference grid, rms max
+\newcommand{\rvgDeepMinCells}{29822\xspace}  % fewest evaluation cells on one transect
+\newcommand{\rvgGrbTrainDzM}{6.25\xspace}  % training depth step (simulator rule)
+\newcommand{\rvgGrbTrainDrM}{100\xspace}  % training range step (simulator rule)
+\newcommand{\rvgGrbNTransects}{5\xspace}  % transects in the group
+\newcommand{\rvgGrbTrainRmsMin}{1.1\xspace}  % level0_vs_ref rms_db, min over transects
+\newcommand{\rvgGrbTrainRmsMax}{2.7\xspace}  % level0_vs_ref rms_db, max over transects
+\newcommand{\rvgGrbTrainMedMax}{2.3\xspace}  % level0_vs_ref median_abs_db, max
+\newcommand{\rvgGrbTrainFlipMin}{2.8\xspace}  % level0_vs_ref detect_differs_pct, min
+\newcommand{\rvgGrbTrainFlipMax}{4.9\xspace}  % level0_vs_ref detect_differs_pct, max
+\newcommand{\rvgGrbHalfRmsMax}{1.1\xspace}  % level1_vs_ref rms_db (both steps halved), max
+\newcommand{\rvgGrbHalfFlipMax}{2.2\xspace}  % level1_vs_ref detect_differs_pct, max
+\newcommand{\rvgGrbLastChangeMax}{0.12\xspace}  % last successive change, max
+\newcommand{\rvgGrbRefDzFineM}{0.39\xspace}  % finest reference depth step in the group
+\newcommand{\rvgGrbRefDrFineM}{6.25\xspace}  % finest reference range step in the group
+\newcommand{\rvgGrbRefDzCoarseM}{0.78\xspace}  % coarsest reference depth step in the group
+\newcommand{\rvgGrbRefDrCoarseM}{12.5\xspace}  % coarsest reference range step in the group
+\newcommand{\rvgGrbNConverged}{5\xspace}  % transects whose last change < 0.5 dB
+\newcommand{\rvgGrbPadeFourMax}{0.02\xspace}  % np4 vs np8 on the training grid, rms max
+\newcommand{\rvgGrbPadeSixMax}{0.03\xspace}  % np6 vs np8 on the training grid, rms max
+\newcommand{\rvgGrbPadeTenMax}{0.04\xspace}  % np10 vs np8 on the training grid, rms max
+\newcommand{\rvgGrbPadeTenRefMax}{0.04\xspace}  % np10 vs np8 on the reference grid, rms max
+\newcommand{\rvgGrbMinCells}{1810\xspace}  % fewest evaluation cells on one transect
+\newcommand{\rvgCelTrainDzM}{6.25\xspace}  % training depth step (simulator rule)
+\newcommand{\rvgCelTrainDrM}{100\xspace}  % training range step (simulator rule)
+\newcommand{\rvgCelNTransects}{5\xspace}  % transects in the group
+\newcommand{\rvgCelTrainRmsMin}{0.3\xspace}  % level0_vs_ref rms_db, min over transects
+\newcommand{\rvgCelTrainRmsMax}{5.7\xspace}  % level0_vs_ref rms_db, max over transects
+\newcommand{\rvgCelTrainMedMax}{2.3\xspace}  % level0_vs_ref median_abs_db, max
+\newcommand{\rvgCelTrainFlipMin}{0.0\xspace}  % level0_vs_ref detect_differs_pct, min
+\newcommand{\rvgCelTrainFlipMax}{1.4\xspace}  % level0_vs_ref detect_differs_pct, max
+\newcommand{\rvgCelHalfRmsMax}{6.2\xspace}  % level1_vs_ref rms_db (both steps halved), max
+\newcommand{\rvgCelHalfFlipMax}{1.6\xspace}  % level1_vs_ref detect_differs_pct, max
+\newcommand{\rvgCelLastChangeMax}{2.17\xspace}  % last successive change, max
+\newcommand{\rvgCelRefDzFineM}{0.20\xspace}  % finest reference depth step in the group
+\newcommand{\rvgCelRefDrFineM}{3.12\xspace}  % finest reference range step in the group
+\newcommand{\rvgCelRefDzCoarseM}{1.56\xspace}  % coarsest reference depth step in the group
+\newcommand{\rvgCelRefDrCoarseM}{25\xspace}  % coarsest reference range step in the group
+\newcommand{\rvgCelNConverged}{4\xspace}  % transects whose last change < 0.5 dB
+\newcommand{\rvgCelPadeFourMax}{0.25\xspace}  % np4 vs np8 on the training grid, rms max
+\newcommand{\rvgCelPadeSixMax}{0.07\xspace}  % np6 vs np8 on the training grid, rms max
+\newcommand{\rvgCelPadeTenMax}{0.07\xspace}  % np10 vs np8 on the training grid, rms max
+\newcommand{\rvgCelPadeTenRefMax}{0.04\xspace}  % np10 vs np8 on the reference grid, rms max
+\newcommand{\rvgCelMinCells}{3092\xspace}  % fewest evaluation cells on one transect
+\newcommand{\rvgNseTrainDzM}{6.25\xspace}  % training depth step (simulator rule)
+\newcommand{\rvgNseTrainDrM}{100\xspace}  % training range step (simulator rule)
+\newcommand{\rvgNseNTransects}{5\xspace}  % transects in the group
+\newcommand{\rvgNseTrainRmsMin}{1.1\xspace}  % level0_vs_ref rms_db, min over transects
+\newcommand{\rvgNseTrainRmsMax}{6.2\xspace}  % level0_vs_ref rms_db, max over transects
+\newcommand{\rvgNseTrainMedMax}{6.1\xspace}  % level0_vs_ref median_abs_db, max
+\newcommand{\rvgNseTrainFlipMin}{0.0\xspace}  % level0_vs_ref detect_differs_pct, min
+\newcommand{\rvgNseTrainFlipMax}{16.2\xspace}  % level0_vs_ref detect_differs_pct, max
+\newcommand{\rvgNseHalfRmsMax}{4.2\xspace}  % level1_vs_ref rms_db (both steps halved), max
+\newcommand{\rvgNseHalfFlipMax}{11.1\xspace}  % level1_vs_ref detect_differs_pct, max
+\newcommand{\rvgNseLastChangeMax}{0.28\xspace}  % last successive change, max
+\newcommand{\rvgNseRefDzFineM}{0.20\xspace}  % finest reference depth step in the group
+\newcommand{\rvgNseRefDrFineM}{3.12\xspace}  % finest reference range step in the group
+\newcommand{\rvgNseRefDzCoarseM}{0.78\xspace}  % coarsest reference depth step in the group
+\newcommand{\rvgNseRefDrCoarseM}{12.5\xspace}  % coarsest reference range step in the group
+\newcommand{\rvgNseNConverged}{5\xspace}  % transects whose last change < 0.5 dB
+\newcommand{\rvgNsePadeFourMax}{0.09\xspace}  % np4 vs np8 on the training grid, rms max
+\newcommand{\rvgNsePadeSixMax}{0.13\xspace}  % np6 vs np8 on the training grid, rms max
+\newcommand{\rvgNsePadeTenMax}{0.14\xspace}  % np10 vs np8 on the training grid, rms max
+\newcommand{\rvgNsePadeTenRefMax}{0.09\xspace}  % np10 vs np8 on the reference grid, rms max
+\newcommand{\rvgNseMinCells}{71\xspace}  % fewest evaluation cells on one transect
+\newcommand{\rvgCelNotConvLastChange}{2.2\xspace}  % Celtic Sea range-independent transect, last change at the finest grid
+\newcommand{\rvgCelNotConvDzM}{0.20\xspace}  % its finest depth step (budget MAX_POINTS reached)
+\newcommand{\rvgCelNotConvDrM}{3.12\xspace}  % its finest range step

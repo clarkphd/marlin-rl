@@ -1,0 +1,106 @@
+{
+ "level": "s1x",
+ "seed": 43,
+ "env": "s1",
+ "finished": "2026-11-11T05:07:29Z",
+ "hours": 0.06,
+ "classifier_accuracy": {
+  "train": 1.0,
+  "held_out": 1.0
+ },
+ "rows": [
+  {
+   "site": "atl3",
+   "mixture": 0.97,
+   "own_expert": 0.97,
+   "median_steps": 116.0,
+   "heard": 1.0,
+   "classified_as": {
+    "atl3": 100
+   }
+  },
+  {
+   "site": "ne_pacific",
+   "mixture": 0.8,
+   "own_expert": 0.8,
+   "median_steps": 188.0,
+   "heard": 0.95,
+   "classified_as": {
+    "ne_pacific": 100
+   }
+  },
+  {
+   "site": "indian_ocean",
+   "mixture": 0.94,
+   "own_expert": 0.94,
+   "median_steps": 146.5,
+   "heard": 0.94,
+   "classified_as": {
+    "indian_ocean": 100
+   }
+  },
+  {
+   "site": "celtic_sea",
+   "mixture": 0.75,
+   "own_expert": 0.75,
+   "median_steps": 162.0,
+   "heard": 1.0,
+   "classified_as": {
+    "celtic_sea": 100
+   }
+  },
+  {
+   "site": "grand_banks",
+   "mixture": 0.87,
+   "own_expert": 0.87,
+   "median_steps": 133.0,
+   "heard": 1.0,
+   "classified_as": {
+    "grand_banks": 100
+   }
+  },
+  {
+   "site": "nw_australia",
+   "mixture": 0.75,
+   "own_expert": 0.75,
+   "median_steps": 225.0,
+   "heard": 1.0,
+   "classified_as": {
+    "nw_australia": 100
+   }
+  },
+  {
+   "site": "north_sea",
+   "mixture": 0.7,
+   "own_expert": 0.7,
+   "median_steps": 191.5,
+   "heard": 0.0,
+   "classified_as": {
+    "north_sea": 100
+   }
+  },
+  {
+   "site": "yellow_sea",
+   "mixture": 0.63,
+   "own_expert": 0.63,
+   "median_steps": 146.0,
+   "heard": 0.0,
+   "classified_as": {
+    "yellow_sea": 100
+   }
+  },
+  {
+   "site": "persian_gulf",
+   "mixture": 0.56,
+   "own_expert": 0.56,
+   "median_steps": 182.0,
+   "heard": 0.0,
+   "classified_as": {
+    "persian_gulf": 100
+   }
+  }
+ ],
+ "mixture_mean": 0.7744444444444444,
+ "experts_home_mean": 0.7744444444444444,
+ "rc": 0
+}

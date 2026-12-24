@@ -1,0 +1,323 @@
+{
+    "_description": "ARM B \u2014 improved curriculum pipeline under the minimum-time reward (env_config_mintime.json): S1->S2->S3 spatial (spherical) -> S4 cached-PE acoustic transfer -> S7a SSP-mismatch ramp (lambda 0.33 -> 0.66 -> 1.0 of sigma_target=1.34 m/s, ADR-style progressive widening). Promotion on Wilson lower 95% bound at 100 eval episodes; target task (S7a full severity) tracked at every eval. S1-S3 doubles as the improved-curriculum spatial arm vs mintime_no_curriculum.",
+    "algorithm": "PPO",
+    "policy": "MlpPolicy",
+    "total_timesteps": 530000000,
+    "n_envs": 8,
+    "seed": 42,
+    "device": "auto",
+    "hyperparams": {
+        "learning_rate": 0.000329,
+        "ppo_n_steps": 4096,
+        "batch_size": 256,
+        "ppo_n_epochs": 5,
+        "gamma": 0.95,
+        "gae_lambda": 0.95,
+        "clip_range": 0.2,
+        "ent_coef": 0.00184,
+        "vf_coef": 0.5,
+        "max_grad_norm": 0.5,
+        "net_arch": [
+            256,
+            256
+        ]
+    },
+    "eval": {
+        "eval_freq": 500000,
+        "n_eval_episodes": 100,
+        "deterministic": true,
+        "gif_freq": 0
+    },
+    "checkpoint": {
+        "save_freq": 5000000,
+        "save_dir": "checkpoints/paper_b/"
+    },
+    "wandb": {
+        "enabled": true,
+        "project": "marlin-paper-b-v31",
+        "entity": null,
+        "run_name": null,
+        "tags": [
+            "paper-b",
+            "v31",
+            "mintime",
+            "curriculum-pipeline",
+            "s7a-ramp"
+        ]
+    },
+    "curriculum": {
+        "enabled": true,
+        "stop_on_failure": true,
+        "target_stage": "S7a_r100_mismatch",
+        "consolidate_to_total": null,
+        "stages": [
+            {
+                "name": "S1_fixed_fixed",
+                "_description": "S1: fixed source + platform, spherical 100 Hz.",
+                "env_overrides": {
+                    "propagation": {
+                        "model": "spherical"
+                    },
+                    "source": {
+                        "frequency_hz": 100.0,
+                        "position_m": [
+                            30000.0,
+                            30000.0,
+                            500.0
+                        ]
+                    },
+                    "platform": {
+                        "position_m": [
+                            5000.0,
+                            5000.0,
+                            100.0
+                        ]
+                    }
+                },
+                "timesteps": 10000000,
+                "success_threshold": 0.7,
+                "min_reward": 200,
+                "min_timesteps": 1000000,
+                "eval_freq": 500000,
+                "n_eval_episodes": 100,
+                "promotion_rule": "lcb95",
+                "optuna_trials": 0
+            },
+            {
+                "name": "S2_fixed_random",
+                "_description": "S2: random platform, fixed source, spherical.",
+                "env_overrides": {
+                    "propagation": {
+                        "model": "spherical"
+                    },
+                    "source": {
+                        "frequency_hz": 100.0,
+                        "position_m": [
+                            30000.0,
+                            30000.0,
+                            500.0
+                        ]
+                    },
+                    "platform": {
+                        "position_m": "random"
+                    }
+                },
+                "timesteps": 20000000,
+                "success_threshold": 0.7,
+                "min_reward": 200,
+                "min_timesteps": 1000000,
+                "eval_freq": 500000,
+                "n_eval_episodes": 100,
+                "promotion_rule": "lcb95",
+                "optuna_trials": 0
+            },
+            {
+                "name": "S3_random_random",
+                "_description": "S3: both random, spherical. Main spatial stage. Ceiling 200M (April-protocol runs promoted by ~70M cumulative; 3x headroom).",
+                "env_overrides": {
+                    "propagation": {
+                        "model": "spherical"
+                    },
+                    "source": {
+                        "frequency_hz": 100.0,
+                        "position_m": "random"
+                    },
+                    "platform": {
+                        "position_m": "random"
+                    }
+                },
+                "timesteps": 200000000,
+                "success_threshold": 0.7,
+                "min_reward": 200,
+                "min_timesteps": 1000000,
+                "eval_freq": 500000,
+                "n_eval_episodes": 100,
+                "promotion_rule": "lcb95",
+                "optuna_trials": 0
+            },
+            {
+                "name": "S4_interp_pe",
+                "_description": "S4: cached median-SSP PyRAM at 15 Hz on the idealised Munk ocean (acoustic-fidelity transfer; ~4600 FPS).",
+                "env_overrides": {
+                    "propagation": {
+                        "model": "pyram",
+                        "mode": "median"
+                    },
+                    "source": {
+                        "frequency_hz": 15.0,
+                        "position_m": "random"
+                    },
+                    "platform": {
+                        "position_m": "random"
+                    }
+                },
+                "timesteps": 100000000,
+                "success_threshold": 0.7,
+                "min_reward": 200,
+                "min_timesteps": 5000000,
+                "eval_freq": 1000000,
+                "n_eval_episodes": 100,
+                "promotion_rule": "lcb95",
+                "optuna_trials": 0
+            },
+            {
+                "name": "S7a_r033_mismatch",
+                "_description": "S7a ramp 1/3: SSP mismatch at lambda=0.33 (sigma_eff ~ 0.45 m/s). Pool: validated North Atlantic cache (224 profiles, sigma=1.359 m/s vs target 1.34, +1.4%).",
+                "env_overrides": {
+                    "propagation": {
+                        "model": "pyram",
+                        "mode": "median"
+                    },
+                    "source": {
+                        "frequency_hz": 15.0,
+                        "position_m": "random"
+                    },
+                    "platform": {
+                        "position_m": "random"
+                    },
+                    "ocean": {
+                        "type": "mismatch",
+                        "region": {
+                            "lat_min": 36.0,
+                            "lat_max": 37.0,
+                            "lon_min": -40.0,
+                            "lon_max": -39.0
+                        },
+                        "time": {
+                            "year": 2025,
+                            "month": 6,
+                            "day": 15
+                        },
+                        "ssp_mismatch": {
+                            "enabled": true,
+                            "sigma_target": 1.34,
+                            "n_profiles": 250,
+                            "profile_cache": "experiments/paper_b/cache/s7a_na_train179.npz",
+                            "mismatch_scale": 0.33
+                        },
+                        "resolution": {
+                            "horizontal_m": 1000.0
+                        },
+                        "_resolution_note": "Horizontal grid 1 km: CMEMS native resolution is ~1/12 deg (~9 km), so 1 km still oversamples the data 9x; the 200 m default produced 1.14 GB fields x2 copies x10 processes = OOM on 16 GB (killed the 2026-06-12 run at S7a start)."
+                    }
+                },
+                "timesteps": 40000000,
+                "success_threshold": 0.6,
+                "min_reward": 100,
+                "min_timesteps": 5000000,
+                "eval_freq": 1000000,
+                "n_eval_episodes": 100,
+                "promotion_rule": "lcb95",
+                "optuna_trials": 0
+            },
+            {
+                "name": "S7a_r066_mismatch",
+                "_description": "S7a ramp 2/3: lambda=0.66 (sigma_eff ~ 0.90 m/s).",
+                "env_overrides": {
+                    "propagation": {
+                        "model": "pyram",
+                        "mode": "median"
+                    },
+                    "source": {
+                        "frequency_hz": 15.0,
+                        "position_m": "random"
+                    },
+                    "platform": {
+                        "position_m": "random"
+                    },
+                    "ocean": {
+                        "type": "mismatch",
+                        "region": {
+                            "lat_min": 36.0,
+                            "lat_max": 37.0,
+                            "lon_min": -40.0,
+                            "lon_max": -39.0
+                        },
+                        "time": {
+                            "year": 2025,
+                            "month": 6,
+                            "day": 15
+                        },
+                        "ssp_mismatch": {
+                            "enabled": true,
+                            "sigma_target": 1.34,
+                            "n_profiles": 250,
+                            "profile_cache": "experiments/paper_b/cache/s7a_na_train179.npz",
+                            "mismatch_scale": 0.66
+                        },
+                        "resolution": {
+                            "horizontal_m": 1000.0
+                        },
+                        "_resolution_note": "Horizontal grid 1 km: CMEMS native resolution is ~1/12 deg (~9 km), so 1 km still oversamples the data 9x; the 200 m default produced 1.14 GB fields x2 copies x10 processes = OOM on 16 GB (killed the 2026-06-12 run at S7a start)."
+                    }
+                },
+                "timesteps": 40000000,
+                "success_threshold": 0.6,
+                "min_reward": 100,
+                "min_timesteps": 5000000,
+                "eval_freq": 1000000,
+                "n_eval_episodes": 100,
+                "promotion_rule": "lcb95",
+                "optuna_trials": 0
+            },
+            {
+                "name": "S7a_r100_mismatch",
+                "_description": "S7a ramp 3/3: full calibrated severity lambda=1.0 (sigma 1.359 m/s). early_stop=false: trains to the full 120M budget at full severity so the deployed policy is converged (this is the robustness-eval checkpoint).",
+                "env_overrides": {
+                    "propagation": {
+                        "model": "pyram",
+                        "mode": "median"
+                    },
+                    "source": {
+                        "frequency_hz": 15.0,
+                        "position_m": "random"
+                    },
+                    "platform": {
+                        "position_m": "random"
+                    },
+                    "ocean": {
+                        "type": "mismatch",
+                        "region": {
+                            "lat_min": 36.0,
+                            "lat_max": 37.0,
+                            "lon_min": -40.0,
+                            "lon_max": -39.0
+                        },
+                        "time": {
+                            "year": 2025,
+                            "month": 6,
+                            "day": 15
+                        },
+                        "ssp_mismatch": {
+                            "enabled": true,
+                            "sigma_target": 1.34,
+                            "n_profiles": 250,
+                            "profile_cache": "experiments/paper_b/cache/s7a_na_train179.npz",
+                            "mismatch_scale": 1.0
+                        },
+                        "resolution": {
+                            "horizontal_m": 1000.0
+                        },
+                        "_resolution_note": "Horizontal grid 1 km: CMEMS native resolution is ~1/12 deg (~9 km), so 1 km still oversamples the data 9x; the 200 m default produced 1.14 GB fields x2 copies x10 processes = OOM on 16 GB (killed the 2026-06-12 run at S7a start)."
+                    }
+                },
+                "timesteps": 120000000,
+                "success_threshold": 0.6,
+                "min_reward": 100,
+                "min_timesteps": 5000000,
+                "eval_freq": 1000000,
+                "n_eval_episodes": 100,
+                "promotion_rule": "lcb95",
+                "early_stop": false,
+                "optuna_trials": 0
+            }
+        ]
+    },
+    "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+    ]
+}

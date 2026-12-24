@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use MARLIN, please cite it."
+title: "MARLIN: Marine Acoustic Reinforcement Learning INterface"
+type: software
+version: 4.0.0a1
+license: MIT
+repository-code: "https://github.com/clarkphd/marlin-rl"
+authors:
+  - family-names: Clark
+    given-names: Edward
+preferred-citation:
+  type: article
+  title: "MARLIN: An Ocean Acoustic Environment for Reinforcement Learning"
+  authors:
+    - family-names: Clark
+      given-names: Edward
+    - family-names: Hunter
+      given-names: Alan
+    - family-names: Donnelly
+      given-names: Marcus
+  journal: "IEEE Journal of Oceanic Engineering"
+  year: 2026
+  notes: "Under review."

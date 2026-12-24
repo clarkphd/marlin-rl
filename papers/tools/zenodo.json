@@ -1,0 +1,28 @@
+{
+ "title": "MARLIN: stored results behind the papers and the thesis",
+ "upload_type": "dataset",
+ "description": "<p>Trained policies, evaluation records and stored ocean fields behind two studies of passive sonar search with reinforcement learning: <em>MARLIN: An Ocean Acoustic Environment for Reinforcement Learning</em> (the environment paper) and <em>Curriculum Reinforcement Learning for Passive Sonar Search</em> (the curriculum paper). The code that made these files, draws the figures from them and repeats the training is at <a href=\"https://github.com/clarkphd/marlin-rl\">github.com/clarkphd/marlin-rl</a>, folder <code>papers</code>. There, <code>python papers/reproduce.py pull environment</code> and <code>pull curriculum</code> download these files, check them and put them in place.</p><p>Environment paper:</p><ul><li><code>environment_results.tar.gz</code>: the trained policies with their checkpoints and evaluation histories</li><li><code>environment_output.tar.gz</code>: stored evaluations, site comparisons and timings</li></ul><p>Curriculum paper:</p><ul><li><code>paperc_output.tar.gz</code>: benchmark records of every episode with tracks, policy weights and analysis summaries</li><li><code>paperc_cache.tar.gz</code>: the sound speed estimate sets and fields used for training and the benchmark</li><li><code>paperc_record.tar.gz</code>: the training record (evaluation histories and stage states)</li><li><code>paperc_ch6build.tar.gz</code>: the record of the builder of the sound speed profile sets</li></ul><p>The seabed sediment database that both studies read is not included; <code>papers/DATA.md</code> in the repository says where to get it.</p><p>Sources: some files hold sound speed calculated from E.U. Copernicus Marine Service Information (doi:10.48670/moi-00016, doi:10.48670/moi-00021) and seabed depths cut from the GEBCO_2024 Grid (doi:10.5285/1c44ce99-0a0d-5f4f-e063-7086abc0ea0f).</p>",
+ "creators": [
+  {
+   "name": "Clark, Edward",
+   "affiliation": "University of Bath"
+  }
+ ],
+ "license": "cc-by-4.0",
+ "access_right": "open",
+ "keywords": [
+  "underwater acoustics",
+  "reinforcement learning",
+  "passive sonar",
+  "autonomous underwater vehicles"
+ ],
+ "related_identifiers": [
+  {
+   "identifier": "https://github.com/clarkphd/marlin-rl",
+   "relation": "isSupplementTo",
+   "resource_type": "software"
+  }
+ ],
+ "version": "1.0",
+ "language": "eng"
+}

@@ -1,0 +1,110 @@
+{
+    "_description": "A small search task that trains in minutes on a laptop: source and vehicle anywhere in a 20 km box of deep water, 8 headings at one depth, 1000 s steps, and a reward for every kilometre closed.",
+    "time_step_s": 1000.0,
+    "ocean": {
+        "type": "idealised",
+        "x_km": 20.0,
+        "y_km": 20.0,
+        "z_m": 4000.0,
+        "sound_speed": "munk",
+        "bathymetry": {
+            "type": "flat",
+            "depth_m": 3900.0
+        }
+    },
+    "propagation": {
+        "model": {
+            "type": "spherical"
+        },
+        "mode": "per_path"
+    },
+    "noise": {
+        "type": "constant",
+        "level_db": 90.0
+    },
+    "platforms": [
+        {
+            "id": "source",
+            "roles": [
+                "target"
+            ],
+            "placement": {
+                "type": "random",
+                "depth_m": 500.0
+            },
+            "tones": [
+                {
+                    "frequency_hz": 100.0,
+                    "level_db": 190.0
+                }
+            ]
+        },
+        {
+            "id": "vehicle",
+            "roles": [
+                "searcher"
+            ],
+            "placement": {
+                "type": "random",
+                "depth_m": 100.0,
+                "min_separation_m": {
+                    "source": 6000.0
+                }
+            },
+            "dynamics": {
+                "type": "ideal",
+                "speed_m_s": 1.0
+            },
+            "actions": {
+                "type": "heading",
+                "n_headings": 8
+            },
+            "sensors": {
+                "sonar": {
+                    "type": "passive_sonar",
+                    "detector": {
+                        "type": "threshold",
+                        "threshold_db": 10.0
+                    }
+                }
+            },
+            "endurance_h": 24.0
+        }
+    ],
+    "task": {
+        "type": "search",
+        "arrival_radius_m": 2000.0,
+        "reward": [
+            {
+                "type": "step",
+                "value": -0.1
+            },
+            {
+                "type": "approach",
+                "value": 1.0
+            },
+            {
+                "type": "event",
+                "name": "arrived",
+                "value": 10.0
+            }
+        ],
+        "observation": [
+            {
+                "type": "heading"
+            },
+            {
+                "type": "position",
+                "horizontal_m": 20000.0
+            },
+            {
+                "type": "history",
+                "steps": 6,
+                "relative": true,
+                "horizontal_m": 4000.0,
+                "low_db": 10.0,
+                "high_db": 35.0
+            }
+        ]
+    }
+}

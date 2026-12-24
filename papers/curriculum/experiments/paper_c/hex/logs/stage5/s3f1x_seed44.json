@@ -1,0 +1,12 @@
+{
+ "level": "s3f1x",
+ "seed": 44,
+ "env": "s3",
+ "finished": "2026-11-23T11:37:30Z",
+ "hours": 0.0,
+ "classifier_accuracy": null,
+ "rows": null,
+ "mixture_mean": null,
+ "experts_home_mean": null,
+ "rc": 2
+}

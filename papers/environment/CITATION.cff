@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: >-
+  If you use MARLIN in your research, please cite both the software and
+  the system paper below.
+title: "MARLIN: Marine Acoustic Reinforcement Learning INterface"
+type: software
+authors:
+  - family-names: Clark
+    given-names: Edward
+    affiliation: "Department of Computer Science, University of Bath"
+license: MIT
+version: 3.1.4
+repository-code: "https://github.com/clarkphd/marlin-rl"
+keywords:
+  - underwater acoustics
+  - reinforcement learning
+  - passive sonar
+  - parabolic equation
+  - gymnasium
+preferred-citation:
+  type: article
+  title: "MARLIN: An Ocean Acoustic Environment for Reinforcement Learning"
+  authors:
+    - family-names: Clark
+      given-names: Edward
+    - family-names: Hunter
+      given-names: Alan
+    - family-names: Donnelly
+      given-names: Marcus
+  journal: "IEEE Journal of Oceanic Engineering"
+  year: 2026
+  notes: "Under review."

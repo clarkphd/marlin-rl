@@ -1,0 +1,68 @@
+{
+    "_description": "ARM C — no-curriculum baseline under the minimum-time reward: train directly on S3 (random-random, spherical) from scratch. Comparison arm for mintime_curriculum_pipeline S1-S3 (curriculum benefit under the corrected reward). Same promotion statistics (lcb95, 100 episodes) so time-to-threshold is directly comparable; eval_history.csv gives success at any matched cumulative budget.",
+    "algorithm": "PPO",
+    "policy": "MlpPolicy",
+    "total_timesteps": 500000000,
+    "n_envs": 8,
+    "seed": 42,
+    "device": "auto",
+    "hyperparams": {
+        "learning_rate": 3.29e-4,
+        "ppo_n_steps": 4096,
+        "batch_size": 256,
+        "ppo_n_epochs": 5,
+        "gamma": 0.95,
+        "gae_lambda": 0.95,
+        "clip_range": 0.2,
+        "ent_coef": 0.00184,
+        "vf_coef": 0.5,
+        "max_grad_norm": 0.5,
+        "net_arch": [256, 256]
+    },
+    "eval": {
+        "eval_freq": 500000,
+        "n_eval_episodes": 100,
+        "deterministic": true,
+        "gif_freq": 0
+    },
+    "checkpoint": {
+        "save_freq": 5000000,
+        "save_dir": "checkpoints/paper_b/"
+    },
+    "wandb": {
+        "enabled": true,
+        "project": "marlin-paper-b-v31",
+        "entity": null,
+        "run_name": null,
+        "tags": ["paper-b", "v31", "mintime", "no-curriculum"]
+    },
+    "curriculum": {
+        "enabled": true,
+        "stop_on_failure": true,
+        "target_stage": null,
+        "consolidate_to_total": null,
+        "stages": [
+            {
+                "name": "no_curriculum_S3",
+                "_description": "Direct training on the full spatial task (S3-equivalent).",
+                "env_overrides": {
+                    "propagation": {"model": "spherical"},
+                    "source": {
+                        "frequency_hz": 100.0,
+                        "position_m": "random"
+                    },
+                    "platform": {"position_m": "random"}
+                },
+                "timesteps": 500000000,
+                "success_threshold": 0.7,
+                "min_reward": 200,
+                "min_timesteps": 1000000,
+                "eval_freq": 500000,
+                "n_eval_episodes": 100,
+                "promotion_rule": "lcb95",
+                "optuna_trials": 0
+            }
+        ]
+    },
+    "seeds": [42, 43, 44, 45, 46]
+}

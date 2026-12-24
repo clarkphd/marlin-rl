@@ -1,0 +1,243 @@
+{
+    "_description": "Two vehicles search a 100 km box of deep ocean for one 100 Hz source and localise it. The ocean has the Munk profile over a flat seabed at 5000 m, and propagation is a range-independent parabolic equation field: the source is heard within about 4 km and again in a convergence zone near 60 km. Each vehicle runs a particle tracker that predicts with the same field, fed by its own sonar and by the measurements the others send over a low-rate 900 Hz link in turn. The same problem as the four-vehicle scenario with fewer vehicles, for comparing team sizes.",
+    "time_step_s": 300.0,
+    "ocean": {
+        "type": "idealised",
+        "x_km": 100.0,
+        "y_km": 100.0,
+        "z_m": 5000.0,
+        "sound_speed": "munk",
+        "bathymetry": {
+            "type": "flat",
+            "depth_m": 5000.0
+        }
+    },
+    "wind": {
+        "type": "power_law",
+        "speed_10m_m_s": 6.0
+    },
+    "propagation": {
+        "model": {
+            "type": "ram",
+            "depth_decimation": 4
+        },
+        "mode": "range_independent",
+        "spacing_m": 100.0,
+        "absorption": "thorp"
+    },
+    "noise": {
+        "type": "wenz",
+        "shipping": 0.5
+    },
+    "network": {
+        "type": "acoustic",
+        "model": {
+            "type": "spherical"
+        },
+        "absorption": "thorp"
+    },
+    "platforms": [
+        {
+            "id": "source",
+            "roles": [
+                "target"
+            ],
+            "placement": {
+                "type": "random",
+                "depth_m": 200.0,
+                "margin_fraction": 0.1
+            },
+            "tones": [
+                {
+                    "frequency_hz": 100.0,
+                    "level_db": 170.0
+                }
+            ]
+        },
+        {
+            "id": "auv_1",
+            "roles": [
+                "searcher"
+            ],
+            "placement": {
+                "type": "random",
+                "depth_m": 300.0,
+                "min_separation_m": {
+                    "source": 8000.0
+                }
+            },
+            "dynamics": {
+                "type": "kinematic",
+                "cruise_speed_m_s": 1.5
+            },
+            "actions": {
+                "type": "heading",
+                "n_headings": 16
+            },
+            "navigator": {
+                "type": "dead_reckoning"
+            },
+            "sensors": {
+                "sonar": {
+                    "type": "passive_sonar",
+                    "snr_noise_db": 2.0,
+                    "detector": {
+                        "type": "threshold",
+                        "threshold_db": 6.0
+                    }
+                }
+            },
+            "modem": {
+                "frequency_hz": 900.0,
+                "source_level_db": 190.0,
+                "bandwidth_hz": 100.0,
+                "bit_rate_bps": 50.0
+            },
+            "estimators": {
+                "tracker": {
+                    "type": "particle",
+                    "n_particles": 4000,
+                    "source_level_db": 170.0,
+                    "snr_sigma_db": 6.0,
+                    "detection_threshold_db": 6.0,
+                    "depth_prior_m": [
+                        50.0,
+                        400.0
+                    ],
+                    "roughening_m": 300.0,
+                    "model": "world"
+                }
+            },
+            "report_sensor": "sonar",
+            "report_interval": 4,
+            "report_phase": 0
+        },
+        {
+            "id": "auv_2",
+            "roles": [
+                "searcher"
+            ],
+            "placement": {
+                "type": "random",
+                "depth_m": 300.0,
+                "min_separation_m": {
+                    "source": 8000.0,
+                    "auv_1": 5000.0
+                }
+            },
+            "dynamics": {
+                "type": "kinematic",
+                "cruise_speed_m_s": 1.5
+            },
+            "actions": {
+                "type": "heading",
+                "n_headings": 16
+            },
+            "navigator": {
+                "type": "dead_reckoning"
+            },
+            "sensors": {
+                "sonar": {
+                    "type": "passive_sonar",
+                    "snr_noise_db": 2.0,
+                    "detector": {
+                        "type": "threshold",
+                        "threshold_db": 6.0
+                    }
+                }
+            },
+            "modem": {
+                "frequency_hz": 900.0,
+                "source_level_db": 190.0,
+                "bandwidth_hz": 100.0,
+                "bit_rate_bps": 50.0
+            },
+            "estimators": {
+                "tracker": {
+                    "type": "particle",
+                    "n_particles": 4000,
+                    "source_level_db": 170.0,
+                    "snr_sigma_db": 6.0,
+                    "detection_threshold_db": 6.0,
+                    "depth_prior_m": [
+                        50.0,
+                        400.0
+                    ],
+                    "roughening_m": 300.0,
+                    "model": "world"
+                }
+            },
+            "report_sensor": "sonar",
+            "report_interval": 4,
+            "report_phase": 2
+        }
+    ],
+    "task": {
+        "type": "localise",
+        "error_tolerance_m": 1500.0,
+        "spread_tolerance_m": 3000.0,
+        "hold_steps": 5,
+        "shared_reward": true,
+        "max_steps": 300,
+        "reward": [
+            {
+                "type": "localisation_gain",
+                "scale_m": 5000.0
+            },
+            {
+                "type": "event",
+                "name": "success",
+                "value": 10.0
+            },
+            {
+                "type": "standoff",
+                "distance_m": 1000.0,
+                "value": -0.2
+            },
+            {
+                "type": "step",
+                "value": -0.05
+            }
+        ],
+        "observation": [
+            {
+                "type": "position",
+                "horizontal_m": 100000.0,
+                "depth_m": 5000.0
+            },
+            {
+                "type": "heading",
+                "encoding": "sincos"
+            },
+            {
+                "type": "snr"
+            },
+            {
+                "type": "estimate",
+                "range_m": 100000.0
+            },
+            {
+                "type": "belief_map",
+                "n_bearings": 8,
+                "range_edges_km": [
+                    5.0,
+                    20.0,
+                    50.0,
+                    70.0
+                ]
+            },
+            {
+                "type": "reports",
+                "count": 3,
+                "range_m": 100000.0,
+                "max_age_s": 7200.0
+            },
+            {
+                "type": "history",
+                "steps": 8,
+                "horizontal_m": 100000.0,
+                "depth_m": 5000.0
+            }
+        ]
+    }
+}

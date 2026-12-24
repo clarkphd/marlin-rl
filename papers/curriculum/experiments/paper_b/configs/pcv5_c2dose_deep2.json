@@ -1,0 +1,298 @@
+{
+  "_description": "Paper C programme (31 Oct 2026), C2 dose arm 'deep2' (ATL3 + NE Pacific): pcv5_c1's S1-S3 + C1 reused, then C2 restricted to those two sites for pcv5_c2's realised C2 budget, fixed encoding (env_config_atl3_envobs_v4.json).",
+  "algorithm": "PPO",
+  "policy": "MlpPolicy",
+  "total_timesteps": 370000000,
+  "n_envs": 8,
+  "seed": 42,
+  "device": "auto",
+  "hyperparams": {
+    "learning_rate": 0.000329,
+    "ppo_n_steps": 4096,
+    "batch_size": 256,
+    "ppo_n_epochs": 5,
+    "gamma": 0.95,
+    "gae_lambda": 0.95,
+    "clip_range": 0.2,
+    "ent_coef": 0.00184,
+    "vf_coef": 0.5,
+    "max_grad_norm": 0.5,
+    "net_arch": [
+      256,
+      256
+    ]
+  },
+  "eval": {
+    "eval_freq": 1000000,
+    "n_eval_episodes": 100,
+    "deterministic": true,
+    "gif_freq": 0
+  },
+  "checkpoint": {
+    "save_freq": 5000000,
+    "save_dir": "checkpoints/paper_b/"
+  },
+  "wandb": {
+    "enabled": true,
+    "project": "marlin-paper-b-v32",
+    "entity": null,
+    "run_name": null,
+    "tags": [
+      "paper-b",
+      "v32",
+      "atl3",
+      "constant-depth",
+      "paper-c",
+      "ladder",
+      "lagged-estimate",
+      "multisite",
+      "range-dependent"
+    ]
+  },
+  "curriculum": {
+    "enabled": true,
+    "stop_on_failure": true,
+    "target_stage": "C2dose_deep2_median_true",
+    "consolidate_to_total": null,
+    "stages": [
+      {
+        "name": "S1_fixed_fixed",
+        "_description": "S1: fixed source + platform, spherical 100 Hz.",
+        "env_overrides": {
+          "propagation": {
+            "model": "spherical"
+          },
+          "source": {
+            "frequency_hz": 100.0,
+            "position_m": [
+              30000.0,
+              30000.0,
+              500.0
+            ]
+          },
+          "platform": {
+            "position_m": [
+              5000.0,
+              5000.0,
+              100.0
+            ]
+          }
+        },
+        "timesteps": 10000000,
+        "success_threshold": 0.7,
+        "min_reward": 200,
+        "min_timesteps": 1000000,
+        "eval_freq": 500000,
+        "n_eval_episodes": 100,
+        "promotion_rule": "lcb95",
+        "optuna_trials": 0
+      },
+      {
+        "name": "S2_fixed_random",
+        "_description": "S2: random platform start (x,y; depth pinned at 100 m), fixed source.",
+        "env_overrides": {
+          "propagation": {
+            "model": "spherical"
+          },
+          "source": {
+            "frequency_hz": 100.0,
+            "position_m": [
+              30000.0,
+              30000.0,
+              500.0
+            ]
+          },
+          "platform": {
+            "position_m": "random"
+          }
+        },
+        "timesteps": 20000000,
+        "success_threshold": 0.7,
+        "min_reward": 200,
+        "min_timesteps": 1000000,
+        "eval_freq": 500000,
+        "n_eval_episodes": 100,
+        "promotion_rule": "lcb95",
+        "optuna_trials": 0
+      },
+      {
+        "name": "S3_random_random",
+        "_description": "S3: both randomised in x,y at constant depth, spherical. Full spatial task.",
+        "env_overrides": {
+          "propagation": {
+            "model": "spherical"
+          },
+          "source": {
+            "frequency_hz": 100.0,
+            "position_m": "random"
+          },
+          "platform": {
+            "position_m": "random"
+          }
+        },
+        "timesteps": 200000000,
+        "success_threshold": 0.7,
+        "min_reward": 200,
+        "min_timesteps": 1000000,
+        "eval_freq": 500000,
+        "n_eval_episodes": 100,
+        "promotion_rule": "lcb95",
+        "optuna_trials": 0
+      },
+      {
+        "name": "C1_atl3_median_true",
+        "_description": "C1 (24 Oct 2026): median-mode PE at ATL3 over the training block, 15 Hz, 190 dB; every episode draws a real training-day profile as the truth and observes it (no mismatch), fixed encoding. The spherical model is taken over with the first-layer columns of the 88 bathymetry and sound-speed slots zeroed (zero_untrained_env_inputs; those slots were zeros in S1-S3).",
+        "env_overrides": {
+          "propagation": {
+            "model": "pyram",
+            "mode": "median"
+          },
+          "source": {
+            "frequency_hz": 15.0,
+            "position_m": "random"
+          },
+          "platform": {
+            "position_m": "random"
+          },
+          "ocean": {
+            "type": "mismatch",
+            "region": {
+              "lat_min": -0.2,
+              "lat_max": 0.2,
+              "lon_min": -10.2,
+              "lon_max": -9.8
+            },
+            "time": {
+              "year": 2025,
+              "month": 6,
+              "day": 15
+            },
+            "gebco_path": "experiments/paper_b/cache/gebco_atl3_subset.nc",
+            "bathymetry": {
+              "type": "gebco"
+            },
+            "ssp_mismatch": {
+              "enabled": true,
+              "sigma_target": null,
+              "n_profiles": 250,
+              "profile_cache": "experiments/paper_b/cache/atl3_train_tb.npz",
+              "mismatch_scale": 1.0,
+              "observed_profile": "true"
+            },
+            "resolution": {
+              "horizontal_m": 1000.0
+            }
+          }
+        },
+        "timesteps": 100000000,
+        "success_threshold": 0.6,
+        "min_reward": 100,
+        "min_timesteps": 5000000,
+        "eval_freq": 1000000,
+        "n_eval_episodes": 100,
+        "promotion_rule": "lcb95",
+        "optuna_trials": 0,
+        "zero_untrained_env_inputs": true
+      },
+      {
+        "name": "C2dose_deep2_median_true",
+        "_description": "C2dose deep2 (31 Oct 2026): C2 restricted to two training sites (ATL3 + NE Pacific): median-mode PE, 15 Hz, 190 dB, every episode draws a site and a real training-day profile of that site's record as the truth and observes it (no mismatch), real seabeds for the platform; gate episodes alternate between the sites (stratified by seed) with the day drawn independently of the site. Trains for the steps pcv5_c2's C2 realised on the same seed (budget_match); early_stop false, gate recorded; fixed encoding. 40M fallback ceiling.",
+        "env_overrides": {
+          "propagation": {
+            "model": "pyram",
+            "mode": "median"
+          },
+          "source": {
+            "frequency_hz": 15.0,
+            "position_m": "random",
+            "source_level_db": 190.0
+          },
+          "platform": {
+            "position_m": "random"
+          },
+          "ocean": {
+            "type": "multisite",
+            "sites": [
+              {
+                "type": "mismatch",
+                "region": {
+                  "lat_min": -0.2,
+                  "lat_max": 0.2,
+                  "lon_min": -10.2,
+                  "lon_max": -9.8
+                },
+                "time": {
+                  "year": 2025,
+                  "month": 6,
+                  "day": 15
+                },
+                "gebco_path": "experiments/paper_b/cache/gebco_atl3_subset.nc",
+                "bathymetry": {
+                  "type": "gebco"
+                },
+                "ssp_mismatch": {
+                  "enabled": true,
+                  "sigma_target": null,
+                  "n_profiles": 250,
+                  "profile_cache": "experiments/paper_b/cache/atl3_train_tb.npz",
+                  "mismatch_scale": 1.0,
+                  "observed_profile": "true"
+                },
+                "resolution": {
+                  "horizontal_m": 1000.0
+                }
+              },
+              {
+                "type": "mismatch",
+                "region": {
+                  "lat_min": 29.8,
+                  "lat_max": 30.2,
+                  "lon_min": -140.23094010767585,
+                  "lon_max": -139.76905989232415
+                },
+                "time": {
+                  "year": 2025,
+                  "month": 6,
+                  "day": 15
+                },
+                "gebco_path": "experiments/paper_c/cache/gebco_ne_pacific_subset.nc",
+                "bathymetry": {
+                  "type": "gebco"
+                },
+                "ssp_mismatch": {
+                  "enabled": true,
+                  "sigma_target": null,
+                  "n_profiles": 250,
+                  "profile_cache": "experiments/paper_c/cache/ne_pacific_train_tb.npz",
+                  "mismatch_scale": 1.0,
+                  "observed_profile": "true"
+                },
+                "resolution": {
+                  "horizontal_m": 1000.0
+                }
+              }
+            ],
+            "site_seed_mode": "independent",
+            "site_selection": "stratified"
+          }
+        },
+        "timesteps": 40000000,
+        "success_threshold": 0.6,
+        "min_reward": 100,
+        "min_timesteps": 5000000,
+        "eval_freq": 1000000,
+        "n_eval_episodes": 100,
+        "promotion_rule": "lcb95",
+        "optuna_trials": 0,
+        "early_stop": false
+      }
+    ]
+  },
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ]
+}

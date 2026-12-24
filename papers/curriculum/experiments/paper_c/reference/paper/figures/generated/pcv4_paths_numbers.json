@@ -1,0 +1,2066 @@
+{
+ "figure": "pcv4_paths",
+ "script": "experiments/paper_c/figures/fig_pcv4_paths.py",
+ "recorder": "experiments/paper_c/evaluate_tracks.py --cell hf_s44_<TAG>_<SITE>_eval_rd_lag90 --mode real --episodes 0-3",
+ "episodes": [
+  0,
+  1,
+  2,
+  3
+ ],
+ "episode_colors": {
+  "0": "#0072B2",
+  "1": "#E69F00",
+  "2": "#009E73",
+  "3": "#CC79A7"
+ },
+ "path_length": "horizontal length of the recorded track (start + one position per step), km",
+ "start_to_source": "horizontal start-to-source distance at reset, km",
+ "matched_cell": "seed, outcome, reason, step count, start and source identical to the held-out cell's episode",
+ "closest_approach": "smallest horizontal platform-source distance over the recorded positions, km",
+ "frac_positions_within_250m_of_edge": "fraction of recorded positions within 250 m of a box wall",
+ "cells_1km_visited": "number of distinct 1 km x 1 km cells of the box the recorded positions fall in",
+ "all_matched": true,
+ "rows": [
+  {
+   "policy": "S3",
+   "policy_name": "Spherical Baseline",
+   "site": "atl3",
+   "site_class": "deep",
+   "site_role": "training site",
+   "episode": 0,
+   "seed": 100000,
+   "outcome": "captured",
+   "reason": "reached_source",
+   "steps": 86,
+   "path_length_km": 42.68,
+   "start_to_source_km": 37.22,
+   "path_over_straight": 1.15,
+   "closest_approach_km": 2.26,
+   "frac_positions_within_250m_of_edge": 0.023,
+   "cells_1km_visited": 47,
+   "end_km": [
+    8.236,
+    22.751
+   ],
+   "start_km": [
+    41.702,
+    34.68
+   ],
+   "source_km": [
+    7.187,
+    20.754
+   ],
+   "matched_cell": true,
+   "cell_success_rate": 0.59,
+   "track_file": "experiments/paper_c/output/tracks/hf_s44_S3_atl3_eval_rd_lag90_15hz_real_ep0-3.json",
+   "cell_file": "experiments/paper_c/output/heldout/hf_s44_S3_atl3_eval_rd_lag90.json"
+  },
+  {
+   "policy": "S3",
+   "policy_name": "Spherical Baseline",
+   "site": "atl3",
+   "site_class": "deep",
+   "site_role": "training site",
+   "episode": 1,
+   "seed": 100001,
+   "outcome": "battery_exhausted",
+   "reason": "battery_exhausted",
+   "steps": 865,
+   "path_length_km": 429.62,
+   "start_to_source_km": 42.18,
+   "path_over_straight": 10.19,
+   "closest_approach_km": 10.88,
+   "frac_positions_within_250m_of_edge": 0.0,
+   "cells_1km_visited": 331,
+   "end_km": [
+    5.319,
+    11.168
+   ],
+   "start_km": [
+    3.83,
+    9.593
+   ],
+   "source_km": [
+    35.933,
+    36.946
+   ],
+   "matched_cell": true,
+   "cell_success_rate": 0.59,
+   "track_file": "experiments/paper_c/output/tracks/hf_s44_S3_atl3_eval_rd_lag90_15hz_real_ep0-3.json",
+   "cell_file": "experiments/paper_c/output/heldout/hf_s44_S3_atl3_eval_rd_lag90.json"
+  },
+  {
+   "policy": "S3",
+   "policy_name": "Spherical Baseline",
+   "site": "atl3",
+   "site_class": "deep",
+   "site_role": "training site",
+   "episode": 2,
+   "seed": 100002,
+   "outcome": "battery_exhausted",
+   "reason": "battery_exhausted",
+   "steps": 865,
+   "path_length_km": 429.64,
+   "start_to_source_km": 16.38,
+   "path_over_straight": 26.24,
+   "closest_approach_km": 4.65,
+   "frac_positions_within_250m_of_edge": 0.0,
+   "cells_1km_visited": 299,
+   "end_km": [
+    26.847,
+    17.969
+   ],
+   "start_km": [
+    27.112,
+    18.224
+   ],
+   "source_km": [
+    39.585,
+    28.834
+   ],
+   "matched_cell": true,
+   "cell_success_rate": 0.59,
+   "track_file": "experiments/paper_c/output/tracks/hf_s44_S3_atl3_eval_rd_lag90_15hz_real_ep0-3.json",
+   "cell_file": "experiments/paper_c/output/heldout/hf_s44_S3_atl3_eval_rd_lag90.json"
+  },
+  {
+   "policy": "S3",
+   "policy_name": "Spherical Baseline",
+   "site": "atl3",
+   "site_class": "deep",
+   "site_role": "training site",
+   "episode": 3,
+   "seed": 100003,
+   "outcome": "captured",
+   "reason": "reached_source",
+   "steps": 202,
+   "path_length_km": 100.3,
+   "start_to_source_km": 24.28,
+   "path_over_straight": 4.13,
+   "closest_approach_km": 2.85,
+   "frac_positions_within_250m_of_edge": 0.0,
+   "cells_1km_visited": 110,
+   "end_km": [
+    4.865,
+    29.131
+   ],
+   "start_km": [
+    25.734,
+    22.56
+   ],
+   "source_km": [
+    3.105,
+    31.371
+   ],
+   "matched_cell": true,
+   "cell_success_rate": 0.59,
+   "track_file": "experiments/paper_c/output/tracks/hf_s44_S3_atl3_eval_rd_lag90_15hz_real_ep0-3.json",
+   "cell_file": "experiments/paper_c/output/heldout/hf_s44_S3_atl3_eval_rd_lag90.json"
+  },
+  {
+   "policy": "S3",
+   "policy_name": "Spherical Baseline",
+   "site": "celtic_sea",
+   "site_class": "shelf",
+   "site_role": "training site",
+   "episode": 0,
+   "seed": 100000,
+   "outcome": "captured",
+   "reason": "reached_source",
+   "steps": 139,
+   "path_length_km": 69.16,
+   "start_to_source_km": 36.61,
+   "path_over_straight": 1.89,
+   "closest_approach_km": 2.86,
+   "frac_positions_within_250m_of_edge": 0.007,
+   "cells_1km_visited": 74,
+   "end_km": [
+    4.608,
+    22.759
+   ],
+   "start_km": [
+    40.754,
+    35.468
+   ],
+   "source_km": [
+    7.024,
+    21.226
+   ],
+   "matched_cell": true,
+   "cell_success_rate": 0.41,
+   "track_file": "experiments/paper_c/output/tracks/hf_s44_S3_celtic_sea_eval_rd_lag90_15hz_real_ep0-3.json",
+   "cell_file": "experiments/paper_c/output/heldout/hf_s44_S3_celtic_sea_eval_rd_lag90.json"
+  },
+  {
+   "policy": "S3",
+   "policy_name": "Spherical Baseline",
+   "site": "celtic_sea",
+   "site_class": "shelf",
+   "site_role": "training site",
+   "episode": 1,
+   "seed": 100001,
+   "outcome": "battery_exhausted",
+   "reason": "battery_exhausted",
+   "steps": 865,
+   "path_length_km": 431.09,
+   "start_to_source_km": 42.03,
+   "path_over_straight": 10.26,
+   "closest_approach_km": 16.89,
+   "frac_positions_within_250m_of_edge": 0.0,
+   "cells_1km_visited": 230,
+   "end_km": [
+    5.632,
+    23.294
+   ],
+   "start_km": [
+    3.743,
+    9.811
+   ],
+   "source_km": [
+    35.117,
+    37.786
+   ],
+   "matched_cell": true,
+   "cell_success_rate": 0.41,
+   "track_file": "experiments/paper_c/output/tracks/hf_s44_S3_celtic_sea_eval_rd_lag90_15hz_real_ep0-3.json",
+   "cell_file": "experiments/paper_c/output/heldout/hf_s44_S3_celtic_sea_eval_rd_lag90.json"
+  },
+  {
+   "policy": "S3",
+   "policy_name": "Spherical Baseline",
+   "site": "celtic_sea",
+   "site_class": "shelf",
+   "site_role": "training site",
+   "episode": 2,
+   "seed": 100002,
+   "outcome": "battery_exhausted",
+   "reason": "battery_exhausted",
+   "steps": 865,
+   "path_length_km": 431.13,
+   "start_to_source_km": 16.32,
+   "path_over_straight": 26.42,
+   "closest_approach_km": 7.83,
+   "frac_positions_within_250m_of_edge": 0.0,
+   "cells_1km_visited": 270,
+   "end_km": [
+    5.277,
+    20.306
+   ],
+   "start_km": [
+    26.495,
+    18.638
+   ],
+   "source_km": [
+    38.685,
+    29.489
+   ],
+   "matched_cell": true,
+   "cell_success_rate": 0.41,
+   "track_file": "experiments/paper_c/output/tracks/hf_s44_S3_celtic_sea_eval_rd_lag90_15hz_real_ep0-3.json",
+   "cell_file": "experiments/paper_c/output/heldout/hf_s44_S3_celtic_sea_eval_rd_lag90.json"
+  },
+  {
+   "policy": "S3",
+   "policy_name": "Spherical Baseline",
+   "site": "celtic_sea",
+   "site_class": "shelf",
+   "site_role": "training site",
+   "episode": 3,
+   "seed": 100003,
+   "outcome": "captured",
+   "reason": "reached_source",
+   "steps": 94,
+   "path_length_km": 46.73,
+   "start_to_source_km": 23.88,
+   "path_over_straight": 1.96,
+   "closest_approach_km": 2.73,
+   "frac_positions_within_250m_of_edge": 0.0,
+   "cells_1km_visited": 52,
+   "end_km": [
+    4.948,
+    34.03
+   ],
+   "start_km": [
+    25.149,
+    23.072
+   ],
+   "source_km": [
+    3.034,
+    32.084
+   ],
+   "matched_cell": true,
+   "cell_success_rate": 0.41,
+   "track_file": "experiments/paper_c/output/tracks/hf_s44_S3_celtic_sea_eval_rd_lag90_15hz_real_ep0-3.json",
+   "cell_file": "experiments/paper_c/output/heldout/hf_s44_S3_celtic_sea_eval_rd_lag90.json"
+  },
+  {
+   "policy": "S3",
+   "policy_name": "Spherical Baseline",
+   "site": "north_sea",
+   "site_class": "shallow",
+   "site_role": "held out",
+   "episode": 0,
+   "seed": 100000,
+   "outcome": "captured",
+   "reason": "reached_source",
+   "steps": 85,
+   "path_length_km": 41.99,
+   "start_to_source_km": 37.22,
+   "path_over_straight": 1.13,
+   "closest_approach_km": 2.82,
+   "frac_positions_within_250m_of_edge": 0.023,
+   "cells_1km_visited": 50,
+   "end_km": [
+    8.869,
+    23.014
+   ],
+   "start_km": [
+    41.702,
+    34.68
+   ],
+   "source_km": [
+    7.187,
+    20.754
+   ],
+   "matched_cell": true,
+   "cell_success_rate": 0.32,
+   "track_file": "experiments/paper_c/output/tracks/hf_s44_S3_north_sea_eval_rd_lag90_15hz_real_ep0-3.json",
+   "cell_file": "experiments/paper_c/output/heldout/hf_s44_S3_north_sea_eval_rd_lag90.json"
+  },
+  {
+   "policy": "S3",
+   "policy_name": "Spherical Baseline",
+   "site": "north_sea",
+   "site_class": "shallow",
+   "site_role": "held out",
+   "episode": 1,
+   "seed": 100001,
+   "outcome": "battery_exhausted",
+   "reason": "battery_exhausted",
+   "steps": 865,
+   "path_length_km": 428.6,
+   "start_to_source_km": 42.18,
+   "path_over_straight": 10.16,
+   "closest_approach_km": 20.82,
+   "frac_positions_within_250m_of_edge": 0.0,
+   "cells_1km_visited": 147,
+   "end_km": [
+    7.511,
+    5.876
+   ],
+   "start_km": [
+    3.83,
+    9.593
+   ],
+   "source_km": [
+    35.933,
+    36.946
+   ],
+   "matched_cell": true,
+   "cell_success_rate": 0.32,
+   "track_file": "experiments/paper_c/output/tracks/hf_s44_S3_north_sea_eval_rd_lag90_15hz_real_ep0-3.json",
+   "cell_file": "experiments/paper_c/output/heldout/hf_s44_S3_north_sea_eval_rd_lag90.json"
+  },
+  {
+   "policy": "S3",
+   "policy_name": "Spherical Baseline",
+   "site": "north_sea",
+   "site_class": "shallow",
+   "site_role": "held out",
+   "episode": 2,
+   "seed": 100002,
+   "outcome": "battery_exhausted",
+   "reason": "battery_exhausted",
+   "steps": 865,
+   "path_length_km": 428.43,
+   "start_to_source_km": 16.38,
+   "path_over_straight": 26.16,
+   "closest_approach_km": 7.25,
+   "frac_positions_within_250m_of_edge": 0.0,
+   "cells_1km_visited": 187,
+   "end_km": [
+    12.379,
+    15.632
+   ],
+   "start_km": [
+    27.112,
+    18.224
+   ],
+   "source_km": [
+    39.585,
+    28.834
+   ],
+   "matched_cell": true,
+   "cell_success_rate": 0.32,
+   "track_file": "experiments/paper_c/output/tracks/hf_s44_S3_north_sea_eval_rd_lag90_15hz_real_ep0-3.json",
+   "cell_file": "experiments/paper_c/output/heldout/hf_s44_S3_north_sea_eval_rd_lag90.json"
+  },
+  {
+   "policy": "S3",
+   "policy_name": "Spherical Baseline",
+   "site": "north_sea",
+   "site_class": "shallow",
+   "site_role": "held out",
+   "episode": 3,
+   "seed": 100003,
+   "outcome": "battery_exhausted",
+   "reason": "battery_exhausted",
+   "steps": 865,
+   "path_length_km": 428.54,
+   "start_to_source_km": 24.28,
+   "path_over_straight": 17.65,
+   "closest_approach_km": 9.6,
+   "frac_positions_within_250m_of_edge": 0.0,
+   "cells_1km_visited": 188,
+   "end_km": [
+    13.395,
+    17.634
+   ],
+   "start_km": [
+    25.734,
+    22.56
+   ],
+   "source_km": [
+    3.105,
+    31.371
+   ],
+   "matched_cell": true,
+   "cell_success_rate": 0.32,
+   "track_file": "experiments/paper_c/output/tracks/hf_s44_S3_north_sea_eval_rd_lag90_15hz_real_ep0-3.json",
+   "cell_file": "experiments/paper_c/output/heldout/hf_s44_S3_north_sea_eval_rd_lag90.json"
+  },
+  {
+   "policy": "C2",
+   "policy_name": "Multi-Site Flat",
+   "site": "atl3",
+   "site_class": "deep",
+   "site_role": "training site",
+   "episode": 0,
+   "seed": 100000,
+   "outcome": "captured",
+   "reason": "reached_source",
+   "steps": 215,
+   "path_length_km": 106.81,
+   "start_to_source_km": 37.22,
+   "path_over_straight": 2.87,
+   "closest_approach_km": 2.74,
+   "frac_positions_within_250m_of_edge": 0.019,
+   "cells_1km_visited": 112,
+   "end_km": [
+    9.996,
+    21.616
+   ],
+   "start_km": [
+    41.702,
+    34.68
+   ],
+   "source_km": [
+    7.187,
+    20.754
+   ],
+   "matched_cell": true,
+   "cell_success_rate": 0.81,
+   "track_file": "experiments/paper_c/output/tracks/hf_s44_C2_atl3_eval_rd_lag90_15hz_real_ep0-3.json",
+   "cell_file": "experiments/paper_c/output/heldout/hf_s44_C2_atl3_eval_rd_lag90.json"
+  },
+  {
+   "policy": "C2",
+   "policy_name": "Multi-Site Flat",
+   "site": "atl3",
+   "site_class": "deep",
+   "site_role": "training site",
+   "episode": 1,
+   "seed": 100001,
+   "outcome": "battery_exhausted",
+   "reason": "battery_exhausted",
+   "steps": 865,
+   "path_length_km": 430.37,
+   "start_to_source_km": 42.18,
+   "path_over_straight": 10.2,
+   "closest_approach_km": 6.47,
+   "frac_positions_within_250m_of_edge": 0.0,
+   "cells_1km_visited": 425,
+   "end_km": [
+    30.249,
+    21.032
+   ],
+   "start_km": [
+    3.83,
+    9.593
+   ],
+   "source_km": [
+    35.933,
+    36.946
+   ],
+   "matched_cell": true,
+   "cell_success_rate": 0.81,
+   "track_file": "experiments/paper_c/output/tracks/hf_s44_C2_atl3_eval_rd_lag90_15hz_real_ep0-3.json",
+   "cell_file": "experiments/paper_c/output/heldout/hf_s44_C2_atl3_eval_rd_lag90.json"
+  },
+  {
+   "policy": "C2",
+   "policy_name": "Multi-Site Flat",
+   "site": "atl3",
+   "site_class": "deep",
+   "site_role": "training site",
+   "episode": 2,
+   "seed": 100002,
+   "outcome": "captured",
+   "reason": "reached_source",
+   "steps": 184,
+   "path_length_km": 91.5,
+   "start_to_source_km": 16.38,
+   "path_over_straight": 5.59,
+   "closest_approach_km": 2.78,
+   "frac_positions_within_250m_of_edge": 0.0,
+   "cells_1km_visited": 94,
+   "end_km": [
+    39.076,
+    26.102
+   ],
+   "start_km": [
+    27.112,
+    18.224
+   ],
+   "source_km": [
+    39.585,
+    28.834
+   ],
+   "matched_cell": true,
+   "cell_success_rate": 0.81,
+   "track_file": "experiments/paper_c/output/tracks/hf_s44_C2_atl3_eval_rd_lag90_15hz_real_ep0-3.json",
+   "cell_file": "experiments/paper_c/output/heldout/hf_s44_C2_atl3_eval_rd_lag90.json"
+  },
+  {
+   "policy": "C2",
+   "policy_name": "Multi-Site Flat",
+   "site": "atl3",
+   "site_class": "deep",
+   "site_role": "training site",
+   "episode": 3,
+   "seed": 100003,
+   "outcome": "captured",
+   "reason": "reached_source",
+   "steps": 105,
+   "path_length_km": 52.32,
+   "start_to_source_km": 24.28,
+   "path_over_straight": 2.15,
+   "closest_approach_km": 2.92,
+   "frac_positions_within_250m_of_edge": 0.0,
+   "cells_1km_visited": 52,
+   "end_km": [
+    4.259,
+    34.049
+   ],
+   "start_km": [
+    25.734,
+    22.56
+   ],
+   "source_km": [
+    3.105,
+    31.371
+   ],
+   "matched_cell": true,
+   "cell_success_rate": 0.81,
+   "track_file": "experiments/paper_c/output/tracks/hf_s44_C2_atl3_eval_rd_lag90_15hz_real_ep0-3.json",
+   "cell_file": "experiments/paper_c/output/heldout/hf_s44_C2_atl3_eval_rd_lag90.json"
+  },
+  {
+   "policy": "C2",
+   "policy_name": "Multi-Site Flat",
+   "site": "celtic_sea",
+   "site_class": "shelf",
+   "site_role": "training site",
+   "episode": 0,
+   "seed": 100000,
+   "outcome": "battery_exhausted",
+   "reason": "battery_exhausted",
+   "steps": 865,
+   "path_length_km": 431.25,
+   "start_to_source_km": 36.61,
+   "path_over_straight": 11.78,
+   "closest_approach_km": 3.82,
+   "frac_positions_within_250m_of_edge": 0.018,
+   "cells_1km_visited": 276,
+   "end_km": [
+    18.209,
+    19.409
+   ],
+   "start_km": [
+    40.754,
+    35.468
+   ],
+   "source_km": [
+    7.024,
+    21.226
+   ],
+   "matched_cell": true,
+   "cell_success_rate": 0.46,
+   "track_file": "experiments/paper_c/output/tracks/hf_s44_C2_celtic_sea_eval_rd_lag90_15hz_real_ep0-3.json",
+   "cell_file": "experiments/paper_c/output/heldout/hf_s44_C2_celtic_sea_eval_rd_lag90.json"
+  },
+  {
+   "policy": "C2",
+   "policy_name": "Multi-Site Flat",
+   "site": "celtic_sea",
+   "site_class": "shelf",
+   "site_role": "training site",
+   "episode": 1,
+   "seed": 100001,
+   "outcome": "battery_exhausted",
+   "reason": "battery_exhausted",
+   "steps": 865,
+   "path_length_km": 431.55,
+   "start_to_source_km": 42.03,
+   "path_over_straight": 10.27,
+   "closest_approach_km": 7.19,
+   "frac_positions_within_250m_of_edge": 0.001,
+   "cells_1km_visited": 251,
+   "end_km": [
+    21.851,
+    3.582
+   ],
+   "start_km": [
+    3.743,
+    9.811
+   ],
+   "source_km": [
+    35.117,
+    37.786
+   ],
+   "matched_cell": true,
+   "cell_success_rate": 0.46,
+   "track_file": "experiments/paper_c/output/tracks/hf_s44_C2_celtic_sea_eval_rd_lag90_15hz_real_ep0-3.json",
+   "cell_file": "experiments/paper_c/output/heldout/hf_s44_C2_celtic_sea_eval_rd_lag90.json"
+  },
+  {
+   "policy": "C2",
+   "policy_name": "Multi-Site Flat",
+   "site": "celtic_sea",
+   "site_class": "shelf",
+   "site_role": "training site",
+   "episode": 2,
+   "seed": 100002,
+   "outcome": "captured",
+   "reason": "reached_source",
+   "steps": 219,
+   "path_length_km": 109.27,
+   "start_to_source_km": 16.32,
+   "path_over_straight": 6.7,
+   "closest_approach_km": 2.89,
+   "frac_positions_within_250m_of_edge": 0.0,
+   "cells_1km_visited": 117,
+   "end_km": [
+    40.296,
+    27.092
+   ],
+   "start_km": [
+    26.495,
+    18.638
+   ],
+   "source_km": [
+    38.685,
+    29.489
+   ],
+   "matched_cell": true,
+   "cell_success_rate": 0.46,
+   "track_file": "experiments/paper_c/output/tracks/hf_s44_C2_celtic_sea_eval_rd_lag90_15hz_real_ep0-3.json",
+   "cell_file": "experiments/paper_c/output/heldout/hf_s44_C2_celtic_sea_eval_rd_lag90.json"
+  },
+  {
+   "policy": "C2",
+   "policy_name": "Multi-Site Flat",
+   "site": "celtic_sea",
+   "site_class": "shelf",
+   "site_role": "training site",
+   "episode": 3,
+   "seed": 100003,
+   "outcome": "battery_exhausted",
+   "reason": "battery_exhausted",
+   "steps": 865,
+   "path_length_km": 431.62,
+   "start_to_source_km": 23.88,
+   "path_over_straight": 18.07,
+   "closest_approach_km": 6.88,
+   "frac_positions_within_250m_of_edge": 0.0,
+   "cells_1km_visited": 287,
+   "end_km": [
+    17.798,
+    10.637
+   ],
+   "start_km": [
+    25.149,
+    23.072
+   ],
+   "source_km": [
+    3.034,
+    32.084
+   ],
+   "matched_cell": true,
+   "cell_success_rate": 0.46,
+   "track_file": "experiments/paper_c/output/tracks/hf_s44_C2_celtic_sea_eval_rd_lag90_15hz_real_ep0-3.json",
+   "cell_file": "experiments/paper_c/output/heldout/hf_s44_C2_celtic_sea_eval_rd_lag90.json"
+  },
+  {
+   "policy": "C2",
+   "policy_name": "Multi-Site Flat",
+   "site": "north_sea",
+   "site_class": "shallow",
+   "site_role": "held out",
+   "episode": 0,
+   "seed": 100000,
+   "outcome": "captured",
+   "reason": "reached_source",
+   "steps": 80,
+   "path_length_km": 39.53,
+   "start_to_source_km": 37.22,
+   "path_over_straight": 1.06,
+   "closest_approach_km": 2.69,
+   "frac_positions_within_250m_of_edge": 0.012,
+   "cells_1km_visited": 41,
+   "end_km": [
+    9.781,
+    21.462
+   ],
+   "start_km": [
+    41.702,
+    34.68
+   ],
+   "source_km": [
+    7.187,
+    20.754
+   ],
+   "matched_cell": true,
+   "cell_success_rate": 0.22,
+   "track_file": "experiments/paper_c/output/tracks/hf_s44_C2_north_sea_eval_rd_lag90_15hz_real_ep0-3.json",
+   "cell_file": "experiments/paper_c/output/heldout/hf_s44_C2_north_sea_eval_rd_lag90.json"
+  },
+  {
+   "policy": "C2",
+   "policy_name": "Multi-Site Flat",
+   "site": "north_sea",
+   "site_class": "shallow",
+   "site_role": "held out",
+   "episode": 1,
+   "seed": 100001,
+   "outcome": "battery_exhausted",
+   "reason": "battery_exhausted",
+   "steps": 865,
+   "path_length_km": 429.46,
+   "start_to_source_km": 42.18,
+   "path_over_straight": 10.18,
+   "closest_approach_km": 21.56,
+   "frac_positions_within_250m_of_edge": 0.0,
+   "cells_1km_visited": 119,
+   "end_km": [
+    22.97,
+    12.0
+   ],
+   "start_km": [
+    3.83,
+    9.593
+   ],
+   "source_km": [
+    35.933,
+    36.946
+   ],
+   "matched_cell": true,
+   "cell_success_rate": 0.22,
+   "track_file": "experiments/paper_c/output/tracks/hf_s44_C2_north_sea_eval_rd_lag90_15hz_real_ep0-3.json",
+   "cell_file": "experiments/paper_c/output/heldout/hf_s44_C2_north_sea_eval_rd_lag90.json"
+  },
+  {
+   "policy": "C2",
+   "policy_name": "Multi-Site Flat",
+   "site": "north_sea",
+   "site_class": "shallow",
+   "site_role": "held out",
+   "episode": 2,
+   "seed": 100002,
+   "outcome": "battery_exhausted",
+   "reason": "battery_exhausted",
+   "steps": 865,
+   "path_length_km": 429.0,
+   "start_to_source_km": 16.38,
+   "path_over_straight": 26.2,
+   "closest_approach_km": 11.65,
+   "frac_positions_within_250m_of_edge": 0.0,
+   "cells_1km_visited": 125,
+   "end_km": [
+    15.667,
+    4.822
+   ],
+   "start_km": [
+    27.112,
+    18.224
+   ],
+   "source_km": [
+    39.585,
+    28.834
+   ],
+   "matched_cell": true,
+   "cell_success_rate": 0.22,
+   "track_file": "experiments/paper_c/output/tracks/hf_s44_C2_north_sea_eval_rd_lag90_15hz_real_ep0-3.json",
+   "cell_file": "experiments/paper_c/output/heldout/hf_s44_C2_north_sea_eval_rd_lag90.json"
+  },
+  {
+   "policy": "C2",
+   "policy_name": "Multi-Site Flat",
+   "site": "north_sea",
+   "site_class": "shallow",
+   "site_role": "held out",
+   "episode": 3,
+   "seed": 100003,
+   "outcome": "battery_exhausted",
+   "reason": "battery_exhausted",
+   "steps": 865,
+   "path_length_km": 429.39,
+   "start_to_source_km": 24.28,
+   "path_over_straight": 17.68,
+   "closest_approach_km": 16.8,
+   "frac_positions_within_250m_of_edge": 0.0,
+   "cells_1km_visited": 154,
+   "end_km": [
+    24.196,
+    12.268
+   ],
+   "start_km": [
+    25.734,
+    22.56
+   ],
+   "source_km": [
+    3.105,
+    31.371
+   ],
+   "matched_cell": true,
+   "cell_success_rate": 0.22,
+   "track_file": "experiments/paper_c/output/tracks/hf_s44_C2_north_sea_eval_rd_lag90_15hz_real_ep0-3.json",
+   "cell_file": "experiments/paper_c/output/heldout/hf_s44_C2_north_sea_eval_rd_lag90.json"
+  },
+  {
+   "policy": "C3",
+   "policy_name": "Multi-Site Bathymetric",
+   "site": "atl3",
+   "site_class": "deep",
+   "site_role": "training site",
+   "episode": 0,
+   "seed": 100000,
+   "outcome": "captured",
+   "reason": "reached_source",
+   "steps": 85,
+   "path_length_km": 42.03,
+   "start_to_source_km": 37.22,
+   "path_over_straight": 1.13,
+   "closest_approach_km": 2.58,
+   "frac_positions_within_250m_of_edge": 0.035,
+   "cells_1km_visited": 50,
+   "end_km": [
+    8.59,
+    22.92
+   ],
+   "start_km": [
+    41.702,
+    34.68
+   ],
+   "source_km": [
+    7.187,
+    20.754
+   ],
+   "matched_cell": true,
+   "cell_success_rate": 0.69,
+   "track_file": "experiments/paper_c/output/tracks/hf_s44_C3_atl3_eval_rd_lag90_15hz_real_ep0-3.json",
+   "cell_file": "experiments/paper_c/output/heldout/hf_s44_C3_atl3_eval_rd_lag90.json"
+  },
+  {
+   "policy": "C3",
+   "policy_name": "Multi-Site Bathymetric",
+   "site": "atl3",
+   "site_class": "deep",
+   "site_role": "training site",
+   "episode": 1,
+   "seed": 100001,
+   "outcome": "battery_exhausted",
+   "reason": "battery_exhausted",
+   "steps": 865,
+   "path_length_km": 429.84,
+   "start_to_source_km": 42.18,
+   "path_over_straight": 10.19,
+   "closest_approach_km": 4.8,
+   "frac_positions_within_250m_of_edge": 0.0,
+   "cells_1km_visited": 261,
+   "end_km": [
+    26.295,
+    5.336
+   ],
+   "start_km": [
+    3.83,
+    9.593
+   ],
+   "source_km": [
+    35.933,
+    36.946
+   ],
+   "matched_cell": true,
+   "cell_success_rate": 0.69,
+   "track_file": "experiments/paper_c/output/tracks/hf_s44_C3_atl3_eval_rd_lag90_15hz_real_ep0-3.json",
+   "cell_file": "experiments/paper_c/output/heldout/hf_s44_C3_atl3_eval_rd_lag90.json"
+  },
+  {
+   "policy": "C3",
+   "policy_name": "Multi-Site Bathymetric",
+   "site": "atl3",
+   "site_class": "deep",
+   "site_role": "training site",
+   "episode": 2,
+   "seed": 100002,
+   "outcome": "captured",
+   "reason": "reached_source",
+   "steps": 211,
+   "path_length_km": 104.9,
+   "start_to_source_km": 16.38,
+   "path_over_straight": 6.41,
+   "closest_approach_km": 2.54,
+   "frac_positions_within_250m_of_edge": 0.0,
+   "cells_1km_visited": 112,
+   "end_km": [
+    38.88,
+    26.391
+   ],
+   "start_km": [
+    27.112,
+    18.224
+   ],
+   "source_km": [
+    39.585,
+    28.834
+   ],
+   "matched_cell": true,
+   "cell_success_rate": 0.69,
+   "track_file": "experiments/paper_c/output/tracks/hf_s44_C3_atl3_eval_rd_lag90_15hz_real_ep0-3.json",
+   "cell_file": "experiments/paper_c/output/heldout/hf_s44_C3_atl3_eval_rd_lag90.json"
+  },
+  {
+   "policy": "C3",
+   "policy_name": "Multi-Site Bathymetric",
+   "site": "atl3",
+   "site_class": "deep",
+   "site_role": "training site",
+   "episode": 3,
+   "seed": 100003,
+   "outcome": "battery_exhausted",
+   "reason": "battery_exhausted",
+   "steps": 865,
+   "path_length_km": 429.68,
+   "start_to_source_km": 24.28,
+   "path_over_straight": 17.69,
+   "closest_approach_km": 3.87,
+   "frac_positions_within_250m_of_edge": 0.0,
+   "cells_1km_visited": 348,
+   "end_km": [
+    7.22,
+    8.58
+   ],
+   "start_km": [
+    25.734,
+    22.56
+   ],
+   "source_km": [
+    3.105,
+    31.371
+   ],
+   "matched_cell": true,
+   "cell_success_rate": 0.69,
+   "track_file": "experiments/paper_c/output/tracks/hf_s44_C3_atl3_eval_rd_lag90_15hz_real_ep0-3.json",
+   "cell_file": "experiments/paper_c/output/heldout/hf_s44_C3_atl3_eval_rd_lag90.json"
+  },
+  {
+   "policy": "C3",
+   "policy_name": "Multi-Site Bathymetric",
+   "site": "celtic_sea",
+   "site_class": "shelf",
+   "site_role": "training site",
+   "episode": 0,
+   "seed": 100000,
+   "outcome": "captured",
+   "reason": "reached_source",
+   "steps": 390,
+   "path_length_km": 193.04,
+   "start_to_source_km": 36.61,
+   "path_over_straight": 5.27,
+   "closest_approach_km": 2.75,
+   "frac_positions_within_250m_of_edge": 0.09,
+   "cells_1km_visited": 206,
+   "end_km": [
+    5.638,
+    23.6
+   ],
+   "start_km": [
+    40.754,
+    35.468
+   ],
+   "source_km": [
+    7.024,
+    21.226
+   ],
+   "matched_cell": true,
+   "cell_success_rate": 0.47,
+   "track_file": "experiments/paper_c/output/tracks/hf_s44_C3_celtic_sea_eval_rd_lag90_15hz_real_ep0-3.json",
+   "cell_file": "experiments/paper_c/output/heldout/hf_s44_C3_celtic_sea_eval_rd_lag90.json"
+  },
+  {
+   "policy": "C3",
+   "policy_name": "Multi-Site Bathymetric",
+   "site": "celtic_sea",
+   "site_class": "shelf",
+   "site_role": "training site",
+   "episode": 1,
+   "seed": 100001,
+   "outcome": "battery_exhausted",
+   "reason": "battery_exhausted",
+   "steps": 865,
+   "path_length_km": 430.29,
+   "start_to_source_km": 42.03,
+   "path_over_straight": 10.24,
+   "closest_approach_km": 3.72,
+   "frac_positions_within_250m_of_edge": 0.009,
+   "cells_1km_visited": 302,
+   "end_km": [
+    31.534,
+    19.632
+   ],
+   "start_km": [
+    3.743,
+    9.811
+   ],
+   "source_km": [
+    35.117,
+    37.786
+   ],
+   "matched_cell": true,
+   "cell_success_rate": 0.47,
+   "track_file": "experiments/paper_c/output/tracks/hf_s44_C3_celtic_sea_eval_rd_lag90_15hz_real_ep0-3.json",
+   "cell_file": "experiments/paper_c/output/heldout/hf_s44_C3_celtic_sea_eval_rd_lag90.json"
+  },
+  {
+   "policy": "C3",
+   "policy_name": "Multi-Site Bathymetric",
+   "site": "celtic_sea",
+   "site_class": "shelf",
+   "site_role": "training site",
+   "episode": 2,
+   "seed": 100002,
+   "outcome": "captured",
+   "reason": "reached_source",
+   "steps": 254,
+   "path_length_km": 126.49,
+   "start_to_source_km": 16.32,
+   "path_over_straight": 7.75,
+   "closest_approach_km": 2.58,
+   "frac_positions_within_250m_of_edge": 0.0,
+   "cells_1km_visited": 134,
+   "end_km": [
+    37.804,
+    27.064
+   ],
+   "start_km": [
+    26.495,
+    18.638
+   ],
+   "source_km": [
+    38.685,
+    29.489
+   ],
+   "matched_cell": true,
+   "cell_success_rate": 0.47,
+   "track_file": "experiments/paper_c/output/tracks/hf_s44_C3_celtic_sea_eval_rd_lag90_15hz_real_ep0-3.json",
+   "cell_file": "experiments/paper_c/output/heldout/hf_s44_C3_celtic_sea_eval_rd_lag90.json"
+  },
+  {
+   "policy": "C3",
+   "policy_name": "Multi-Site Bathymetric",
+   "site": "celtic_sea",
+   "site_class": "shelf",
+   "site_role": "training site",
+   "episode": 3,
+   "seed": 100003,
+   "outcome": "battery_exhausted",
+   "reason": "battery_exhausted",
+   "steps": 865,
+   "path_length_km": 431.07,
+   "start_to_source_km": 23.88,
+   "path_over_straight": 18.05,
+   "closest_approach_km": 6.75,
+   "frac_positions_within_250m_of_edge": 0.0,
+   "cells_1km_visited": 269,
+   "end_km": [
+    23.752,
+    5.332
+   ],
+   "start_km": [
+    25.149,
+    23.072
+   ],
+   "source_km": [
+    3.034,
+    32.084
+   ],
+   "matched_cell": true,
+   "cell_success_rate": 0.47,
+   "track_file": "experiments/paper_c/output/tracks/hf_s44_C3_celtic_sea_eval_rd_lag90_15hz_real_ep0-3.json",
+   "cell_file": "experiments/paper_c/output/heldout/hf_s44_C3_celtic_sea_eval_rd_lag90.json"
+  },
+  {
+   "policy": "C3",
+   "policy_name": "Multi-Site Bathymetric",
+   "site": "north_sea",
+   "site_class": "shallow",
+   "site_role": "held out",
+   "episode": 0,
+   "seed": 100000,
+   "outcome": "battery_exhausted",
+   "reason": "battery_exhausted",
+   "steps": 865,
+   "path_length_km": 58.64,
+   "start_to_source_km": 37.22,
+   "path_over_straight": 1.58,
+   "closest_approach_km": 14.2,
+   "frac_positions_within_250m_of_edge": 0.938,
+   "cells_1km_visited": 59,
+   "end_km": [
+    0.0,
+    33.0
+   ],
+   "start_km": [
+    41.702,
+    34.68
+   ],
+   "source_km": [
+    7.187,
+    20.754
+   ],
+   "matched_cell": true,
+   "cell_success_rate": 0.13,
+   "track_file": "experiments/paper_c/output/tracks/hf_s44_C3_north_sea_eval_rd_lag90_15hz_real_ep0-3.json",
+   "cell_file": "experiments/paper_c/output/heldout/hf_s44_C3_north_sea_eval_rd_lag90.json"
+  },
+  {
+   "policy": "C3",
+   "policy_name": "Multi-Site Bathymetric",
+   "site": "north_sea",
+   "site_class": "shallow",
+   "site_role": "held out",
+   "episode": 1,
+   "seed": 100001,
+   "outcome": "battery_exhausted",
+   "reason": "battery_exhausted",
+   "steps": 865,
+   "path_length_km": 78.93,
+   "start_to_source_km": 42.18,
+   "path_over_straight": 1.87,
+   "closest_approach_km": 18.6,
+   "frac_positions_within_250m_of_edge": 0.843,
+   "cells_1km_visited": 89,
+   "end_km": [
+    0.0,
+    44.0
+   ],
+   "start_km": [
+    3.83,
+    9.593
+   ],
+   "source_km": [
+    35.933,
+    36.946
+   ],
+   "matched_cell": true,
+   "cell_success_rate": 0.13,
+   "track_file": "experiments/paper_c/output/tracks/hf_s44_C3_north_sea_eval_rd_lag90_15hz_real_ep0-3.json",
+   "cell_file": "experiments/paper_c/output/heldout/hf_s44_C3_north_sea_eval_rd_lag90.json"
+  },
+  {
+   "policy": "C3",
+   "policy_name": "Multi-Site Bathymetric",
+   "site": "north_sea",
+   "site_class": "shallow",
+   "site_role": "held out",
+   "episode": 2,
+   "seed": 100002,
+   "outcome": "battery_exhausted",
+   "reason": "battery_exhausted",
+   "steps": 865,
+   "path_length_km": 47.02,
+   "start_to_source_km": 16.38,
+   "path_over_straight": 2.87,
+   "closest_approach_km": 12.95,
+   "frac_positions_within_250m_of_edge": 0.913,
+   "cells_1km_visited": 54,
+   "end_km": [
+    0.0,
+    44.0
+   ],
+   "start_km": [
+    27.112,
+    18.224
+   ],
+   "source_km": [
+    39.585,
+    28.834
+   ],
+   "matched_cell": true,
+   "cell_success_rate": 0.13,
+   "track_file": "experiments/paper_c/output/tracks/hf_s44_C3_north_sea_eval_rd_lag90_15hz_real_ep0-3.json",
+   "cell_file": "experiments/paper_c/output/heldout/hf_s44_C3_north_sea_eval_rd_lag90.json"
+  },
+  {
+   "policy": "C3",
+   "policy_name": "Multi-Site Bathymetric",
+   "site": "north_sea",
+   "site_class": "shallow",
+   "site_role": "held out",
+   "episode": 3,
+   "seed": 100003,
+   "outcome": "battery_exhausted",
+   "reason": "battery_exhausted",
+   "steps": 865,
+   "path_length_km": 428.4,
+   "start_to_source_km": 24.28,
+   "path_over_straight": 17.64,
+   "closest_approach_km": 5.5,
+   "frac_positions_within_250m_of_edge": 0.008,
+   "cells_1km_visited": 276,
+   "end_km": [
+    28.169,
+    5.634
+   ],
+   "start_km": [
+    25.734,
+    22.56
+   ],
+   "source_km": [
+    3.105,
+    31.371
+   ],
+   "matched_cell": true,
+   "cell_success_rate": 0.13,
+   "track_file": "experiments/paper_c/output/tracks/hf_s44_C3_north_sea_eval_rd_lag90_15hz_real_ep0-3.json",
+   "cell_file": "experiments/paper_c/output/heldout/hf_s44_C3_north_sea_eval_rd_lag90.json"
+  },
+  {
+   "policy": "C4lag",
+   "policy_name": "Delayed-Estimate",
+   "site": "atl3",
+   "site_class": "deep",
+   "site_role": "training site",
+   "episode": 0,
+   "seed": 100000,
+   "outcome": "captured",
+   "reason": "reached_source",
+   "steps": 138,
+   "path_length_km": 68.51,
+   "start_to_source_km": 37.22,
+   "path_over_straight": 1.84,
+   "closest_approach_km": 2.67,
+   "frac_positions_within_250m_of_edge": 0.014,
+   "cells_1km_visited": 81,
+   "end_km": [
+    9.168,
+    22.539
+   ],
+   "start_km": [
+    41.702,
+    34.68
+   ],
+   "source_km": [
+    7.187,
+    20.754
+   ],
+   "matched_cell": true,
+   "cell_success_rate": 0.72,
+   "track_file": "experiments/paper_c/output/tracks/hf_s44_C4lag_atl3_eval_rd_lag90_15hz_real_ep0-3.json",
+   "cell_file": "experiments/paper_c/output/heldout/hf_s44_C4lag_atl3_eval_rd_lag90.json"
+  },
+  {
+   "policy": "C4lag",
+   "policy_name": "Delayed-Estimate",
+   "site": "atl3",
+   "site_class": "deep",
+   "site_role": "training site",
+   "episode": 1,
+   "seed": 100001,
+   "outcome": "battery_exhausted",
+   "reason": "battery_exhausted",
+   "steps": 865,
+   "path_length_km": 428.45,
+   "start_to_source_km": 42.18,
+   "path_over_straight": 10.16,
+   "closest_approach_km": 12.14,
+   "frac_positions_within_250m_of_edge": 0.0,
+   "cells_1km_visited": 221,
+   "end_km": [
+    12.189,
+    6.336
+   ],
+   "start_km": [
+    3.83,
+    9.593
+   ],
+   "source_km": [
+    35.933,
+    36.946
+   ],
+   "matched_cell": true,
+   "cell_success_rate": 0.72,
+   "track_file": "experiments/paper_c/output/tracks/hf_s44_C4lag_atl3_eval_rd_lag90_15hz_real_ep0-3.json",
+   "cell_file": "experiments/paper_c/output/heldout/hf_s44_C4lag_atl3_eval_rd_lag90.json"
+  },
+  {
+   "policy": "C4lag",
+   "policy_name": "Delayed-Estimate",
+   "site": "atl3",
+   "site_class": "deep",
+   "site_role": "training site",
+   "episode": 2,
+   "seed": 100002,
+   "outcome": "captured",
+   "reason": "reached_source",
+   "steps": 550,
+   "path_length_km": 272.85,
+   "start_to_source_km": 16.38,
+   "path_over_straight": 16.66,
+   "closest_approach_km": 2.54,
+   "frac_positions_within_250m_of_edge": 0.0,
+   "cells_1km_visited": 266,
+   "end_km": [
+    39.808,
+    26.3
+   ],
+   "start_km": [
+    27.112,
+    18.224
+   ],
+   "source_km": [
+    39.585,
+    28.834
+   ],
+   "matched_cell": true,
+   "cell_success_rate": 0.72,
+   "track_file": "experiments/paper_c/output/tracks/hf_s44_C4lag_atl3_eval_rd_lag90_15hz_real_ep0-3.json",
+   "cell_file": "experiments/paper_c/output/heldout/hf_s44_C4lag_atl3_eval_rd_lag90.json"
+  },
+  {
+   "policy": "C4lag",
+   "policy_name": "Delayed-Estimate",
+   "site": "atl3",
+   "site_class": "deep",
+   "site_role": "training site",
+   "episode": 3,
+   "seed": 100003,
+   "outcome": "battery_exhausted",
+   "reason": "battery_exhausted",
+   "steps": 865,
+   "path_length_km": 428.37,
+   "start_to_source_km": 24.28,
+   "path_over_straight": 17.64,
+   "closest_approach_km": 17.36,
+   "frac_positions_within_250m_of_edge": 0.0,
+   "cells_1km_visited": 196,
+   "end_km": [
+    14.435,
+    15.537
+   ],
+   "start_km": [
+    25.734,
+    22.56
+   ],
+   "source_km": [
+    3.105,
+    31.371
+   ],
+   "matched_cell": true,
+   "cell_success_rate": 0.72,
+   "track_file": "experiments/paper_c/output/tracks/hf_s44_C4lag_atl3_eval_rd_lag90_15hz_real_ep0-3.json",
+   "cell_file": "experiments/paper_c/output/heldout/hf_s44_C4lag_atl3_eval_rd_lag90.json"
+  },
+  {
+   "policy": "C4lag",
+   "policy_name": "Delayed-Estimate",
+   "site": "celtic_sea",
+   "site_class": "shelf",
+   "site_role": "training site",
+   "episode": 0,
+   "seed": 100000,
+   "outcome": "battery_exhausted",
+   "reason": "battery_exhausted",
+   "steps": 865,
+   "path_length_km": 430.64,
+   "start_to_source_km": 36.61,
+   "path_over_straight": 11.76,
+   "closest_approach_km": 11.71,
+   "frac_positions_within_250m_of_edge": 0.0,
+   "cells_1km_visited": 190,
+   "end_km": [
+    36.652,
+    22.262
+   ],
+   "start_km": [
+    40.754,
+    35.468
+   ],
+   "source_km": [
+    7.024,
+    21.226
+   ],
+   "matched_cell": true,
+   "cell_success_rate": 0.45,
+   "track_file": "experiments/paper_c/output/tracks/hf_s44_C4lag_celtic_sea_eval_rd_lag90_15hz_real_ep0-3.json",
+   "cell_file": "experiments/paper_c/output/heldout/hf_s44_C4lag_celtic_sea_eval_rd_lag90.json"
+  },
+  {
+   "policy": "C4lag",
+   "policy_name": "Delayed-Estimate",
+   "site": "celtic_sea",
+   "site_class": "shelf",
+   "site_role": "training site",
+   "episode": 1,
+   "seed": 100001,
+   "outcome": "captured",
+   "reason": "reached_source",
+   "steps": 420,
+   "path_length_km": 208.94,
+   "start_to_source_km": 42.03,
+   "path_over_straight": 4.97,
+   "closest_approach_km": 2.81,
+   "frac_positions_within_250m_of_edge": 0.0,
+   "cells_1km_visited": 229,
+   "end_km": [
+    34.671,
+    35.011
+   ],
+   "start_km": [
+    3.743,
+    9.811
+   ],
+   "source_km": [
+    35.117,
+    37.786
+   ],
+   "matched_cell": true,
+   "cell_success_rate": 0.45,
+   "track_file": "experiments/paper_c/output/tracks/hf_s44_C4lag_celtic_sea_eval_rd_lag90_15hz_real_ep0-3.json",
+   "cell_file": "experiments/paper_c/output/heldout/hf_s44_C4lag_celtic_sea_eval_rd_lag90.json"
+  },
+  {
+   "policy": "C4lag",
+   "policy_name": "Delayed-Estimate",
+   "site": "celtic_sea",
+   "site_class": "shelf",
+   "site_role": "training site",
+   "episode": 2,
+   "seed": 100002,
+   "outcome": "captured",
+   "reason": "reached_source",
+   "steps": 174,
+   "path_length_km": 86.55,
+   "start_to_source_km": 16.32,
+   "path_over_straight": 5.3,
+   "closest_approach_km": 2.66,
+   "frac_positions_within_250m_of_edge": 0.0,
+   "cells_1km_visited": 91,
+   "end_km": [
+    36.555,
+    27.894
+   ],
+   "start_km": [
+    26.495,
+    18.638
+   ],
+   "source_km": [
+    38.685,
+    29.489
+   ],
+   "matched_cell": true,
+   "cell_success_rate": 0.45,
+   "track_file": "experiments/paper_c/output/tracks/hf_s44_C4lag_celtic_sea_eval_rd_lag90_15hz_real_ep0-3.json",
+   "cell_file": "experiments/paper_c/output/heldout/hf_s44_C4lag_celtic_sea_eval_rd_lag90.json"
+  },
+  {
+   "policy": "C4lag",
+   "policy_name": "Delayed-Estimate",
+   "site": "celtic_sea",
+   "site_class": "shelf",
+   "site_role": "training site",
+   "episode": 3,
+   "seed": 100003,
+   "outcome": "battery_exhausted",
+   "reason": "battery_exhausted",
+   "steps": 865,
+   "path_length_km": 430.85,
+   "start_to_source_km": 23.88,
+   "path_over_straight": 18.04,
+   "closest_approach_km": 8.15,
+   "frac_positions_within_250m_of_edge": 0.0,
+   "cells_1km_visited": 261,
+   "end_km": [
+    13.837,
+    24.796
+   ],
+   "start_km": [
+    25.149,
+    23.072
+   ],
+   "source_km": [
+    3.034,
+    32.084
+   ],
+   "matched_cell": true,
+   "cell_success_rate": 0.45,
+   "track_file": "experiments/paper_c/output/tracks/hf_s44_C4lag_celtic_sea_eval_rd_lag90_15hz_real_ep0-3.json",
+   "cell_file": "experiments/paper_c/output/heldout/hf_s44_C4lag_celtic_sea_eval_rd_lag90.json"
+  },
+  {
+   "policy": "C4lag",
+   "policy_name": "Delayed-Estimate",
+   "site": "north_sea",
+   "site_class": "shallow",
+   "site_role": "held out",
+   "episode": 0,
+   "seed": 100000,
+   "outcome": "captured",
+   "reason": "reached_source",
+   "steps": 81,
+   "path_length_km": 40.02,
+   "start_to_source_km": 37.22,
+   "path_over_straight": 1.08,
+   "closest_approach_km": 2.72,
+   "frac_positions_within_250m_of_edge": 0.0,
+   "cells_1km_visited": 47,
+   "end_km": [
+    8.568,
+    23.094
+   ],
+   "start_km": [
+    41.702,
+    34.68
+   ],
+   "source_km": [
+    7.187,
+    20.754
+   ],
+   "matched_cell": true,
+   "cell_success_rate": 0.26,
+   "track_file": "experiments/paper_c/output/tracks/hf_s44_C4lag_north_sea_eval_rd_lag90_15hz_real_ep0-3.json",
+   "cell_file": "experiments/paper_c/output/heldout/hf_s44_C4lag_north_sea_eval_rd_lag90.json"
+  },
+  {
+   "policy": "C4lag",
+   "policy_name": "Delayed-Estimate",
+   "site": "north_sea",
+   "site_class": "shallow",
+   "site_role": "held out",
+   "episode": 1,
+   "seed": 100001,
+   "outcome": "battery_exhausted",
+   "reason": "battery_exhausted",
+   "steps": 865,
+   "path_length_km": 428.94,
+   "start_to_source_km": 42.18,
+   "path_over_straight": 10.17,
+   "closest_approach_km": 22.09,
+   "frac_positions_within_250m_of_edge": 0.001,
+   "cells_1km_visited": 210,
+   "end_km": [
+    11.769,
+    0.206
+   ],
+   "start_km": [
+    3.83,
+    9.593
+   ],
+   "source_km": [
+    35.933,
+    36.946
+   ],
+   "matched_cell": true,
+   "cell_success_rate": 0.26,
+   "track_file": "experiments/paper_c/output/tracks/hf_s44_C4lag_north_sea_eval_rd_lag90_15hz_real_ep0-3.json",
+   "cell_file": "experiments/paper_c/output/heldout/hf_s44_C4lag_north_sea_eval_rd_lag90.json"
+  },
+  {
+   "policy": "C4lag",
+   "policy_name": "Delayed-Estimate",
+   "site": "north_sea",
+   "site_class": "shallow",
+   "site_role": "held out",
+   "episode": 2,
+   "seed": 100002,
+   "outcome": "battery_exhausted",
+   "reason": "battery_exhausted",
+   "steps": 865,
+   "path_length_km": 428.04,
+   "start_to_source_km": 16.38,
+   "path_over_straight": 26.14,
+   "closest_approach_km": 12.95,
+   "frac_positions_within_250m_of_edge": 0.0,
+   "cells_1km_visited": 156,
+   "end_km": [
+    25.893,
+    7.619
+   ],
+   "start_km": [
+    27.112,
+    18.224
+   ],
+   "source_km": [
+    39.585,
+    28.834
+   ],
+   "matched_cell": true,
+   "cell_success_rate": 0.26,
+   "track_file": "experiments/paper_c/output/tracks/hf_s44_C4lag_north_sea_eval_rd_lag90_15hz_real_ep0-3.json",
+   "cell_file": "experiments/paper_c/output/heldout/hf_s44_C4lag_north_sea_eval_rd_lag90.json"
+  },
+  {
+   "policy": "C4lag",
+   "policy_name": "Delayed-Estimate",
+   "site": "north_sea",
+   "site_class": "shallow",
+   "site_role": "held out",
+   "episode": 3,
+   "seed": 100003,
+   "outcome": "battery_exhausted",
+   "reason": "battery_exhausted",
+   "steps": 865,
+   "path_length_km": 424.51,
+   "start_to_source_km": 24.28,
+   "path_over_straight": 17.48,
+   "closest_approach_km": 13.95,
+   "frac_positions_within_250m_of_edge": 0.014,
+   "cells_1km_visited": 196,
+   "end_km": [
+    19.624,
+    3.248
+   ],
+   "start_km": [
+    25.734,
+    22.56
+   ],
+   "source_km": [
+    3.105,
+    31.371
+   ],
+   "matched_cell": true,
+   "cell_success_rate": 0.26,
+   "track_file": "experiments/paper_c/output/tracks/hf_s44_C4lag_north_sea_eval_rd_lag90_15hz_real_ep0-3.json",
+   "cell_file": "experiments/paper_c/output/heldout/hf_s44_C4lag_north_sea_eval_rd_lag90.json"
+  },
+  {
+   "policy": "D18M",
+   "policy_name": "Single-Stage (18M)",
+   "site": "atl3",
+   "site_class": "deep",
+   "site_role": "training site",
+   "episode": 0,
+   "seed": 100000,
+   "outcome": "battery_exhausted",
+   "reason": "battery_exhausted",
+   "steps": 865,
+   "path_length_km": 374.47,
+   "start_to_source_km": 37.22,
+   "path_over_straight": 10.06,
+   "closest_approach_km": 36.81,
+   "frac_positions_within_250m_of_edge": 0.993,
+   "cells_1km_visited": 35,
+   "end_km": [
+    44.0,
+    20.335
+   ],
+   "start_km": [
+    41.702,
+    34.68
+   ],
+   "source_km": [
+    7.187,
+    20.754
+   ],
+   "matched_cell": true,
+   "cell_success_rate": 0.09,
+   "track_file": "experiments/paper_c/output/tracks/hf_s44_D18M_atl3_eval_rd_lag90_15hz_real_ep0-3.json",
+   "cell_file": "experiments/paper_c/output/heldout/hf_s44_D18M_atl3_eval_rd_lag90.json"
+  },
+  {
+   "policy": "D18M",
+   "policy_name": "Single-Stage (18M)",
+   "site": "atl3",
+   "site_class": "deep",
+   "site_role": "training site",
+   "episode": 1,
+   "seed": 100001,
+   "outcome": "battery_exhausted",
+   "reason": "battery_exhausted",
+   "steps": 865,
+   "path_length_km": 34.74,
+   "start_to_source_km": 42.18,
+   "path_over_straight": 0.82,
+   "closest_approach_km": 41.13,
+   "frac_positions_within_250m_of_edge": 0.968,
+   "cells_1km_visited": 22,
+   "end_km": [
+    0.0,
+    0.0
+   ],
+   "start_km": [
+    3.83,
+    9.593
+   ],
+   "source_km": [
+    35.933,
+    36.946
+   ],
+   "matched_cell": true,
+   "cell_success_rate": 0.09,
+   "track_file": "experiments/paper_c/output/tracks/hf_s44_D18M_atl3_eval_rd_lag90_15hz_real_ep0-3.json",
+   "cell_file": "experiments/paper_c/output/heldout/hf_s44_D18M_atl3_eval_rd_lag90.json"
+  },
+  {
+   "policy": "D18M",
+   "policy_name": "Single-Stage (18M)",
+   "site": "atl3",
+   "site_class": "deep",
+   "site_role": "training site",
+   "episode": 2,
+   "seed": 100002,
+   "outcome": "battery_exhausted",
+   "reason": "battery_exhausted",
+   "steps": 865,
+   "path_length_km": 85.52,
+   "start_to_source_km": 16.38,
+   "path_over_straight": 5.22,
+   "closest_approach_km": 11.48,
+   "frac_positions_within_250m_of_edge": 0.85,
+   "cells_1km_visited": 84,
+   "end_km": [
+    0.0,
+    0.0
+   ],
+   "start_km": [
+    27.112,
+    18.224
+   ],
+   "source_km": [
+    39.585,
+    28.834
+   ],
+   "matched_cell": true,
+   "cell_success_rate": 0.09,
+   "track_file": "experiments/paper_c/output/tracks/hf_s44_D18M_atl3_eval_rd_lag90_15hz_real_ep0-3.json",
+   "cell_file": "experiments/paper_c/output/heldout/hf_s44_D18M_atl3_eval_rd_lag90.json"
+  },
+  {
+   "policy": "D18M",
+   "policy_name": "Single-Stage (18M)",
+   "site": "atl3",
+   "site_class": "deep",
+   "site_role": "training site",
+   "episode": 3,
+   "seed": 100003,
+   "outcome": "battery_exhausted",
+   "reason": "battery_exhausted",
+   "steps": 865,
+   "path_length_km": 364.91,
+   "start_to_source_km": 24.28,
+   "path_over_straight": 15.03,
+   "closest_approach_km": 24.28,
+   "frac_positions_within_250m_of_edge": 0.887,
+   "cells_1km_visited": 58,
+   "end_km": [
+    44.0,
+    19.804
+   ],
+   "start_km": [
+    25.734,
+    22.56
+   ],
+   "source_km": [
+    3.105,
+    31.371
+   ],
+   "matched_cell": true,
+   "cell_success_rate": 0.09,
+   "track_file": "experiments/paper_c/output/tracks/hf_s44_D18M_atl3_eval_rd_lag90_15hz_real_ep0-3.json",
+   "cell_file": "experiments/paper_c/output/heldout/hf_s44_D18M_atl3_eval_rd_lag90.json"
+  },
+  {
+   "policy": "D18M",
+   "policy_name": "Single-Stage (18M)",
+   "site": "celtic_sea",
+   "site_class": "shelf",
+   "site_role": "training site",
+   "episode": 0,
+   "seed": 100000,
+   "outcome": "battery_exhausted",
+   "reason": "battery_exhausted",
+   "steps": 865,
+   "path_length_km": 11.22,
+   "start_to_source_km": 36.61,
+   "path_over_straight": 0.31,
+   "closest_approach_km": 36.61,
+   "frac_positions_within_250m_of_edge": 0.973,
+   "cells_1km_visited": 13,
+   "end_km": [
+    41.453,
+    45.0
+   ],
+   "start_km": [
+    40.754,
+    35.468
+   ],
+   "source_km": [
+    7.024,
+    21.226
+   ],
+   "matched_cell": true,
+   "cell_success_rate": 0.07,
+   "track_file": "experiments/paper_c/output/tracks/hf_s44_D18M_celtic_sea_eval_rd_lag90_15hz_real_ep0-3.json",
+   "cell_file": "experiments/paper_c/output/heldout/hf_s44_D18M_celtic_sea_eval_rd_lag90.json"
+  },
+  {
+   "policy": "D18M",
+   "policy_name": "Single-Stage (18M)",
+   "site": "celtic_sea",
+   "site_class": "shelf",
+   "site_role": "training site",
+   "episode": 1,
+   "seed": 100001,
+   "outcome": "battery_exhausted",
+   "reason": "battery_exhausted",
+   "steps": 865,
+   "path_length_km": 41.66,
+   "start_to_source_km": 42.03,
+   "path_over_straight": 0.99,
+   "closest_approach_km": 35.12,
+   "frac_positions_within_250m_of_edge": 0.964,
+   "cells_1km_visited": 47,
+   "end_km": [
+    0.0,
+    45.0
+   ],
+   "start_km": [
+    3.743,
+    9.811
+   ],
+   "source_km": [
+    35.117,
+    37.786
+   ],
+   "matched_cell": true,
+   "cell_success_rate": 0.07,
+   "track_file": "experiments/paper_c/output/tracks/hf_s44_D18M_celtic_sea_eval_rd_lag90_15hz_real_ep0-3.json",
+   "cell_file": "experiments/paper_c/output/heldout/hf_s44_D18M_celtic_sea_eval_rd_lag90.json"
+  },
+  {
+   "policy": "D18M",
+   "policy_name": "Single-Stage (18M)",
+   "site": "celtic_sea",
+   "site_class": "shelf",
+   "site_role": "training site",
+   "episode": 2,
+   "seed": 100002,
+   "outcome": "battery_exhausted",
+   "reason": "battery_exhausted",
+   "steps": 865,
+   "path_length_km": 16.88,
+   "start_to_source_km": 16.32,
+   "path_over_straight": 1.03,
+   "closest_approach_km": 10.48,
+   "frac_positions_within_250m_of_edge": 0.961,
+   "cells_1km_visited": 18,
+   "end_km": [
+    43.0,
+    19.007
+   ],
+   "start_km": [
+    26.495,
+    18.638
+   ],
+   "source_km": [
+    38.685,
+    29.489
+   ],
+   "matched_cell": true,
+   "cell_success_rate": 0.07,
+   "track_file": "experiments/paper_c/output/tracks/hf_s44_D18M_celtic_sea_eval_rd_lag90_15hz_real_ep0-3.json",
+   "cell_file": "experiments/paper_c/output/heldout/hf_s44_D18M_celtic_sea_eval_rd_lag90.json"
+  },
+  {
+   "policy": "D18M",
+   "policy_name": "Single-Stage (18M)",
+   "site": "celtic_sea",
+   "site_class": "shelf",
+   "site_role": "training site",
+   "episode": 3,
+   "seed": 100003,
+   "outcome": "battery_exhausted",
+   "reason": "battery_exhausted",
+   "steps": 865,
+   "path_length_km": 23.69,
+   "start_to_source_km": 23.88,
+   "path_over_straight": 0.99,
+   "closest_approach_km": 23.83,
+   "frac_positions_within_250m_of_edge": 0.945,
+   "cells_1km_visited": 25,
+   "end_km": [
+    26.867,
+    45.0
+   ],
+   "start_km": [
+    25.149,
+    23.072
+   ],
+   "source_km": [
+    3.034,
+    32.084
+   ],
+   "matched_cell": true,
+   "cell_success_rate": 0.07,
+   "track_file": "experiments/paper_c/output/tracks/hf_s44_D18M_celtic_sea_eval_rd_lag90_15hz_real_ep0-3.json",
+   "cell_file": "experiments/paper_c/output/heldout/hf_s44_D18M_celtic_sea_eval_rd_lag90.json"
+  },
+  {
+   "policy": "D18M",
+   "policy_name": "Single-Stage (18M)",
+   "site": "north_sea",
+   "site_class": "shallow",
+   "site_role": "held out",
+   "episode": 0,
+   "seed": 100000,
+   "outcome": "battery_exhausted",
+   "reason": "battery_exhausted",
+   "steps": 865,
+   "path_length_km": 10.68,
+   "start_to_source_km": 37.22,
+   "path_over_straight": 0.29,
+   "closest_approach_km": 37.22,
+   "frac_positions_within_250m_of_edge": 0.994,
+   "cells_1km_visited": 13,
+   "end_km": [
+    44.0,
+    28.169
+   ],
+   "start_km": [
+    41.702,
+    34.68
+   ],
+   "source_km": [
+    7.187,
+    20.754
+   ],
+   "matched_cell": true,
+   "cell_success_rate": 0.03,
+   "track_file": "experiments/paper_c/output/tracks/hf_s44_D18M_north_sea_eval_rd_lag90_15hz_real_ep0-3.json",
+   "cell_file": "experiments/paper_c/output/heldout/hf_s44_D18M_north_sea_eval_rd_lag90.json"
+  },
+  {
+   "policy": "D18M",
+   "policy_name": "Single-Stage (18M)",
+   "site": "north_sea",
+   "site_class": "shallow",
+   "site_role": "held out",
+   "episode": 1,
+   "seed": 100001,
+   "outcome": "battery_exhausted",
+   "reason": "battery_exhausted",
+   "steps": 865,
+   "path_length_km": 60.63,
+   "start_to_source_km": 42.18,
+   "path_over_straight": 1.44,
+   "closest_approach_km": 8.07,
+   "frac_positions_within_250m_of_edge": 0.897,
+   "cells_1km_visited": 69,
+   "end_km": [
+    44.0,
+    44.0
+   ],
+   "start_km": [
+    3.83,
+    9.593
+   ],
+   "source_km": [
+    35.933,
+    36.946
+   ],
+   "matched_cell": true,
+   "cell_success_rate": 0.03,
+   "track_file": "experiments/paper_c/output/tracks/hf_s44_D18M_north_sea_eval_rd_lag90_15hz_real_ep0-3.json",
+   "cell_file": "experiments/paper_c/output/heldout/hf_s44_D18M_north_sea_eval_rd_lag90.json"
+  },
+  {
+   "policy": "D18M",
+   "policy_name": "Single-Stage (18M)",
+   "site": "north_sea",
+   "site_class": "shallow",
+   "site_role": "held out",
+   "episode": 2,
+   "seed": 100002,
+   "outcome": "battery_exhausted",
+   "reason": "battery_exhausted",
+   "steps": 865,
+   "path_length_km": 37.06,
+   "start_to_source_km": 16.38,
+   "path_over_straight": 2.26,
+   "closest_approach_km": 4.42,
+   "frac_positions_within_250m_of_edge": 0.957,
+   "cells_1km_visited": 41,
+   "end_km": [
+    44.0,
+    44.0
+   ],
+   "start_km": [
+    27.112,
+    18.224
+   ],
+   "source_km": [
+    39.585,
+    28.834
+   ],
+   "matched_cell": true,
+   "cell_success_rate": 0.03,
+   "track_file": "experiments/paper_c/output/tracks/hf_s44_D18M_north_sea_eval_rd_lag90_15hz_real_ep0-3.json",
+   "cell_file": "experiments/paper_c/output/heldout/hf_s44_D18M_north_sea_eval_rd_lag90.json"
+  },
+  {
+   "policy": "D18M",
+   "policy_name": "Single-Stage (18M)",
+   "site": "north_sea",
+   "site_class": "shallow",
+   "site_role": "held out",
+   "episode": 3,
+   "seed": 100003,
+   "outcome": "battery_exhausted",
+   "reason": "battery_exhausted",
+   "steps": 865,
+   "path_length_km": 19.66,
+   "start_to_source_km": 24.28,
+   "path_over_straight": 0.81,
+   "closest_approach_km": 24.28,
+   "frac_positions_within_250m_of_edge": 0.954,
+   "cells_1km_visited": 23,
+   "end_km": [
+    44.0,
+    23.471
+   ],
+   "start_km": [
+    25.734,
+    22.56
+   ],
+   "source_km": [
+    3.105,
+    31.371
+   ],
+   "matched_cell": true,
+   "cell_success_rate": 0.03,
+   "track_file": "experiments/paper_c/output/tracks/hf_s44_D18M_north_sea_eval_rd_lag90_15hz_real_ep0-3.json",
+   "cell_file": "experiments/paper_c/output/heldout/hf_s44_D18M_north_sea_eval_rd_lag90.json"
+  }
+ ]
+}

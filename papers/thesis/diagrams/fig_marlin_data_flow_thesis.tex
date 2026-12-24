@@ -1,0 +1,55 @@
+% Thesis version of the MARLIN data-flow diagram (Figure 4.3), drawn at natural size for the
+% 426.8 pt thesis text block. The paper's tikz/marlin_data_flow_col.tex is drawn for one IEEE
+% column and scaled up 1.3x in the thesis, which made the cylinder labels overlap. Words as in
+% the paper; tools/sync_papers.py inputs this file in place of the paper's diagram.
+\begin{tikzpicture}[
+    box/.style={
+        rectangle, rounded corners=1.5mm, draw=marlinPrimary, very thick,
+        align=center, inner sep=4pt, font=\footnotesize\bfseries,
+        minimum height=1.0cm, fill=white
+    },
+    db/.style={
+        cylinder, shape border rotate=90, aspect=0.22,
+        draw=marlinSecondary, very thick, align=center,
+        font=\footnotesize\bfseries, text width=2.3cm, minimum height=1.25cm,
+        inner sep=2pt, fill=white
+    },
+    model/.style={
+        rectangle, rounded corners=1.5mm, draw, dotted, line width=0.8pt,
+        align=center, inner sep=4pt, font=\footnotesize\bfseries,
+        minimum height=0.9cm, fill=yellow!20
+    },
+    arrow/.style={-{Latex[length=2.6mm,width=1.8mm]}, very thick, draw=marlinPrimary},
+    routelabel/.style={font=\footnotesize\bfseries, align=center}
+]
+% Ocean data route: three products under the site box, and the stored profiles beside them
+\node[db] (cmems)    at (4.2, -2.0) {CMEMS\\oceanography};
+\node[db] (gebco)    at (7.05, -2.0) {GEBCO\\bathymetry};
+\node[db] (sediment) at (9.9, -2.0) {BST2.0\\sediment};
+% A stored set of profiles (e.g. the median used in training) can replace the CMEMS field.
+\node[db] (stored)   at (12.75, -2.0) {Stored\\profiles};
+
+\node[box, fill=marlinConfig, text width=3.2cm] (auto) at (7.05, 0) {Site coordinates\\+ date};
+\node[routelabel, above=0.12cm of auto] {Ocean-data option};
+
+\node[box, fill=marlinProcess, minimum width=11.1cm, minimum height=0.8cm] (ingest) at (8.475, -3.75)
+  {Projection, sound speed and interpolation};
+
+% Idealised option, entry at the same level as the site box
+\node[box, fill=marlinConfig, text width=2.8cm] (manual) at (0.9, 0) {Analytic\\profiles and seabed};
+\node[routelabel, above=0.12cm of manual] {Analytic option};
+
+% Modelling grid across both routes
+\node[model, minimum width=14.4cm] (core) at (6.65, -5.25) {Modelling grid};
+
+% Connections: straight lines, every arrow ends on a box edge
+\draw[arrow] (auto.south) -- (cmems.north);
+\draw[arrow] (auto.south) -- (gebco.north);
+\draw[arrow] (auto.south) -- (sediment.north);
+\draw[arrow] (cmems.south)    -- (cmems.south |- ingest.north);
+\draw[arrow] (gebco.south)    -- (gebco.south |- ingest.north);
+\draw[arrow] (sediment.south) -- (sediment.south |- ingest.north);
+\draw[arrow, dash pattern=on 3pt off 2.5pt] (stored.south) -- (stored.south |- ingest.north);
+\draw[arrow] (ingest.south) -- (ingest.south |- core.north);
+\draw[arrow] (manual.south) -- (manual.south |- core.north);
+\end{tikzpicture}

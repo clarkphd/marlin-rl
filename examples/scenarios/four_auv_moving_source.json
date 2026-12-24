@@ -1,0 +1,341 @@
+{
+    "_description": "Four vehicles localise and follow one tonal source that holds a steady course at 0.8 m/s under spherical spreading, turning back at the edge of the 30 km box. Each tracker also estimates the source's velocity. Success is holding the moving source within tolerance.",
+    "time_step_s": 120.0,
+    "ocean": {
+        "type": "idealised",
+        "x_km": 30.0,
+        "y_km": 30.0,
+        "z_m": 1000.0,
+        "sound_speed": "munk",
+        "bathymetry": {
+            "type": "flat",
+            "depth_m": 1000.0
+        }
+    },
+    "wind": {
+        "type": "power_law",
+        "speed_10m_m_s": 6.0
+    },
+    "propagation": {
+        "model": {
+            "type": "spherical"
+        },
+        "mode": "per_path",
+        "absorption": "thorp"
+    },
+    "noise": {
+        "type": "wenz",
+        "shipping": 0.5
+    },
+    "network": {
+        "type": "acoustic"
+    },
+    "platforms": [
+        {
+            "id": "source",
+            "roles": [
+                "target"
+            ],
+            "placement": {
+                "type": "random",
+                "depth_m": 200.0,
+                "margin_fraction": 0.2
+            },
+            "tones": [
+                {
+                    "frequency_hz": 300.0,
+                    "level_db": 150.0
+                }
+            ],
+            "dynamics": {
+                "type": "kinematic",
+                "cruise_speed_m_s": 0.8
+            },
+            "behaviour": {
+                "type": "transit",
+                "speed_m_s": 0.8
+            }
+        },
+        {
+            "id": "auv_1",
+            "roles": [
+                "searcher"
+            ],
+            "placement": {
+                "type": "random",
+                "depth_m": 100.0,
+                "min_separation_m": {
+                    "source": 5000.0
+                }
+            },
+            "dynamics": {
+                "type": "kinematic",
+                "cruise_speed_m_s": 1.5
+            },
+            "actions": {
+                "type": "heading",
+                "n_headings": 16
+            },
+            "navigator": {
+                "type": "dead_reckoning"
+            },
+            "sensors": {
+                "sonar": {
+                    "type": "passive_sonar",
+                    "snr_noise_db": 1.0,
+                    "detector": {
+                        "type": "threshold",
+                        "threshold_db": 6.0
+                    }
+                }
+            },
+            "modem": {
+                "frequency_hz": 12000.0,
+                "source_level_db": 180.0
+            },
+            "estimators": {
+                "tracker": {
+                    "type": "particle",
+                    "source_level_db": 150.0,
+                    "detection_threshold_db": 6.0,
+                    "depth_prior_m": [
+                        50.0,
+                        400.0
+                    ],
+                    "absorption": "thorp",
+                    "max_speed_m_s": 1.2,
+                    "velocity_roughening_m_s": 0.03,
+                    "roughening_m": 50.0
+                }
+            },
+            "report_sensor": "sonar",
+            "report_interval": 4,
+            "report_phase": 0
+        },
+        {
+            "id": "auv_2",
+            "roles": [
+                "searcher"
+            ],
+            "placement": {
+                "type": "random",
+                "depth_m": 100.0,
+                "min_separation_m": {
+                    "source": 5000.0,
+                    "auv_1": 2000.0
+                }
+            },
+            "dynamics": {
+                "type": "kinematic",
+                "cruise_speed_m_s": 1.5
+            },
+            "actions": {
+                "type": "heading",
+                "n_headings": 16
+            },
+            "navigator": {
+                "type": "dead_reckoning"
+            },
+            "sensors": {
+                "sonar": {
+                    "type": "passive_sonar",
+                    "snr_noise_db": 1.0,
+                    "detector": {
+                        "type": "threshold",
+                        "threshold_db": 6.0
+                    }
+                }
+            },
+            "modem": {
+                "frequency_hz": 12000.0,
+                "source_level_db": 180.0
+            },
+            "estimators": {
+                "tracker": {
+                    "type": "particle",
+                    "source_level_db": 150.0,
+                    "detection_threshold_db": 6.0,
+                    "depth_prior_m": [
+                        50.0,
+                        400.0
+                    ],
+                    "absorption": "thorp",
+                    "max_speed_m_s": 1.2,
+                    "velocity_roughening_m_s": 0.03,
+                    "roughening_m": 50.0
+                }
+            },
+            "report_sensor": "sonar",
+            "report_interval": 4,
+            "report_phase": 1
+        },
+        {
+            "id": "auv_3",
+            "roles": [
+                "searcher"
+            ],
+            "placement": {
+                "type": "random",
+                "depth_m": 100.0,
+                "min_separation_m": {
+                    "source": 5000.0,
+                    "auv_1": 2000.0,
+                    "auv_2": 2000.0
+                }
+            },
+            "dynamics": {
+                "type": "kinematic",
+                "cruise_speed_m_s": 1.5
+            },
+            "actions": {
+                "type": "heading",
+                "n_headings": 16
+            },
+            "navigator": {
+                "type": "dead_reckoning"
+            },
+            "sensors": {
+                "sonar": {
+                    "type": "passive_sonar",
+                    "snr_noise_db": 1.0,
+                    "detector": {
+                        "type": "threshold",
+                        "threshold_db": 6.0
+                    }
+                }
+            },
+            "modem": {
+                "frequency_hz": 12000.0,
+                "source_level_db": 180.0
+            },
+            "estimators": {
+                "tracker": {
+                    "type": "particle",
+                    "source_level_db": 150.0,
+                    "detection_threshold_db": 6.0,
+                    "depth_prior_m": [
+                        50.0,
+                        400.0
+                    ],
+                    "absorption": "thorp",
+                    "max_speed_m_s": 1.2,
+                    "velocity_roughening_m_s": 0.03,
+                    "roughening_m": 50.0
+                }
+            },
+            "report_sensor": "sonar",
+            "report_interval": 4,
+            "report_phase": 2
+        },
+        {
+            "id": "auv_4",
+            "roles": [
+                "searcher"
+            ],
+            "placement": {
+                "type": "random",
+                "depth_m": 100.0,
+                "min_separation_m": {
+                    "source": 5000.0,
+                    "auv_1": 2000.0,
+                    "auv_2": 2000.0,
+                    "auv_3": 2000.0
+                }
+            },
+            "dynamics": {
+                "type": "kinematic",
+                "cruise_speed_m_s": 1.5
+            },
+            "actions": {
+                "type": "heading",
+                "n_headings": 16
+            },
+            "navigator": {
+                "type": "dead_reckoning"
+            },
+            "sensors": {
+                "sonar": {
+                    "type": "passive_sonar",
+                    "snr_noise_db": 1.0,
+                    "detector": {
+                        "type": "threshold",
+                        "threshold_db": 6.0
+                    }
+                }
+            },
+            "modem": {
+                "frequency_hz": 12000.0,
+                "source_level_db": 180.0
+            },
+            "estimators": {
+                "tracker": {
+                    "type": "particle",
+                    "source_level_db": 150.0,
+                    "detection_threshold_db": 6.0,
+                    "depth_prior_m": [
+                        50.0,
+                        400.0
+                    ],
+                    "absorption": "thorp",
+                    "max_speed_m_s": 1.2,
+                    "velocity_roughening_m_s": 0.03,
+                    "roughening_m": 50.0
+                }
+            },
+            "report_sensor": "sonar",
+            "report_interval": 4,
+            "report_phase": 3
+        }
+    ],
+    "task": {
+        "type": "localise",
+        "error_tolerance_m": 500.0,
+        "spread_tolerance_m": 1000.0,
+        "hold_steps": 10,
+        "shared_reward": true,
+        "max_steps": 400,
+        "reward": [
+            {
+                "type": "localisation_gain",
+                "scale_m": 1000.0
+            },
+            {
+                "type": "event",
+                "name": "success",
+                "value": 10.0
+            },
+            {
+                "type": "standoff",
+                "distance_m": 2000.0,
+                "value": -0.2
+            },
+            {
+                "type": "step",
+                "value": -0.05
+            }
+        ],
+        "observation": [
+            {
+                "type": "position"
+            },
+            {
+                "type": "heading",
+                "encoding": "sincos"
+            },
+            {
+                "type": "snr"
+            },
+            {
+                "type": "estimate"
+            },
+            {
+                "type": "reports",
+                "count": 3
+            },
+            {
+                "type": "history",
+                "steps": 8
+            }
+        ]
+    }
+}

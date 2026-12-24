@@ -1,0 +1,510 @@
+{
+  "_description": "Paper C programme (26 Oct 2026), C3: pcv5_c2's S1-S3, C1 and C2 reused, then full mode across the four training sites with the day's profile observed, 15 Hz and 190 dB, fixed encoding.",
+  "algorithm": "PPO",
+  "policy": "MlpPolicy",
+  "total_timesteps": 380000000,
+  "n_envs": 8,
+  "seed": 42,
+  "device": "auto",
+  "hyperparams": {
+    "learning_rate": 0.000329,
+    "ppo_n_steps": 4096,
+    "batch_size": 256,
+    "ppo_n_epochs": 5,
+    "gamma": 0.95,
+    "gae_lambda": 0.95,
+    "clip_range": 0.2,
+    "ent_coef": 0.00184,
+    "vf_coef": 0.5,
+    "max_grad_norm": 0.5,
+    "net_arch": [
+      256,
+      256
+    ]
+  },
+  "eval": {
+    "eval_freq": 1000000,
+    "n_eval_episodes": 100,
+    "deterministic": true,
+    "gif_freq": 0
+  },
+  "checkpoint": {
+    "save_freq": 5000000,
+    "save_dir": "checkpoints/paper_b/"
+  },
+  "wandb": {
+    "enabled": true,
+    "project": "marlin-paper-b-v32",
+    "entity": null,
+    "run_name": null,
+    "tags": [
+      "paper-b",
+      "v32",
+      "atl3",
+      "constant-depth",
+      "paper-c",
+      "ladder",
+      "lagged-estimate",
+      "multisite",
+      "range-dependent"
+    ]
+  },
+  "curriculum": {
+    "enabled": true,
+    "stop_on_failure": true,
+    "target_stage": "C3_multisite_full_true",
+    "consolidate_to_total": null,
+    "stages": [
+      {
+        "name": "S1_fixed_fixed",
+        "_description": "S1: fixed source + platform, spherical 100 Hz.",
+        "env_overrides": {
+          "propagation": {
+            "model": "spherical"
+          },
+          "source": {
+            "frequency_hz": 100.0,
+            "position_m": [
+              30000.0,
+              30000.0,
+              500.0
+            ]
+          },
+          "platform": {
+            "position_m": [
+              5000.0,
+              5000.0,
+              100.0
+            ]
+          }
+        },
+        "timesteps": 10000000,
+        "success_threshold": 0.7,
+        "min_reward": 200,
+        "min_timesteps": 1000000,
+        "eval_freq": 500000,
+        "n_eval_episodes": 100,
+        "promotion_rule": "lcb95",
+        "optuna_trials": 0
+      },
+      {
+        "name": "S2_fixed_random",
+        "_description": "S2: random platform start (x,y; depth pinned at 100 m), fixed source.",
+        "env_overrides": {
+          "propagation": {
+            "model": "spherical"
+          },
+          "source": {
+            "frequency_hz": 100.0,
+            "position_m": [
+              30000.0,
+              30000.0,
+              500.0
+            ]
+          },
+          "platform": {
+            "position_m": "random"
+          }
+        },
+        "timesteps": 20000000,
+        "success_threshold": 0.7,
+        "min_reward": 200,
+        "min_timesteps": 1000000,
+        "eval_freq": 500000,
+        "n_eval_episodes": 100,
+        "promotion_rule": "lcb95",
+        "optuna_trials": 0
+      },
+      {
+        "name": "S3_random_random",
+        "_description": "S3: both randomised in x,y at constant depth, spherical. Full spatial task.",
+        "env_overrides": {
+          "propagation": {
+            "model": "spherical"
+          },
+          "source": {
+            "frequency_hz": 100.0,
+            "position_m": "random"
+          },
+          "platform": {
+            "position_m": "random"
+          }
+        },
+        "timesteps": 200000000,
+        "success_threshold": 0.7,
+        "min_reward": 200,
+        "min_timesteps": 1000000,
+        "eval_freq": 500000,
+        "n_eval_episodes": 100,
+        "promotion_rule": "lcb95",
+        "optuna_trials": 0
+      },
+      {
+        "name": "C1_atl3_median_true",
+        "_description": "C1 (24 Oct 2026): median-mode PE at ATL3 over the training block, 15 Hz, 190 dB; every episode draws a real training-day profile as the truth and observes it (no mismatch), fixed encoding. The spherical model is taken over with the first-layer columns of the 88 bathymetry and sound-speed slots zeroed (zero_untrained_env_inputs; those slots were zeros in S1-S3).",
+        "env_overrides": {
+          "propagation": {
+            "model": "pyram",
+            "mode": "median"
+          },
+          "source": {
+            "frequency_hz": 15.0,
+            "position_m": "random"
+          },
+          "platform": {
+            "position_m": "random"
+          },
+          "ocean": {
+            "type": "mismatch",
+            "region": {
+              "lat_min": -0.2,
+              "lat_max": 0.2,
+              "lon_min": -10.2,
+              "lon_max": -9.8
+            },
+            "time": {
+              "year": 2025,
+              "month": 6,
+              "day": 15
+            },
+            "gebco_path": "experiments/paper_b/cache/gebco_atl3_subset.nc",
+            "bathymetry": {
+              "type": "gebco"
+            },
+            "ssp_mismatch": {
+              "enabled": true,
+              "sigma_target": null,
+              "n_profiles": 250,
+              "profile_cache": "experiments/paper_b/cache/atl3_train_tb.npz",
+              "mismatch_scale": 1.0,
+              "observed_profile": "true"
+            },
+            "resolution": {
+              "horizontal_m": 1000.0
+            }
+          }
+        },
+        "timesteps": 100000000,
+        "success_threshold": 0.6,
+        "min_reward": 100,
+        "min_timesteps": 5000000,
+        "eval_freq": 1000000,
+        "n_eval_episodes": 100,
+        "promotion_rule": "lcb95",
+        "optuna_trials": 0,
+        "zero_untrained_env_inputs": true
+      },
+      {
+        "name": "C2_multisite_median_true",
+        "_description": "C2 (24 Oct 2026): median-mode PE across the four training sites (ATL3, NE Pacific, Celtic Sea, NW Australia), 15 Hz, 190 dB at every site (no per-site levels); every episode draws a site and a real training-day profile of that site's record as the truth and observes it (no mismatch), real seabeds for the platform, fixed encoding. Gate episodes cycle through the sites (stratified by seed) with the day drawn independently of the site; stops at its gate, 40M cap.",
+        "env_overrides": {
+          "propagation": {
+            "model": "pyram",
+            "mode": "median"
+          },
+          "source": {
+            "frequency_hz": 15.0,
+            "position_m": "random",
+            "source_level_db": 190.0
+          },
+          "platform": {
+            "position_m": "random"
+          },
+          "ocean": {
+            "type": "multisite",
+            "sites": [
+              {
+                "type": "mismatch",
+                "region": {
+                  "lat_min": -0.2,
+                  "lat_max": 0.2,
+                  "lon_min": -10.2,
+                  "lon_max": -9.8
+                },
+                "time": {
+                  "year": 2025,
+                  "month": 6,
+                  "day": 15
+                },
+                "gebco_path": "experiments/paper_b/cache/gebco_atl3_subset.nc",
+                "bathymetry": {
+                  "type": "gebco"
+                },
+                "ssp_mismatch": {
+                  "enabled": true,
+                  "sigma_target": null,
+                  "n_profiles": 250,
+                  "profile_cache": "experiments/paper_b/cache/atl3_train_tb.npz",
+                  "mismatch_scale": 1.0,
+                  "observed_profile": "true"
+                },
+                "resolution": {
+                  "horizontal_m": 1000.0
+                }
+              },
+              {
+                "type": "mismatch",
+                "region": {
+                  "lat_min": 29.8,
+                  "lat_max": 30.2,
+                  "lon_min": -140.23094010767585,
+                  "lon_max": -139.76905989232415
+                },
+                "time": {
+                  "year": 2025,
+                  "month": 6,
+                  "day": 15
+                },
+                "gebco_path": "experiments/paper_c/cache/gebco_ne_pacific_subset.nc",
+                "bathymetry": {
+                  "type": "gebco"
+                },
+                "ssp_mismatch": {
+                  "enabled": true,
+                  "sigma_target": null,
+                  "n_profiles": 250,
+                  "profile_cache": "experiments/paper_c/cache/ne_pacific_train_tb.npz",
+                  "mismatch_scale": 1.0,
+                  "observed_profile": "true"
+                },
+                "resolution": {
+                  "horizontal_m": 1000.0
+                }
+              },
+              {
+                "type": "mismatch",
+                "region": {
+                  "lat_min": 49.3,
+                  "lat_max": 49.7,
+                  "lon_min": -7.8079538086444735,
+                  "lon_max": -7.1920461913555265
+                },
+                "time": {
+                  "year": 2025,
+                  "month": 6,
+                  "day": 15
+                },
+                "gebco_path": "experiments/paper_c/cache/gebco_celtic_sea_subset.nc",
+                "bathymetry": {
+                  "type": "gebco"
+                },
+                "max_depth_m": 600.0,
+                "ssp_mismatch": {
+                  "enabled": true,
+                  "sigma_target": null,
+                  "n_profiles": 250,
+                  "profile_cache": "experiments/paper_c/cache/celtic_sea_train_tb.npz",
+                  "mismatch_scale": 1.0,
+                  "observed_profile": "true"
+                },
+                "resolution": {
+                  "horizontal_m": 1000.0
+                }
+              },
+              {
+                "type": "mismatch",
+                "region": {
+                  "lat_min": -19.7,
+                  "lat_max": -19.3,
+                  "lon_min": 116.787830260083,
+                  "lon_max": 117.212169739917
+                },
+                "time": {
+                  "year": 2025,
+                  "month": 6,
+                  "day": 15
+                },
+                "gebco_path": "experiments/paper_c/cache/gebco_nw_australia_subset.nc",
+                "bathymetry": {
+                  "type": "gebco"
+                },
+                "max_depth_m": 600.0,
+                "ssp_mismatch": {
+                  "enabled": true,
+                  "sigma_target": null,
+                  "n_profiles": 250,
+                  "profile_cache": "experiments/paper_c/cache/nw_australia_train_tb.npz",
+                  "mismatch_scale": 1.0,
+                  "observed_profile": "true"
+                },
+                "resolution": {
+                  "horizontal_m": 1000.0
+                }
+              }
+            ],
+            "site_seed_mode": "independent",
+            "site_selection": "stratified"
+          }
+        },
+        "timesteps": 40000000,
+        "success_threshold": 0.6,
+        "min_reward": 100,
+        "min_timesteps": 5000000,
+        "eval_freq": 1000000,
+        "n_eval_episodes": 100,
+        "promotion_rule": "lcb95",
+        "optuna_trials": 0,
+        "early_stop": true
+      },
+      {
+        "name": "C3_multisite_full_true",
+        "_description": "C3 (26 Oct 2026): full mode (PE solved every step over the real seabed) across the four training sites, 15 Hz, 190 dB, the day's true profile observed, fixed encoding; stops at its gate, 10M cap.",
+        "env_overrides": {
+          "propagation": {
+            "model": "pyram",
+            "mode": "full"
+          },
+          "source": {
+            "frequency_hz": 15.0,
+            "position_m": "random",
+            "source_level_db": 190.0
+          },
+          "platform": {
+            "position_m": "random"
+          },
+          "ocean": {
+            "type": "multisite",
+            "sites": [
+              {
+                "type": "mismatch",
+                "region": {
+                  "lat_min": -0.2,
+                  "lat_max": 0.2,
+                  "lon_min": -10.2,
+                  "lon_max": -9.8
+                },
+                "time": {
+                  "year": 2025,
+                  "month": 6,
+                  "day": 15
+                },
+                "gebco_path": "experiments/paper_b/cache/gebco_atl3_subset.nc",
+                "bathymetry": {
+                  "type": "gebco"
+                },
+                "ssp_mismatch": {
+                  "enabled": true,
+                  "sigma_target": null,
+                  "n_profiles": 250,
+                  "profile_cache": "experiments/paper_b/cache/atl3_train_tb.npz",
+                  "mismatch_scale": 1.0,
+                  "observed_profile": "true"
+                },
+                "resolution": {
+                  "horizontal_m": 1000.0
+                }
+              },
+              {
+                "type": "mismatch",
+                "region": {
+                  "lat_min": 29.8,
+                  "lat_max": 30.2,
+                  "lon_min": -140.23094010767585,
+                  "lon_max": -139.76905989232415
+                },
+                "time": {
+                  "year": 2025,
+                  "month": 6,
+                  "day": 15
+                },
+                "gebco_path": "experiments/paper_c/cache/gebco_ne_pacific_subset.nc",
+                "bathymetry": {
+                  "type": "gebco"
+                },
+                "ssp_mismatch": {
+                  "enabled": true,
+                  "sigma_target": null,
+                  "n_profiles": 250,
+                  "profile_cache": "experiments/paper_c/cache/ne_pacific_train_tb.npz",
+                  "mismatch_scale": 1.0,
+                  "observed_profile": "true"
+                },
+                "resolution": {
+                  "horizontal_m": 1000.0
+                }
+              },
+              {
+                "type": "mismatch",
+                "region": {
+                  "lat_min": 49.3,
+                  "lat_max": 49.7,
+                  "lon_min": -7.8079538086444735,
+                  "lon_max": -7.1920461913555265
+                },
+                "time": {
+                  "year": 2025,
+                  "month": 6,
+                  "day": 15
+                },
+                "gebco_path": "experiments/paper_c/cache/gebco_celtic_sea_subset.nc",
+                "bathymetry": {
+                  "type": "gebco"
+                },
+                "max_depth_m": 600.0,
+                "ssp_mismatch": {
+                  "enabled": true,
+                  "sigma_target": null,
+                  "n_profiles": 250,
+                  "profile_cache": "experiments/paper_c/cache/celtic_sea_train_tb.npz",
+                  "mismatch_scale": 1.0,
+                  "observed_profile": "true"
+                },
+                "resolution": {
+                  "horizontal_m": 1000.0
+                }
+              },
+              {
+                "type": "mismatch",
+                "region": {
+                  "lat_min": -19.7,
+                  "lat_max": -19.3,
+                  "lon_min": 116.787830260083,
+                  "lon_max": 117.212169739917
+                },
+                "time": {
+                  "year": 2025,
+                  "month": 6,
+                  "day": 15
+                },
+                "gebco_path": "experiments/paper_c/cache/gebco_nw_australia_subset.nc",
+                "bathymetry": {
+                  "type": "gebco"
+                },
+                "max_depth_m": 600.0,
+                "ssp_mismatch": {
+                  "enabled": true,
+                  "sigma_target": null,
+                  "n_profiles": 250,
+                  "profile_cache": "experiments/paper_c/cache/nw_australia_train_tb.npz",
+                  "mismatch_scale": 1.0,
+                  "observed_profile": "true"
+                },
+                "resolution": {
+                  "horizontal_m": 1000.0
+                }
+              }
+            ],
+            "site_seed_mode": "independent",
+            "site_selection": "stratified"
+          }
+        },
+        "timesteps": 10000000,
+        "success_threshold": 0.6,
+        "min_reward": 100,
+        "min_timesteps": 2000000,
+        "eval_freq": 1000000,
+        "n_eval_episodes": 50,
+        "promotion_rule": "lcb95",
+        "optuna_trials": 0,
+        "early_stop": true
+      }
+    ]
+  },
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ]
+}

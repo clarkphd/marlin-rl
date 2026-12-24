@@ -1,0 +1,17 @@
+% One step of the MARLIN loop; the thesis has this drawing in its Chapter 4 text.
+\begin{tikzpicture}[font=\footnotesize, node distance=3mm and 4mm,
+    box/.style={draw, rounded corners=2pt, align=center, minimum height=8mm, text width=22mm, inner sep=2pt},
+    arr/.style={-{Stealth[length=2mm]}, thick}]
+  \node[box] (obs) {Observation\\(AUV state,\\recent \SNR{})};
+  \node[box, right=of obs] (act) {Policy chooses\\direction of travel};
+  \node[box, right=of act] (move) {AUV moves\\for $\Delta t$};
+  \node[box, below=of move] (phys) {Propagation loss,\\\SNR{}, and detection};
+  \node[box, left=of phys] (rew) {Reward $R_t$};
+  \node[box, left=of rew] (end) {Arrival or\\battery empty?};
+  \draw[arr] (obs) -- (act);
+  \draw[arr] (act) -- (move);
+  \draw[arr] (move) -- (phys);
+  \draw[arr] (phys) -- (rew);
+  \draw[arr] (rew) -- (end);
+  \draw[arr] (end) -- node[left, font=\scriptsize] {no} (obs);
+\end{tikzpicture}

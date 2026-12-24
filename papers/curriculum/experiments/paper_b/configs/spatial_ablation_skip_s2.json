@@ -1,0 +1,76 @@
+{
+    "_description": "Experiment C: Skip-S2 ablation — S1->S3 directly (no fixed-random stage). Tests if S2 is necessary.",
+    "_experiment": "ablation_skip_s2",
+    "algorithm": "PPO",
+    "policy": "MlpPolicy",
+    "total_timesteps": 500000000,
+    "n_envs": 8,
+    "seed": 42,
+    "device": "auto",
+    "hyperparams": {
+        "learning_rate": 3.29e-4,
+        "ppo_n_steps": 4096,
+        "batch_size": 256,
+        "ppo_n_epochs": 5,
+        "gamma": 0.95,
+        "gae_lambda": 0.95,
+        "clip_range": 0.2,
+        "ent_coef": 0.01,
+        "vf_coef": 0.5,
+        "max_grad_norm": 0.5,
+        "net_arch": [256, 256]
+    },
+    "eval": {
+        "eval_freq": 500000,
+        "n_eval_episodes": 50,
+        "deterministic": true,
+        "gif_freq": 0
+    },
+    "checkpoint": {
+        "save_freq": 5000000,
+        "save_dir": "checkpoints/paper_b/"
+    },
+    "wandb": {
+        "enabled": true,
+        "project": "marlin-paper-b",
+        "entity": null,
+        "run_name": null,
+        "tags": ["paper-b", "spatial", "ablation-skip-s2"]
+    },
+    "curriculum": {
+        "enabled": true,
+        "stop_on_failure": false,
+        "stages": [
+            {
+                "name": "S1_fixed_fixed",
+                "env_overrides": {
+                    "propagation": {"model": "spherical"},
+                    "source": {"frequency_hz": 100.0, "position_m": [30000.0, 30000.0, 500.0]},
+                    "platform": {"position_m": [5000.0, 5000.0, 100.0]}
+                },
+                "timesteps": 10000000,
+                "success_threshold": 0.7,
+                "min_reward": 200,
+                "min_timesteps": 1000000,
+                "eval_freq": 500000,
+                "n_eval_episodes": 50
+            },
+            {
+                "name": "S3_random_random",
+                "_note": "Skip S2 — jump directly from fixed-fixed to random-random",
+                "env_overrides": {
+                    "propagation": {"model": "spherical"},
+                    "source": {"frequency_hz": 100.0, "position_m": "random"},
+                    "platform": {"position_m": "random"}
+                },
+                "timesteps": 500000000,
+                "success_threshold": 0.7,
+                "min_reward": 200,
+                "min_timesteps": 1000000,
+                "eval_freq": 500000,
+                "n_eval_episodes": 50
+            }
+        ]
+    },
+    "seeds": [42, 43, 44, 45, 46]
+}

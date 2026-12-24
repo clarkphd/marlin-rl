@@ -1,0 +1,316 @@
+{
+ "selected_trial": 61,
+ "rule": "highest IQM objective over five fresh seeds; ties broken by the lower IQM steps to the promotion threshold",
+ "tied_on_objective": [
+  61
+ ],
+ "rows": [
+  {
+   "trial": 61,
+   "n_seeds": 5,
+   "iqm_objective": 0.995,
+   "iqm_threshold_steps": 9333333.333333334,
+   "mean_objective": 0.991,
+   "per_seed": [
+    {
+     "seed": 20001,
+     "node": "shine",
+     "done": true,
+     "last_step": 20000000,
+     "objective": 0.995,
+     "threshold_step": 10000000
+    },
+    {
+     "seed": 20002,
+     "node": "death",
+     "done": false,
+     "last_step": 18000000,
+     "objective": 1.0,
+     "threshold_step": 8000000
+    },
+    {
+     "seed": 20003,
+     "node": "death",
+     "done": true,
+     "last_step": 20000000,
+     "objective": 0.99,
+     "threshold_step": 14000000
+    },
+    {
+     "seed": 20004,
+     "node": "dibbler",
+     "done": false,
+     "last_step": 14000000,
+     "objective": 1.0,
+     "threshold_step": 10000000
+    },
+    {
+     "seed": 20005,
+     "node": "dibbler",
+     "done": false,
+     "last_step": 8000000,
+     "objective": 0.97,
+     "threshold_step": 8000000
+    }
+   ]
+  },
+  {
+   "trial": 33,
+   "n_seeds": 5,
+   "iqm_objective": 0.99,
+   "iqm_threshold_steps": 14000000.0,
+   "mean_objective": 0.858,
+   "per_seed": [
+    {
+     "seed": 20001,
+     "node": "shine",
+     "done": true,
+     "last_step": 20000000,
+     "objective": 0.995,
+     "threshold_step": 18000000
+    },
+    {
+     "seed": 20002,
+     "node": "shine",
+     "done": false,
+     "last_step": 18000000,
+     "objective": 1.0,
+     "threshold_step": 12000000
+    },
+    {
+     "seed": 20003,
+     "node": "death",
+     "done": true,
+     "last_step": 20000000,
+     "objective": 0.32,
+     "threshold_step": null
+    },
+    {
+     "seed": 20004,
+     "node": "death",
+     "done": true,
+     "last_step": 20000000,
+     "objective": 1.0,
+     "threshold_step": 10000000
+    },
+    {
+     "seed": 20005,
+     "node": "dibbler",
+     "done": false,
+     "last_step": 18000000,
+     "objective": 0.975,
+     "threshold_step": 12000000
+    }
+   ]
+  },
+  {
+   "trial": 83,
+   "n_seeds": 5,
+   "iqm_objective": 0.978,
+   "iqm_threshold_steps": 8666666.666666666,
+   "mean_objective": 0.976,
+   "per_seed": [
+    {
+     "seed": 20001,
+     "node": "shine",
+     "done": false,
+     "last_step": 18000000,
+     "objective": 0.99,
+     "threshold_step": 6000000
+    },
+    {
+     "seed": 20002,
+     "node": "death",
+     "done": true,
+     "last_step": 20000000,
+     "objective": 0.945,
+     "threshold_step": 18000000
+    },
+    {
+     "seed": 20003,
+     "node": "death",
+     "done": false,
+     "last_step": 18000000,
+     "objective": 1.0,
+     "threshold_step": 6000000
+    },
+    {
+     "seed": 20004,
+     "node": "dibbler",
+     "done": false,
+     "last_step": 14000000,
+     "objective": 0.98,
+     "threshold_step": 6000000
+    },
+    {
+     "seed": 20005,
+     "node": "dibbler",
+     "done": true,
+     "last_step": 20000000,
+     "objective": 0.965,
+     "threshold_step": 14000000
+    }
+   ]
+  },
+  {
+   "trial": 67,
+   "n_seeds": 5,
+   "iqm_objective": 0.9,
+   "iqm_threshold_steps": 14666666.666666666,
+   "mean_objective": 0.878,
+   "per_seed": [
+    {
+     "seed": 20001,
+     "node": "shine",
+     "done": true,
+     "last_step": 20000000,
+     "objective": 0.71,
+     "threshold_step": null
+    },
+    {
+     "seed": 20002,
+     "node": "death",
+     "done": true,
+     "last_step": 20000000,
+     "objective": 0.98,
+     "threshold_step": 14000000
+    },
+    {
+     "seed": 20003,
+     "node": "death",
+     "done": true,
+     "last_step": 20000000,
+     "objective": 0.975,
+     "threshold_step": 14000000
+    },
+    {
+     "seed": 20004,
+     "node": "dibbler",
+     "done": false,
+     "last_step": 14000000,
+     "objective": 0.875,
+     "threshold_step": 14000000
+    },
+    {
+     "seed": 20005,
+     "node": "dibbler",
+     "done": false,
+     "last_step": 16000000,
+     "objective": 0.85,
+     "threshold_step": 16000000
+    }
+   ]
+  },
+  {
+   "trial": 54,
+   "n_seeds": 5,
+   "iqm_objective": 0.888,
+   "iqm_threshold_steps": 10000000.0,
+   "mean_objective": 0.827,
+   "per_seed": [
+    {
+     "seed": 20001,
+     "node": "shine",
+     "done": false,
+     "last_step": 16000000,
+     "objective": 0.985,
+     "threshold_step": 4000000
+    },
+    {
+     "seed": 20002,
+     "node": "shine",
+     "done": true,
+     "last_step": 20000000,
+     "objective": 0.725,
+     "threshold_step": 16000000
+    },
+    {
+     "seed": 20003,
+     "node": "death",
+     "done": true,
+     "last_step": 20000000,
+     "objective": 0.98,
+     "threshold_step": 8000000
+    },
+    {
+     "seed": 20004,
+     "node": "dibbler",
+     "done": false,
+     "last_step": 10000000,
+     "objective": 0.485,
+     "threshold_step": null
+    },
+    {
+     "seed": 20005,
+     "node": "dibbler",
+     "done": false,
+     "last_step": 12000000,
+     "objective": 0.96,
+     "threshold_step": 6000000
+    }
+   ]
+  }
+ ],
+ "incomplete": [
+  [
+   33,
+   20002
+  ],
+  [
+   54,
+   20001
+  ],
+  [
+   83,
+   20001
+  ],
+  [
+   61,
+   20002
+  ],
+  [
+   83,
+   20003
+  ],
+  [
+   33,
+   20005
+  ],
+  [
+   54,
+   20004
+  ],
+  [
+   54,
+   20005
+  ],
+  [
+   61,
+   20004
+  ],
+  [
+   61,
+   20005
+  ],
+  [
+   67,
+   20004
+  ],
+  [
+   67,
+   20005
+  ],
+  [
+   83,
+   20004
+  ]
+ ],
+ "decision": {
+  "by": "Edward Clark",
+  "at_utc": "2026-11-05 13:37",
+  "how": "chosen before the re-evaluation ended, to start the curriculum about seven hours earlier: trial 61 led on the IQM objective and every one of its seeds was at 0.97 or above; the second, trial 33, was within 0.005 on the IQM only because the IQM trims its failed seed (0.32)",
+  "runs_finished": 12,
+  "runs": 25,
+  "note": "the remaining re-evaluation runs continue to 20M steps; their final ranking is reported, the selection stands"
+ }
+}
